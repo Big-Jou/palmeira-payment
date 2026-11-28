@@ -7311,6 +7311,13 @@ function css(){if(document.getElementById('dmCss'))return;const s=document.creat
 #dmNudge .i{font-size:24px}#dmNudge div{flex:1;line-height:1.45}#dmNudge small{display:block;font-weight:600;color:#5c6b66;font-size:12.5px}
 #dmNudge button{border:0;border-radius:11px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer;background:#0f5c52;color:#fff}#dmNudge .x{background:transparent;color:#8a978f;font-size:16px;padding:4px 6px}
 #dmCf{position:fixed;inset:0;z-index:10055;pointer-events:none}
+#dmMsg{position:fixed;inset:0;z-index:10050;background:rgba(5,22,19,.62);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Cairo',Tahoma,sans-serif;direction:rtl;animation:dmIn .3s both}
+#dmMsg .dmMb{position:relative;width:100%;max-width:400px;text-align:center;color:#fff;border-radius:28px;padding:34px 26px 24px;background:radial-gradient(120% 90% at 50% 0%,rgba(217,189,128,.3),transparent 60%),linear-gradient(160deg,#0b4038,#0f5c52 55%,#0a3a32);border:1px solid rgba(217,189,128,.6);box-shadow:0 40px 90px -30px rgba(0,0,0,.8);animation:dmUp .5s cubic-bezier(.2,1.25,.35,1) both}
+#dmMsg .dmMi{width:84px;height:84px;margin:-76px auto 12px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(145deg,#f7e7bb,#d9bd80 55%,#b8975a);box-shadow:0 16px 30px -12px rgba(0,0,0,.6);animation:dmFlk 2.2s ease-in-out infinite}
+#dmMsg small{display:block;font-size:12.5px;letter-spacing:.5px;color:#e6cf98;font-weight:700}
+#dmMsg b{display:block;font-size:22px;font-weight:900;margin:6px 0 8px;font-family:'Alexandria','Cairo'}
+#dmMsg p{font-size:19px;line-height:1.75;color:rgba(255,255,255,.95);margin:0 0 20px;font-weight:600}
+#dmMsg button{border:0;border-radius:15px;padding:13px 34px;font:inherit;font-size:16px;font-weight:800;cursor:pointer;color:#241800;background:linear-gradient(135deg,#f7e7bb,#d9bd80 45%,#b8975a);box-shadow:0 12px 24px -12px rgba(217,189,128,.9)}
 @media (max-width:420px){#dmOv .dmM{flex-wrap:wrap}#dmOv .dmGo{flex:1 1 100%;margin-top:2px}}
 @media print{#dmOv,#dmToast,#dmNudge,#dmCf{display:none!important}}
 @media (prefers-reduced-motion:reduce){#dmOv,#dmOv .dmBox,#dmOv .dmFl.live svg{animation:none}}`;document.head.appendChild(s)}
@@ -7369,7 +7376,7 @@ function go(id){const s=load(),M=missions(s),m=M.find(x=>x.id===id);if(!m)return
  if(id==='fu'){close();try{s.fuMode&&s.fuMode.due?fuList():fuAdd()}catch(e){}}}
 window.dmOpen=()=>open();
 window.dmTick=()=>tick();
-window.dmGo=id=>{if(id==='list'||!id)open();else go(id)};
+window.dmGo=id=>{if(id==='msg'){msgCard();return}if(id==='list'||!id)open();else go(id)};
 
 /* ---------- تسجيل إنجاز المهام (من الأحداث اللي البرنامج بيسجلها أصلاً) ---------- */
 let ORIG=null;
@@ -7409,8 +7416,25 @@ function tick(){const s=load(),h=new Date().getHours(),dn=doneToday(s);if(!ses()
   else if(s.notif&&'Notification' in window&&Notification.permission==='granted'){s.nt[k]=1;store(s);sent(sl[0]);show(sl[2],sl[3],sl[0])}
   break}}
 function sent(id){try{if(!('caches' in window))return;caches.open('pp-dm').then(async c=>{const r=await c.match('dm-sent');let S={};try{S=r?await r.json():{}}catch(e){}if(S.date!==today())S={date:today(),ids:[]};if(!S.ids.includes(id))S.ids.push(id);await c.put('dm-sent',new Response(JSON.stringify(S),{headers:{'Content-Type':'application/json'}}))}).catch(()=>{})}catch(e){}}
+/* ---------- رسايل من الإدارة: messages.json في الموقع، موجهة لإيميلات معينة (متخزنة كـ hash مش الإيميل نفسه) ---------- */
+let EH=null,MSGBUSY=false;
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function seenAll(){let a=[];try{a=JSON.parse(localStorage.getItem('pp-msg-seen')||'[]')}catch(e){}try{const c=await caches.open('pp-dm'),r=await c.match('msg-seen');if(r)a=a.concat(await r.json())}catch(e){}return a}
+async function seenAdd(id){try{const a=JSON.parse(localStorage.getItem('pp-msg-seen')||'[]');a.push(id);localStorage.setItem('pp-msg-seen',JSON.stringify(a.slice(-100)))}catch(e){}
+ try{const c=await caches.open('pp-dm'),r=await c.match('msg-seen');const a=r?await r.json():[];a.push(id);await c.put('msg-seen',new Response(JSON.stringify(a.slice(-100))))}catch(e){}}
+async function msgCheck(){const s=ses();if(MSGBUSY||!s||!s.email||!/^https?:/.test(location.protocol)||!(window.crypto&&crypto.subtle))return;MSGBUSY=true;
+ try{const r=await fetch('messages.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json(),L=Array.isArray(j)?j:(j.messages||[]);
+  if(!EH){EH=await sha(email());swState(load())}const seen=await seenAll();
+  for(const m of L){if(!m||!m.id||seen.includes(m.id))continue;if(m.to&&m.to!=='all'&&!(Array.isArray(m.to)&&m.to.includes(EH)))continue;if(m.until&&Date.now()>Date.parse(m.until))continue;
+   await seenAdd(m.id);try{localStorage.setItem('pp-msg-last',JSON.stringify(m))}catch(e){}
+   if('Notification' in window&&Notification.permission==='granted')show(m.title||'💌 رسالة ليك',m.body||'','msg');
+   msgCard(m);break}}catch(e){}finally{MSGBUSY=false}}
+function msgCard(m){if(!m){try{m=JSON.parse(localStorage.getItem('pp-msg-last')||'null')}catch(e){}}if(!m)return;css();let o=document.getElementById('dmMsg');if(o)o.remove();
+ o=document.createElement('div');o.id='dmMsg';o.setAttribute('data-noi18n','');
+ o.innerHTML='<div class="dmMb" role="dialog" aria-modal="true"><div class="dmMi">💌</div><small>'+E(m.from||'رسالة من الإدارة')+'</small><b>'+E(m.title||'رسالة ليك')+'</b><p>'+E(m.body||'').replace(/\n/g,'<br>')+'</p><button type="button">'+E(m.btn||'تمام ❤️')+'</button></div>';
+ document.body.appendChild(o);const x=()=>o.remove();o.querySelector('button').onclick=x;o.addEventListener('click',e=>{if(e.target===o)x()});if(m.confetti!==false)setTimeout(confetti,250)}
 /* حالة مختصرة للـService Worker (علشان يفكر حتى لو البرنامج في الخلفية) */
-function swState(s){try{if(!('caches' in window))return;const st={date:today(),done:doneToday(s),notif:!!s.notif,fu:fuDue(),name:first(),streak:streak(s)};caches.open('pp-dm').then(c=>c.put('dm-state',new Response(JSON.stringify(st),{headers:{'Content-Type':'application/json'}}))).catch(()=>{})}catch(e){}}
+function swState(s){try{if(!('caches' in window))return;const st={date:today(),done:doneToday(s),notif:!!s.notif,fu:fuDue(),name:first(),streak:streak(s),eh:EH||''};caches.open('pp-dm').then(c=>c.put('dm-state',new Response(JSON.stringify(st),{headers:{'Content-Type':'application/json'}}))).catch(()=>{})}catch(e){}}
 
 /* ---------- التشغيل ---------- */
 let LAST=0;['pointerdown','keydown','input'].forEach(ev=>document.addEventListener(ev,()=>{LAST=Date.now()},true));
@@ -7420,8 +7444,8 @@ function auto(){const s=load();chip();swState(s);if(s.shown===today())return;let
 function boot(){css();hook();chip();const m=new URLSearchParams(location.search).get('m');
  if(m){try{history.replaceState(null,'',location.pathname)}catch(e){}let k=0;(function w(){if(++k>40)return;if(!ses()||busy()){setTimeout(w,700);return}const s=load();s.shown=today();store(s);window.dmGo(m)})()}
  else setTimeout(auto,4500);
- setInterval(()=>{tick();chip()},60000);setTimeout(tick,20000);
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){chip();setTimeout(tick,3000)}});
+ setInterval(()=>{tick();chip()},60000);setTimeout(tick,20000);setTimeout(msgCheck,3500);setInterval(msgCheck,150000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){chip();setTimeout(tick,3000);msgCheck()}});
  try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.dm)window.dmGo(e.data.dm)})}catch(e){}
  try{const s=load();if(s.notif&&Notification.permission==='granted')periodic()}catch(e){}}
 if(document.readyState==='complete')boot();else window.addEventListener('load',boot);
@@ -7455,7 +7479,7 @@ if(document.readyState==='complete')boot();else window.addEventListener('load',b
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261128-175948";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan");
+<script>(function(){var V="20261128-203340";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan");
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 B.querySelector(".vbGo").onclick=function(){this.innerHTML='<span class="sp"></span>جاري التحديث…';this.disabled=true;var go=function(){location.reload()};try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration?navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}).catch(function(){}).then(function(){setTimeout(go,150)}):setTimeout(go,250)}catch(e){setTimeout(go,250)}};
 B.querySelector(".vbX").onclick=function(){B.classList.remove("on");try{sessionStorage.setItem("vb-snooze",Date.now()+15*60000)}catch(e){}};
