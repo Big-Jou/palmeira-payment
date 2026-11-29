@@ -1113,11 +1113,11 @@ ${swap?rName+rCode:rCode+rName}
  const mW=mPW+(mp?(mp.wait?'<div class="appr noprint info">تقسيط المقايسات والصيانة: اكتب تاريخ كل قسط علشان يظهر في البيمنت</div>':(mp.bad.length?(mAppr===msig?'<div class="appr noprint">العميل أكد إنه المسؤول عن تاريخ قسط/أقساط المقايسات والصيانة اللي بعد 3 سنين من التعاقد</div>':`<div class="appr noprint err" style="flex-direction:column;align-items:flex-start;gap:10px"><div>تنبيه: مينفعش تاريخ أي قسط من المقايسات والصيانة يعدي 3 سنين من تاريخ التعاقد (آخر تاريخ مسموح ${fd(mp.lim)}) ولا يكون قبل تاريخ التعاقد. الأقساط المخالفة: ${mp.bad.map(x=>fd(x.d)).join(' ، ')}</div><label style="display:flex;gap:8px;align-items:center;margin:0;color:inherit;font-size:14px"><input type="checkbox" onchange="mAppr=this.checked?'${msig}':null;render()"> العميل عايز يكمّل وهو المسؤول عن ده</label></div>`):'')):'');
  const PG=(()=>{const ttl=`Payment plan ${S.cash?'Cash'+(bdK(sel)&&polOn()?' – Police Bulk Deal':''):S.adm?auY(AU.extra)+' years (Administrative)':S.n+' years'+(r.pol?' – Police Bulk Deal'+(r.psp?' (Special)':''):r.bd?' – Bulk Deal':'')+(nxOK(S)&&NX?' ('+(r.rows.length-S.cnt>0?'+':'')+(r.rows.length-S.cnt)+' Q)':'')} Palmeira new alamin${CT.on?' <span dir="rtl">(ملحق 3)</span>':''}`,logos=`<div class="plogos"><img src="${LOGO_PAL}" alt=""><img src="${LOGO_MO}" alt=""></div>`,TH=c=>`<tr${c?' class="rep"':''}><th style="width:24%">Date</th><th>Descraption</th><th style="width:16%">Percentage</th><th style="width:26%">Amount</th></tr>`;
   const rowsArr=body.split('</tr>').filter(x=>x.trim()).map(x=>x+'</tr>'),multi=(r.mon&&rowsArr.length>48)||rowsArr.length>78;
-  if(!multi)return{multi:false,html:`<div class="paper one" data-noi18n>${logos}<h3>${ttl}</h3>${info}<div class="sp"></div><table>${TH(0)}${body}</table>${sig}</div>`};
+  if(!multi)return{multi:false,html:`<div class="paper one" data-noi18n>${logos}<h3>${ttl}${typeof refHTML==='function'?refHTML():''}</h3>${info}<div class="sp"></div><table>${TH(0)}${body}</table>${sig}</div>`};
   const FIRST=CT.on?30:34,NEXT=CT.on?44:50,ch=[rowsArr.slice(0,FIRST)];for(let i=FIRST;i<rowsArr.length;i+=NEXT)ch.push(rowsArr.slice(i,i+NEXT));
   if(ch.length>1&&ch[ch.length-1].length<4){const last=ch.pop();ch[ch.length-1]=ch[ch.length-1].concat(last)}
-  const n=ch.length;return{multi:true,html:ch.map((c,i)=>`<div class="paper mp" data-noi18n>${logos}<h3>${ttl}${i?' <small class="cont">(continued)</small>':''}</h3>${i?'':info+'<div class="sp"></div>'}<table>${TH(i)}${c.join('')}</table>${CT.on||i==n-1?sig:''}<div class="pgn">Page ${i+1} / ${n}</div></div>`).join('')}})();
- P.innerHTML=`${auW}${warn}${mW}${yW}${gW}${dpN}${dpZ}${ddN}${cmpHTML}${spW}${note}${ctW}<div class="bar"><button class="btn" onclick="printPlan()" ${(S.appr&&!approved)||mBlock?'disabled':''}>طباعة / PDF</button><button class="btn" type="button" onclick="exportPdfPlan()" ${(S.appr&&!approved)||mBlock?'disabled':''}>⬇ تحميل PDF</button>${CT.on?'<button class="btn" type="button" onclick="exportXlsx()">⬇ تحميل Excel</button>'+(isOwner()?'<button class="btn gold" type="button" onclick="exportAcc()">📊 حسابات سموحة والمعمرون</button>':''):''}${isOwner()?'<button class="btn" type="button" onclick="ctrApprove()" style="background:#15803d;border-color:#15803d;color:#fff">✅ اعتمد كعقد</button>':''}${S.adm?'':'<button class="btn navy" type="button" onclick="offerOpen()">عرض كامل للعميل</button><button class="btn gold" type="button" onclick="adOpen()">🖼️ صورة إعلانية</button><button class="btn" type="button" onclick="fuAdd()" style="background:#2d6a8a">🔔 تابع العميل ده</button>'+(polOn()?'':'<button class="btn" type="button" onclick="rfOpen()" style="background:#7a5a12">📝 استمارة حجز'+(bdOn()?' (القضاة)':'')+'</button>')}<label class="drawck" ${S.adm?'style="display:none"':''}><input type="checkbox" ${DRAWON?'checked':''} onchange="drawToggle(this.checked)"> إظهار رسمة الوحدة مع البيمنت (هندسية أو تصميم واقعي)</label>${DRAWON&&!S.adm?'<span class="hint" style="margin:0">'+(CT.on?'الرسمة هتظهر بشكل العقد (ملحق ١) بالمشتري وشركة المعمرون. ':'')+'اختار "حفظ كـ PDF" من نافذة الطباعة علشان البيمنت والرسمة يتحفظوا في ملف واحد</span>':''}</div>
+  const n=ch.length;return{multi:true,html:ch.map((c,i)=>`<div class="paper mp" data-noi18n>${logos}<h3>${ttl}${typeof refHTML==='function'?refHTML():''}${i?' <small class="cont">(continued)</small>':''}</h3>${i?'':info+'<div class="sp"></div>'}<table>${TH(i)}${c.join('')}</table>${CT.on||i==n-1?sig:''}<div class="pgn">Page ${i+1} / ${n}</div></div>`).join('')}})();
+ P.innerHTML=`${auW}${warn}${mW}${yW}${gW}${dpN}${dpZ}${ddN}${cmpHTML}${spW}${note}${ctW}<div class="bar"><button class="btn" onclick="printPlan()" ${(S.appr&&!approved)||mBlock?'disabled':''}>طباعة / PDF</button><button class="btn" type="button" onclick="exportPdfPlan()" ${(S.appr&&!approved)||mBlock?'disabled':''}>⬇ تحميل PDF</button>${CT.on?'<button class="btn" type="button" onclick="exportXlsx()">⬇ تحميل Excel</button>'+(isOwner()?'<button class="btn gold" type="button" onclick="exportAcc()">📊 حسابات سموحة والمعمرون</button>':''):''}${isOwner()?'<button class="btn" type="button" onclick="ctrApprove()" style="background:#15803d;border-color:#15803d;color:#fff">✅ اعتمد كعقد</button>':''}${S.adm?'':'<button class="btn navy" type="button" onclick="offerOpen()">عرض كامل للعميل</button><button class="btn pmHero" type="button" onclick="adOpen()"><span>🖼️</span> اعمل صورة إعلانية للوحدة</button><button class="btn" type="button" onclick="fuAdd()" style="background:#2d6a8a">🔔 تابع العميل ده</button>'+(polOn()?'':'<button class="btn" type="button" onclick="rfOpen()" style="background:#7a5a12">📝 استمارة حجز'+(bdOn()?' (القضاة)':'')+'</button>')}<label class="drawck" ${S.adm?'style="display:none"':''}><input type="checkbox" ${DRAWON?'checked':''} onchange="drawToggle(this.checked)"> إظهار رسمة الوحدة مع البيمنت (هندسية أو تصميم واقعي)</label>${DRAWON&&!S.adm?'<span class="hint" style="margin:0">'+(CT.on?'الرسمة هتظهر بشكل العقد (ملحق ١) بالمشتري وشركة المعمرون. ':'')+'اختار "حفظ كـ PDF" من نافذة الطباعة علشان البيمنت والرسمة يتحفظوا في ملف واحد</span>':''}</div>
  <div class="scroll${PG.multi?' mpwrap':''}">${PG.html}</div>${DRAWON&&!I.au?drawBlock(I.u):''}`;
  P.classList.toggle('multi',PG.multi);$('plan').classList.toggle('multi',PG.multi);
  try{setTimeout(tafqUpd,0)}catch(e){}
@@ -3754,6 +3754,7 @@ function applyState(x){recBusy=true;try{
  if(x.ct&&!CT.on&&CT.ok){CT.on=true;try{ctLabel()}catch(e){}}
  window.BDNOASK=true;try{if(x.sel&&SYS[x.sel])pick(x.sel);else{sel=null;render()}}finally{window.BDNOASK=false}
 }finally{setTimeout(function(){recBusy=false},400)}}
+window.applyState=applyState;window.curState=curState;
 /* نسخة متجمدة من ورقة البيمنت زي ما اتطبعت */
 function frozenPaper(){var ps=[].slice.call(document.querySelectorAll('#planBody .paper'));return ps.map(function(p){var c=p.cloneNode(true);
  [].forEach.call(c.querySelectorAll('.noprint,script,style,button,input'),function(x){x.remove()});
@@ -4096,7 +4097,7 @@ function css(){if(document.getElementById('pmCss'))return;const s=document.creat
 #pmOv .pmFree{flex:none;text-align:center;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top,0px));font-size:13px;font-weight:700;color:#5c430c;background:linear-gradient(90deg,#f3e2b3,#fff7df 50%,#f3e2b3);background-size:200% 100%;border-bottom:1px solid #e3cf98;animation:pmShine 6s linear infinite}
 @keyframes pmShine{from{background-position:0 0}to{background-position:200% 0}}
 @media (prefers-reduced-motion:reduce){#pmOv .pmFree{animation:none}}
-#pmOv .pmTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;background:#0f5c52;color:#fff;font-weight:700}
+#pmOv .pmTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top,0px));background:#0f5c52;color:#fff;font-weight:700}
 #pmOv .pmTop button{border:0;border-radius:8px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
 #pmOv .pmBody{flex:1;overflow:auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,1fr);gap:18px;padding:16px;max-width:1280px;width:100%;margin:0 auto;box-sizing:border-box}
 #pmOv .pmPrev{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
@@ -4140,7 +4141,7 @@ function open(I,view){css();let ov=document.getElementById('pmOv');if(ov)ov.remo
  ov=document.createElement('div');ov.id='pmOv';ov.setAttribute('data-noi18n','');
  const chips=(key,opts,cur)=>'<div class="pmChips" data-k="'+key+'">'+opts.map(o=>'<button type="button" data-v="'+o[0]+'"'+(cur===o[0]?' class="on"':'')+(o[2]?' disabled title="'+esc(o[2])+'"':'')+'>'+esc(o[1])+'</button>').join('')+'</div>';
  const hasR=!!rAvail(u);
- ov.innerHTML='<div class="pmFree">🎁 النسخة دي مجانية لفترة محدودة</div><div class="pmTop"><button type="button" id="pmX">↩ رجوع للبيمنت</button><span>🖼️ صورة إعلانية – '+esc(u.code)+'</span></div>'+
+ ov.innerHTML='<div class="pmTop"><button type="button" id="pmX">↩ رجوع للبيمنت</button><span>🖼️ صورة إعلانية – '+esc(u.code)+'</span></div>'+
   '<div class="pmBody"><div class="pmPrev"><div class="pmThumbs" id="pmTh">'+TPL.map((t,i)=>'<button type="button" data-t="'+t[0]+'"'+(AD.t===t[0]?' class="on"':'')+'><canvas width="216" height="270"></canvas><span>'+(i+1)+'. '+esc(t[1])+'</span></button>').join('')+'<div class="pmSoon"><b>⏳</b>تصميمات جديدة<br>في التحديث الجاي</div></div>'+
    '<canvas id="pmCv" width="1080" height="1350"></canvas><div class="pmBusy" id="pmBusy">جاري التجهيز…</div>'+
    '<div class="pmBtns"><button class="btn" type="button" id="pmDl">⬇ تحميل الصورة</button><button class="btn gold" type="button" id="pmSh">📤 مشاركة</button><button class="btn ghost" type="button" id="pmAll">⬇ تحميل الـ5</button><button class="btn navy" type="button" id="pmBack">↩ رجوع للبيمنت</button></div></div>'+
@@ -4215,7 +4216,12 @@ function avRows(L){const ks=avKs();
   return Object.keys(G).sort().map(k=>{const a=G[k],ar=a.map(x=>+x.u.ua),mn=Math.min(...ar),mx=Math.max(...ar),lo=a.reduce((m,x)=>x.price<m.price?x:m,a[0]);
    const r=[avBl(a[0].u.bld),avKind(a[0].u),String(a.length),mn===mx?fA(mn)+' م²':fA(mn)+' – '+fA(mx)+' م²'];if(AV.price)r.push(n0(lo.price));ks.forEach(k=>{const p=lo['p'+k];r.push(n0(p.dp),n0(p.q))});return r})}
  return L.map(x=>{const u=x.u,ex=extra(u),r=[u.code,avKind(u).replace(/ بجاردن$/,''),fA(u.ua)+' م²',avFl(x.fl),ex?ex[0]+' '+fA(ex[1]):'—'];if(AV.price)r.push(n0(x.price));ks.forEach(k=>{const p=x['p'+k];r.push(n0(p.dp),n0(p.q))});return r})}
-const AVPER=13;
+/* حالة كل عمارة: نص الوحدات أو أكتر لسه متاح = «مفتوحة جديد» ، غير كده = «آخر وحدات» */
+function bldStat(){const T={},A={};(typeof DATA!=='undefined'?DATA:[]).forEach(r=>{const u0=BY[r[0]];if(!u0||u0.bad)return;const u=Object.assign({},u0,(typeof OVR!=='undefined'&&OVR[u0.code])||{});if((typeof isBulk==='function'&&isBulk(u))||(typeof isContr==='function'&&isContr(u)))return;const b=String(u.bld);T[b]=(T[b]||0)+1;if(u.st==='Available')A[b]=(A[b]||0)+1});
+ const o={};Object.keys(T).forEach(b=>{if(A[b])o[b]=A[b]/T[b]>=.5?'new':'last'});return o}
+function bldLines(L){const st=bldStat(),bs=[...new Set(L.map(x=>String(x.u.bld)))].sort((x,y)=>(parseInt(x.split('-')[1],10)||0)-(parseInt(y.split('-')[1],10)||0)),nw=bs.filter(b=>st[b]==='new'),ls=bs.filter(b=>st[b]==='last'),num=b=>String(parseInt(String(b).split('-')[1],10)||b),j=a=>a.map(num).join(' و ');
+ const out=[];if(nw.length)out.push(['new','🆕 '+(nw.length>1?'عمارات':'عمارة')+' '+j(nw)+': مفتوحة جديد – اختيارات كتير في الأدوار والمساحات والفيوهات']);if(ls.length)out.push(['last','🔥 '+(ls.length>1?'عمارات':'عمارة')+' '+j(ls)+': آخر وحدات متاحة – الفرصة الأخيرة فيها']);return out}
+const AVPER=11;
 async function avDraw(cv,L,pg){const g=cv.getContext('2d');cv.width=AW;cv.height=AH;await fonts();
  const rows=avRows(L),pages=Math.max(1,Math.ceil(rows.length/AVPER)),R0=rows.slice(pg*AVPER,pg*AVPER+AVPER),d={R:rep()},ks=avKs();
  const C=COVERS[AV.cv]||COVERS.aerial,[cov,lw,maw]=await Promise.all([img(MED(C[0])).catch(()=>null),img(MED('logo_pal_white.png')).catch(()=>null),img(MED('logo_ma_white.png')).catch(()=>null)]);
@@ -4227,8 +4233,10 @@ async function avDraw(cv,L,pg){const g=cv.getContext('2d');cv.width=AW;cv.height
  const sub=[AV.b?avBl(AV.b):'كل العمارات',AV.cat==='all'?null:AVC.find(c=>c[0]===AV.cat)[1],avN(L.length)+' متاحة'].filter(Boolean).join('  •  ');
  T(g,sub,AW-56,192,fit(g,sub,AW-700,34,'700 #px '+AR),GOLD2);T(g,ds,56,192,'600 28px '+AR,'#fff','left','ltr');
  T(g,'Palmeira Residence · New Alamein',56,92,'500 26px '+SER,'rgba(255,255,255,.92)','left','ltr','1px');if(pages>1)T(g,'صفحة '+(pg+1)+' من '+pages,56,142,'700 26px '+AR,'#fff','left');shadow(g,0);
+ /* حالة العمارات */
+ const BL=bldLines(L);let sy=HH+12;BL.forEach(l=>{const nw=l[0]==='new';g.fillStyle=nw?'#E3F1EC':'#FBEBD9';rr(g,40,sy,AW-80,40,12);g.fill();T(g,l[1],AW-60,sy+28,fit(g,l[1],AW-140,22,'800 #px '+AR),nw?'#0F5C52':'#9A4A12');sy+=46});
  /* table */
- const cols=avCols(),TX=40,TW=AW-80,TY=HH+20,tot=cols.reduce((a,c)=>a+c[1],0);let x=AW-TX;const cx=cols.map(c=>{const w=c[1]/tot*TW,o=[x-w,w];x-=w;return o});
+ const cols=avCols(),TX=40,TW=AW-80,TY=sy+(BL.length?2:8),tot=cols.reduce((a,c)=>a+c[1],0);let x=AW-TX;const cx=cols.map(c=>{const w=c[1]/tot*TW,o=[x-w,w];x-=w;return o});
  const two=ks.length>0,hh=two?92:58,rh=56;
  g.fillStyle=BR;rr(g,TX,TY,TW,hh,14);g.fill();
  if(two){ks.forEach((k,ki)=>{const ix=cols.map((c,i)=>c[2]===k?i:-1).filter(i=>i>=0),x0=cx[ix[ix.length-1]][0],x1=cx[ix[0]][0]+cx[ix[0]][1];g.fillStyle=ki?'#8a6a1f':GOLD;rr(g,x0+4,TY+6,x1-x0-8,38,10);g.fill();T(g,'نظام '+k+' سنين',(x0+x1)/2,TY+33,'800 22px '+AR,'#fff','center')});
@@ -4252,7 +4260,8 @@ function avText(L){const rows=L,ks=avKs(),R=rep(),ct=R.ph?(R.nm?R.nm+' – ':'')
  let body;
  if(AV.mode==='sum'){body=avRows(L).map(r=>{let s='• '+r[0]+' – '+r[1]+': '+avN(+r[2])+' ('+r[3]+')';let i=4;if(AV.price){s+=' – السعر يبدأ من '+r[i]+' ج';i++}ks.forEach(k=>{s+=' – '+k+' سنين: مقدم من '+r[i]+' وربع سنوي من '+r[i+1];i+=2});return s})}
  else body=rows.map(x=>{const u=x.u,ex=extra(u);let s='• '+u.code+' | '+avKind(u).replace(/ بجاردن$/,'')+' | '+fA(u.ua)+' م² | الدور '+avFl(x.fl)+(ex?' | '+ex[0]+' '+fA(ex[1])+' م²':'');if(AV.price)s+=' | السعر '+n0(x.price)+' ج';ks.forEach(k=>{const p=x['p'+k];s+='\n   ↳ '+k+' سنين: مقدم '+n0(p.dp)+' – ربع سنوي '+n0(p.q)});return s});
- return head.concat(body,['',ks.length?ks.map(k=>'💳 '+avSysTxt(k)).join('\n'):'💳 أنظمة سداد حتى 10 سنين','✨ استلام ألترا سوبر لوكس','📞 للحجز والتفاصيل: '+ct]).join('\n')}
+ const BLT=bldLines(L).map(l=>l[1]);
+ return head.concat(BLT.length?BLT.concat(['']):[],body,['',ks.length?ks.map(k=>'💳 '+avSysTxt(k)).join('\n'):'💳 أنظمة سداد حتى 10 سنين','✨ استلام ألترا سوبر لوكس','📞 للحجز والتفاصيل: '+ct]).join('\n')}
 /* PDF بسيط من صور JPEG (صفحة لكل صورة) – من غير مكتبات */
 async function jpegsPdf(blobs,wPt,hPt){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const push=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
  const n=blobs.length,obj=(i,body)=>{offs[i]=len;push(i+' 0 obj\n');if(typeof body==='string')push(body);else body();push('\nendobj\n')};
@@ -4342,6 +4351,7 @@ function cmRows(L){const r=[['المساحة',x=>fA(x.u.ua)+' م²'],['جارد�
 function cmBadges(L){const b={};if(L.length<2)return b;const add=(c,t)=>{(b[c]=b[c]||[]).push(t)};
  const big=L.reduce((m,x)=>+x.u.ua>+m.u.ua?x:m,L[0]);if(L.filter(x=>+x.u.ua===+big.u.ua).length===1)add(big.code,'📐 الأكبر مساحة');
  if(CM.price){const lo=L.reduce((m,x)=>x.price<m.price?x:m,L[0]);if(L.filter(x=>x.price===lo.price).length===1)add(lo.code,'💰 الأقل سعرًا');const pm=L.reduce((m,x)=>x.price/x.u.ua<m.price/m.u.ua?x:m,L[0]);if(L.filter(x=>Math.abs(x.price/x.u.ua-pm.price/pm.u.ua)<1).length===1)add(pm.code,'⭐ أوفر سعر متر')}
+ const pv=L.reduce((m,x)=>+x.u.pm>+m.u.pm?x:m,L[0]);if(L.filter(x=>+x.u.pm===+pv.u.pm).length===1)add(pv.code,'🌅 فيو أفضل');
  return b}
 async function cmDraw(cv,L){const g=cv.getContext('2d');cv.width=AW;cv.height=AH;await fonts();const d={R:rep()},n=Math.max(1,L.length),rows=cmRows(L),bd=cmBadges(L);
  const C=COVERS[CM.cv]||COVERS.beach,[cov,lw,maw]=await Promise.all([img(MED(C[0])).catch(()=>null),img(MED('logo_pal_white.png')).catch(()=>null),img(MED('logo_ma_white.png')).catch(()=>null)]);
@@ -4405,6 +4415,7 @@ function cmCss(){if(document.getElementById('cmCss'))return;const s=document.cre
 #avOv .cmT i{font-style:normal;font-size:12.5px;font-weight:800;color:#9a7426}
 #avOv .cmT.on{border:2px solid #0f5c52;background:#f1f8f6;padding:7px 9px}
 #avOv .cmT em{position:absolute;top:6px;left:6px;width:22px;height:22px;font-size:12px}
+#avOv .cmL{display:block;font-size:12.5px;font-weight:700;color:#4a5a55;margin-bottom:8px}#avOv .cmL input{margin-top:3px}
 #avOv .cmHint{font-size:12.5px;color:#6a7a75;margin:8px 0 0;min-height:18px}
 #avOv .cmHint.warn{color:#b0552a;font-weight:700}
 #avOv #cmSee{display:none;width:100%;margin-top:10px}
@@ -4424,6 +4435,7 @@ function cmOpen(o){o=o||{};avCss();cmCss();let ov=document.getElementById('avOv'
    '<div class="cmFl"><div class="avChips" id="cmB"></div><div class="avChips" id="cmK"></div><input type="search" class="cmQ" id="cmQ" placeholder="🔎 دوّر برقم الدور أو المساحة أو جزء من الكود (اختياري)"></div>'+
    '<div class="cmG" id="cmG"></div><div class="cmHint" id="cmH"></div><button class="btn" type="button" id="cmSee">👀 شوف المقارنة</button></div>'+
   '<div class="avSide">'+
+   '<div class="avCard"><h4>بياناتك على الصورة</h4><label class="cmL">اسمك<input id="cmNm" class="cmQ" value="'+esc(rep().nm)+'" placeholder="اسمك زي ما يظهر للعميل"></label><label class="cmL">رقم موبايلك<input id="cmPh" class="cmQ" type="tel" dir="ltr" style="text-align:right" value="'+esc(rep().ph)+'" placeholder="01xxxxxxxxx"></label><p class="avNote">لو سبت الرقم فاضي هيظهر الخط الساخن 16339.</p></div>'+
    '<div class="avCard"><h4>يظهر في المقارنة</h4><label style="display:flex;align-items:center;gap:8px;font-size:13.5px"><input type="checkbox" id="cmPr"'+(CM.price?' checked':'')+'> السعر وسعر المتر</label><label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13.5px"><input type="checkbox" id="cmS10"'+(CM.s10?' checked':'')+'> نظام 10 سنين (المقدم + الربع سنوي)</label><label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13.5px"><input type="checkbox" id="cmS8"'+(CM.s8?' checked':'')+'> نظام 8 سنين (المقدم + الربع سنوي)</label><p class="avNote">البرنامج بيعلّم لوحده على الأكبر مساحة والأقل سعرًا والأوفر في سعر المتر. الفيو بيظهر لو اتحدد للوحدة قبل كده.</p></div>'+
    '<div class="avCard"><h4>صورة الهيدر</h4><div class="avChips" id="cmCv">'+Object.keys(COVERS).map(k=>'<button type="button" data-v="'+k+'"'+(CM.cv===k?' class="on"':'')+'>'+esc(COVERS[k][1])+'</button>').join('')+'</div></div>'+
    '<div class="avCard"><h4>💬 نص للعميل</h4><textarea id="avTx" dir="rtl"></textarea><div class="avBtns" style="margin-top:8px;justify-content:flex-start"><button class="btn" type="button" id="cmCp">نسخ</button></div></div>'+
@@ -4454,6 +4466,7 @@ function cmOpen(o){o=o||{};avCss();cmCss();let ov=document.getElementById('avOv'
  $v('cmSl').onclick=e=>{const b=e.target.closest('button[data-x]');if(!b)return;CM.codes=CM.codes.filter(c=>c!==b.dataset.x);slots();grid();draw()};
  $v('cmSee').onclick=()=>$v('avCv').scrollIntoView({behavior:'smooth',block:'start'});
  $v('cmCv').onclick=e=>{const b=e.target.closest('button');if(!b)return;CM.cv=b.dataset.v;saveCM();$v('cmCv').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+ [['cmNm','pp-ad-name'],['cmPh','pp-ad-phone']].forEach(([id,k])=>{$v(id).oninput=e=>{try{localStorage.setItem(k,e.target.value.trim())}catch(x){}draw()}});
  [['cmPr','price'],['cmS10','s10'],['cmS8','s8']].forEach(([id,k])=>{$v(id).onchange=e=>{CM[k]=e.target.checked;saveCM();draw()}});
  const blob=c=>new Promise(r=>c.toBlob(r,'image/jpeg',.92)),save=(b,n)=>{const url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)};
  const nm=ext=>'Palmeira-Compare-'+L.map(x=>x.code).join('_')+'.'+ext;
@@ -7489,6 +7502,76 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 </script>
+<script>
+/* ===== PMB:docs – رقم مسلسل لكل بيمنت + ملفات العميل (رخصة العمارة / مواصفات التشطيب) قبل الطباعة ===== */
+(function(){
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LIC={'A-20':1,'B-20':1,'A-37':1,'A-39':1,'A-42':1};
+const bnum=b=>String(parseInt(String(b||'').split('-')[1],10)||'');
+function licUrl(u){if(!u)return '';const b=String(u.bld||'');return LIC[b]?'docs/license-'+bnum(b)+'.pdf':''}
+const FIN='docs/finishing.pdf';
+
+/* ---------- الرقم المسلسل: 4 أرقام للوحدة + 4 أرقام من بيانات البيمنت ---------- */
+function h32(t){let h=2166136261;for(const c of String(t)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function curSerial(){try{const I=unitInfo();if(!I||typeof sel==='undefined'||!sel)return '';let ix=-1;try{ix=DATA.findIndex(r=>r[0]===I.u.code)}catch(e){}
+ let o=null;try{o=window.curState?window.curState():null}catch(e){}if(o){delete o.t}const st=o?JSON.stringify(o):I.u.code+sel;const em=String((typeof SES!=='undefined'&&SES&&SES.email)||'');
+ return String(ix<0?9999:ix).padStart(4,'0')+'-'+String(h32(st+'|'+em)%10000).padStart(4,'0')}catch(e){return ''}}
+window.curSerial=curSerial;
+window.refHTML=function(){const s=curSerial();return s?'<small class="refNo">Ref. No. '+s+'</small>':''};
+if(typeof window.planSnapshot==='function'){const ps=window.planSnapshot;window.planSnapshot=function(){const r=ps.apply(this,arguments);try{if(r&&r.payload){r.payload.serial=curSerial()}}catch(e){}return r}}
+const st=document.createElement('style');st.textContent=`.paper h3 .refNo{display:block;font-size:10.5px;font-weight:700;letter-spacing:.6px;color:#6a6a6a;margin-top:3px;direction:ltr}
+#dcOv{position:fixed;inset:0;z-index:9998;background:rgba(6,24,20,.55);display:flex;align-items:center;justify-content:center;padding:14px;font-family:'Cairo',Tahoma,sans-serif;direction:rtl;color:#14302b}
+#dcOv .bx{background:#fffdf8;border:1px solid #d9bd80;border-radius:20px;max-width:430px;width:100%;padding:18px;box-shadow:0 30px 70px -24px rgba(0,0,0,.6)}
+#dcOv h3{margin:0 0 4px;font-size:18px}#dcOv p{margin:0 0 12px;font-size:13px;color:#5c6b66}
+#dcOv label{display:flex;align-items:center;gap:10px;border:1px solid #e8dfcb;border-radius:14px;padding:12px;margin-bottom:8px;font-weight:700;font-size:14.5px;cursor:pointer;background:#fff}
+#dcOv label input{width:20px;height:20px;accent-color:#0f5c52}#dcOv label small{display:block;font-weight:500;color:#8a978f;font-size:12px}
+#dcOv label.off{opacity:.55;cursor:default}
+#dcOv .bt{display:flex;gap:8px;margin-top:12px}#dcOv .bt button{flex:1;border:0;border-radius:13px;padding:12px;font:inherit;font-weight:800;cursor:pointer}
+#dcOv .go{background:#0f5c52;color:#fff}#dcOv .no{background:#efe8d8;color:#14302b}
+#dcOv .fl{display:flex;align-items:center;gap:10px;border:1px solid #e8dfcb;border-radius:14px;padding:10px 12px;margin-bottom:8px;background:#fff}
+#dcOv .fl b{flex:1;font-size:14px}#dcOv .fl a,#dcOv .fl button{border:0;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;background:#0f5c52;color:#fff}
+#dcOv .fl .sh{background:#25D366}
+button.pmHero{position:relative;overflow:hidden;border:0!important;color:#241800!important;font-weight:900!important;background:linear-gradient(135deg,#f7e7bb,#d9bd80 45%,#b8975a)!important;box-shadow:0 10px 24px -10px rgba(185,140,60,.9),0 0 0 2px rgba(217,189,128,.35);animation:heroPulseX 2.6s ease-in-out infinite}
+button.pmHero span{display:inline-block;animation:heroWobX 2.6s ease-in-out infinite}
+button.pmHero::after{content:"";position:absolute;top:0;bottom:0;width:38%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:heroShineX 3s ease-in-out infinite 1s}
+@keyframes heroShineX{0%{left:-60%}40%,100%{left:130%}}@keyframes heroPulseX{0%,100%{box-shadow:0 10px 24px -10px rgba(185,140,60,.9),0 0 0 2px rgba(217,189,128,.35)}50%{box-shadow:0 12px 28px -8px rgba(185,140,60,1),0 0 0 6px rgba(217,189,128,.18)}}@keyframes heroWobX{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg) scale(1.12)}}
+@media print{button.pmHero{display:none!important}}
+#srOv input{width:100%;box-sizing:border-box;border:1px solid #d8d0bf;border-radius:12px;padding:12px;font:inherit;font-size:20px;font-weight:800;text-align:center;letter-spacing:2px;direction:ltr}`;document.head.appendChild(st);
+
+/* ---------- سؤال قبل الطباعة ---------- */
+function ask(go){let u=null;try{const I=unitInfo();u=I&&I.u}catch(e){}const lic=licUrl(u);
+ const o=document.createElement('div');o.id='dcOv';o.setAttribute('data-noi18n','');
+ o.innerHTML='<div class="bx" role="dialog" aria-modal="true"><h3>📎 محتاج تبعت للعميل حاجة مع البيمنت؟</h3><p>علّم على اللي العميل محتاجه، وهيجهزلك بعد الطباعة على طول.</p>'+
+  '<label class="'+(lic?'':'off')+'"><input type="checkbox" id="dcL"'+(lic?'':' disabled')+'><span>📜 رخصة العمارة'+(u?' '+E(bnum(u.bld)):'')+'<small>'+(lic?'ترخيص البناء الرسمي للعمارة':'رخصة العمارة دي لسه مش متاحة في البرنامج')+'</small></span></label>'+
+  '<label><input type="checkbox" id="dcF"><span>🏠 مواصفات التشطيب<small>ملحق التشطيب (ألترا سوبر لوكس)</small></span></label>'+
+  '<div class="bt"><button type="button" class="go">كمّل الطباعة</button><button type="button" class="no">مش محتاج</button></div></div>';
+ document.body.appendChild(o);const q=s=>o.querySelector(s);
+ const run=(want)=>{o.remove();try{go()}catch(e){}if(want.length)setTimeout(()=>files(want,u),700)};
+ q('.go').onclick=()=>{const w=[];if(lic&&q('#dcL').checked)w.push(['📜 رخصة العمارة '+bnum(u.bld),lic,'رخصة-عمارة-'+bnum(u.bld)+'.pdf']);if(q('#dcF').checked)w.push(['🏠 مواصفات التشطيب',FIN,'مواصفات-التشطيب.pdf']);run(w)};
+ q('.no').onclick=()=>run([]);o.addEventListener('click',e=>{if(e.target===o)o.remove()})}
+function files(L,u){const o=document.createElement('div');o.id='dcOv';o.setAttribute('data-noi18n','');
+ o.innerHTML='<div class="bx"><h3>📎 ملفات العميل جاهزة</h3><p>'+(u?'الوحدة '+E(u.code)+' – ':'')+'نزّلها أو ابعتها واتساب مع البيمنت.</p>'+L.map((f,i)=>'<div class="fl"><b>'+E(f[0])+'</b><a href="'+E(f[1])+'" download="'+E(f[2])+'" target="_blank" rel="noopener">⬇ تحميل</a>'+(navigator.canShare?'<button type="button" class="sh" data-i="'+i+'">📤 مشاركة</button>':'')+'</div>').join('')+
+  '<div class="bt"><button type="button" class="no">تمام</button></div></div>';document.body.appendChild(o);
+ o.querySelector('.no').onclick=()=>o.remove();o.addEventListener('click',e=>{if(e.target===o)o.remove()});
+ o.querySelectorAll('.sh').forEach(b=>b.onclick=async()=>{const f=L[+b.dataset.i];b.textContent='...';try{const r=await fetch(f[1]);const bl=await r.blob();const file=new File([bl],f[2],{type:'application/pdf'});if(navigator.canShare({files:[file]}))await navigator.share({files:[file],title:f[0]});else window.open(f[1],'_blank')}catch(e){}b.textContent='📤 مشاركة'});
+ try{sendLog&&sendLog({event:'docs',clientTime:new Date().toISOString(),unit:u?u.code:'',system:L.map(f=>f[2]).join(' + '),client:'',note:''})}catch(e){}}
+['printPlan','exportPdfPlan'].forEach(fn=>{const f=window[fn];if(typeof f!=='function')return;window[fn]=function(){const a=arguments,t=this;ask(()=>f.apply(t,a))}});
+
+/* ---------- فتح بيمنت بالرقم (للأونر) ---------- */
+window.serialOpen=function(){const o=document.createElement('div');o.id='dcOv';o.setAttribute('data-noi18n','');
+ o.innerHTML='<div class="bx" id="srOv"><h3>🔢 افتح بيمنت بالرقم</h3><p>اكتب رقم البيمنت اللي مكتوب تحت العنوان في الورقة (Ref. No.)</p><input id="srN" inputmode="numeric" placeholder="0123-4567" maxlength="9"><p id="srM" style="margin:10px 0 0;min-height:18px"></p><div class="bt"><button type="button" class="go">افتح</button><button type="button" class="no">إلغاء</button></div></div>';
+ document.body.appendChild(o);const q=s=>o.querySelector(s),inp=q('#srN'),M=t=>{q('#srM').textContent=t};setTimeout(()=>inp.focus(),80);
+ inp.oninput=()=>{let d=inp.value.replace(/\D/g,'').slice(0,8);inp.value=d.length>4?d.slice(0,4)+'-'+d.slice(4):d};
+ q('.no').onclick=()=>o.remove();inp.onkeydown=e=>{if(e.key==='Enter')q('.go').click()};
+ q('.go').onclick=async()=>{const sr=inp.value;if(!/^\d{4}-\d{4}$/.test(sr)){M('الرقم 8 أرقام زي 0123-4567');return}const ix=+sr.slice(0,4),code=ix<9999&&DATA[ix]?DATA[ix][0]:'';
+  M('⏳ بدوّر على البيمنت…');try{const call=b=>apiCall(Object.assign({token:SES.token},b));const r=await call({action:'offList',unit:code});if(!r||!r.ok)throw 0;
+   const rows=(r.rows||[]).slice().reverse();for(const x of rows){const g=await call({action:'offGet',id:x.id});if(!g||!g.ok)continue;let D=null;try{D=JSON.parse(g.data)}catch(e){}if(D&&D.sum&&D.sum.serial===sr&&D.st){o.remove();try{const iv=document.getElementById('invOv');if(iv&&typeof invClose==='function')invClose()}catch(e){}window.applyState(D.st);setTimeout(()=>{try{document.getElementById('plan').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},300);return}}
+   M('❌ ملقيتش بيمنت بالرقم ده'+(code?' على الوحدة '+code:'')+' – البيمنت بيتسجل لما يتطبع أو يتحمل.')}catch(e){M('تعذّر الوصول للسيرفر – جرّب تاني')}}};
+function ownBtn(){try{if(!isOwner())return}catch(e){return}const w=document.querySelector('.pkBtns');if(!w||document.getElementById('srBtn'))return;const b=document.createElement('button');b.type='button';b.className='invBtn';b.id='srBtn';b.setAttribute('data-noi18n','');b.textContent='🔢 بيمنت بالرقم';b.onclick=()=>serialOpen();w.appendChild(b)}
+setInterval(ownBtn,3000);setTimeout(ownBtn,1500);
+})();
+
+</script>
 <style>
 #verBan{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translate(-50%,-140%);opacity:0;z-index:9999;width:min(560px,calc(100vw - 20px));box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:14px;padding:14px 14px 14px 16px;border-radius:20px;color:#fff;font-family:'Cairo',Tahoma,sans-serif;direction:rtl;
  background:radial-gradient(120% 140% at 100% 0%,rgba(217,189,128,.22) 0%,rgba(217,189,128,0) 45%),linear-gradient(135deg,#0a3a32 0%,#0f5c52 58%,#0c4a41 100%);
@@ -7516,7 +7599,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261129-161749";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261129-164606";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
