@@ -321,7 +321,7 @@ select:disabled{opacity:.5}
 <div class="hint" id="lockErr" style="text-align:center"></div>
 <div style="margin-top:22px"><button class="btn ego" id="egoBtn" type="button" onclick="egoClick()">لو الـ EGO عندك عالي ومش عاوز تعتذر، دوس هنا</button></div></div>
 <div id="egoMsg" style="display:none"><p class="w-msg" style="font-size:clamp(20px,4.5vw,28px)">طز فيك، تواضع شوية وبطل لعب، يلا بقى عيد البرنامج من جديد</p><button class="btn" type="button" onclick="location.reload()">ابدأ البرنامج من جديد</button></div></div></div>
-<div class="theme" id="themeBar"><button data-t="light" onclick="setTheme('light')">Light</button><button data-t="dark" onclick="setTheme('dark')">Dark</button><button data-t="fun" onclick="setTheme('fun')">Vibrant</button><span class="tsep"></span><button id="sndBtn" onclick="sndToggle()"></button><span class="volctl"></span><span class="tsep"></span><button data-l="ar" onclick="setLang('ar')">عربي</button><button data-l="en" onclick="setLang('en')">EN</button></div>
+<div class="theme" id="themeBar"><button data-t="light" onclick="setTheme('light')">Light</button><button data-t="dark" onclick="setTheme('dark')">Dark</button><button data-t="fun" onclick="setTheme('fun')">Vibrant</button><span class="tsep"></span><button id="sndBtn" onclick="sndToggle()"></button><span class="volctl"></span><span class="tsep"></span><button data-l="ar" onclick="setLang('ar')">عربي</button><button data-l="en" onclick="setLang('en')">EN</button><button type="button" class="pwaChip" id="pwaBtn2" data-noi18n onclick="window.pwaInstall?pwaInstall():0">📲 تثبيت</button></div>
 <div id="loginOv" class="welcome hide" style="z-index:180;cursor:default"><div class="w-card" style="max-width:420px;width:100%">
 <div class="w-logos"><img class="logo" data-logo="pal" alt=""><img class="logo" data-logo="mo" alt=""></div><div class="w-rule"></div>
 <p class="w-msg" style="font-size:24px;margin-bottom:14px">تسجيل الدخول</p>
@@ -347,7 +347,7 @@ select:disabled{opacity:.5}
 <div class="recBar"><button type="button" class="recB" id="recBtn" aria-expanded="false">🕘 آخر 5 بيمنت <span class="recN" id="recN">0</span></button><button type="button" class="recB new" id="newBtn">🔄 ابدأ بيمنت جديد</button></div>
 <div class="recList" id="recList" hidden></div>
 <div class="tabs" id="unitTabs"><button type="button" class="tab on" id="utRes" onclick="setUnitMode('res')">وحدة سكنية</button><button type="button" class="tab" id="utAdm" onclick="setUnitMode('adm')">وحدة إدارية (بنك / مول)</button></div>
-<div class="pick" id="resPick"><div class="pkHead"><div class="pk-title">اختيار الوحدة</div><span class="pkBtns"><button type="button" class="invBtn dmChip" id="dmBtn" onclick="dmOpen()">🔥 <b class="dmS">0</b> • مهام النهارده<span class="dmLeft"></span></button><button type="button" class="invBtn" id="invBtn" onclick="invOpen()">🏢 شيت الوحدات المتاحة</button><button type="button" class="invBtn" id="cmpBtn" onclick="cmOpen()">⚖️ قارن بين وحدات</button><button type="button" class="invBtn" id="fuBtn" onclick="fuList()">📋 متابعاتي<span class="fuCount"></span></button></span></div>
+<div class="pick" id="resPick"><div class="pkHead"><div class="pk-title">اختيار الوحدة</div><span class="pkBtns"><button type="button" class="invBtn dmChip" id="dmBtn" onclick="dmOpen()">🔥 <b class="dmS">0</b> • مهام النهارده<span class="dmLeft"></span></button><button type="button" class="invBtn pwaChip" id="pwaBtn" onclick="window.pwaInstall?pwaInstall():0">📲 ثبّت التطبيق</button><button type="button" class="invBtn" id="invBtn" onclick="invOpen()">🏢 شيت الوحدات المتاحة</button><button type="button" class="invBtn" id="cmpBtn" onclick="cmOpen()">⚖️ قارن بين وحدات</button><button type="button" class="invBtn" id="fuBtn" onclick="fuList()">📋 متابعاتي<span class="fuCount"></span></button></span></div>
 <div class="grid"><div><label>رقم العمارة</label><select id="selB" onchange="onB()"></select></div><div><label>الدور</label><select id="selF" onchange="onF()" disabled></select></div><div><label>النموذج</label><select id="selM" onchange="onM()" disabled></select></div></div>
 <div class="hint">اختار العمارة ثم الدور ثم النموذج – أو دوس «🏢 شيت الوحدات المتاحة» وشوف العمارة كلها واختار منها على طول.</div></div>
 <div class="pick" id="auBox" style="display:none">
@@ -3115,7 +3115,7 @@ window.pmDebug={travel:i=>travel(i),game:openGame,gStart:n=>gStart(n),gDrop:()=>
 
 <style id="invCss">
 #codeWrap{display:none!important}
-.pkHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.pkHead .pk-title{margin:0}.pkBtns{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:560px){.pkBtns .invBtn{padding:8px 12px;font-size:12.5px}}
+.pkHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.pkHead .pk-title{margin:0}.pkBtns{display:flex;gap:8px;flex-wrap:wrap}.pwaSt .pwaChip{display:none!important}.pkBtns .pwaChip{background:linear-gradient(135deg,#0f5c52,#13705f)!important;color:#fff!important;border-color:#0f5c52!important}@media(max-width:560px){.pkBtns .invBtn{padding:8px 12px;font-size:12.5px}}
 .invBtn{border:1px solid var(--gold);background:linear-gradient(135deg,rgba(184,151,90,.26),rgba(184,151,90,.08));color:var(--ink);border-radius:99px;padding:9px 16px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px -10px rgba(184,151,90,.9)}
 .invBtn:hover{transform:translateY(-1px)}
 .chip.ok{background:#2e9a4a1c;color:#22783a;border-color:#2e9a4a44}
@@ -7192,6 +7192,7 @@ setInterval(badge,60000);
 /* ===== PMB:dm – 🎯 مهام النهارده (زي دولينجو): ستوري + رسالة بروكرز + متابعات، عداد أيام، نقاط، وتذكيرات ===== */
 (function(){
 window.DM_ON=true;
+const NOMIS=['donia','mv'];const noMis=()=>{try{return NOMIS.includes(String(SES&&SES.email||'').trim().toLowerCase())}catch(e){return false}};
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n0=x=>Math.round(+x||0).toLocaleString('en-US');
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -7235,8 +7236,7 @@ function missions(s){const day=plan(s),d=day.unit?desc(day.unit):null,n=fuDue();
  return[
   {id:'story',ic:'📱',xp:20,title:'ستوري النهارده',sub:d?d.kind+' '+d.area+' م² • '+d.fl+' • عمارة '+d.bld:'اعمل صورة إعلانية لأي وحدة متاحة',cta:d?'افتح الستوري جاهز':'اختار وحدة',unit:day.unit,t:day.t},
   {id:'broker',ic:'📣',xp:20,title:'رسالة تنشيط للبروكرز',sub:'رسالة جديدة كل يوم + صورة المتاح – ابعتها لجروب أو بروكر',cta:'شوف الرسالة'},
-  s.fuMode.due?{id:'fu',ic:'🔔',xp:15,title:'كلّم '+(n===1?'عميل واحد':n===2?'عميلين':n+' عملاء')+' من متابعاتك',sub:n?'ميعادهم النهارده أو متأخرين – اتصال أو واتساب بضغطة':'كلهم اتابعوا 👌',cta:'افتح متابعاتي'}
-   :{id:'fu',ic:'🤝',xp:15,title:'سجّل متابعة لعميل',sub:'أي عميل اتكلمت معاه – البرنامج هيفكرك بيه في ميعاده',cta:'سجّل متابعة'}]}
+  ...(s.fuMode.due?[{id:'fu',ic:'🔔',xp:15,title:'كلّم '+(n===1?'عميل واحد':n===2?'عميلين':n+' عملاء')+' من متابعاتك',sub:n?'ميعادهم النهارده أو متأخرين – اتصال أو واتساب بضغطة':'كلهم اتابعوا 👌',cta:'افتح متابعاتي'}]:[])]}
 
 /* ---------- العداد والمستويات ---------- */
 function streak(s){let n=0;const c=new Date(),on=k=>(s.d[k]||[]).length>0;if(!on(dk(c)))c.setDate(c.getDate()-1);
@@ -7350,11 +7350,11 @@ function render(){if(!OV)return;const s=load(),M=missions(s),dn=doneToday(s),n=s
    '<div class="dmBs"><button type="button" class="wa" id="dmWa">💬 ابعتها واتساب</button><button type="button" id="dmCp">📋 نسخ</button><button type="button" id="dmNx">🔁 صيغة تانية</button><button type="button" id="dmAv" style="grid-column:1/-1">🖼️ صورة المتاح بالأسعار</button></div>'+
    '<p>واتساب هيفتحلك تختار الجروب أو البروكر. تقدر تعدّل في الرسالة قبل ما تبعتها.</p></div><div class="dmFt"><button type="button" id="dmBk" style="background:#efe8d8;color:#14302b">↩ رجوع للمهام</button></div>'}
  else{const nt=notifState(s);
-  bd='<div class="dmBd"><div class="dmPg"><span>خلصت '+k+' من 3</span><div class="dmBar"><i style="width:'+Math.round(k/3*100)+'%"></i></div><span>'+(k===3?'🏆':'🎯')+'</span></div>'+
+  bd='<div class="dmBd"><div class="dmPg"><span>خلصت '+k+' من '+M.length+'</span><div class="dmBar"><i style="width:'+Math.round(k/M.length*100)+'%"></i></div><span>'+(k===M.length?'🏆':'🎯')+'</span></div>'+
    M.map(m=>{const ok=dn.includes(m.id);return '<div class="dmM'+(ok?' ok':'')+'" data-m="'+m.id+'"><div class="dmIc">'+(ok?'✓':m.ic)+'</div><div class="dmC"><b>'+E(m.title)+'</b><span>'+E(m.sub)+'</span><em>'+(ok?'اتعملت ✓ +':'+')+m.xp+' نقطة</em></div>'+(m.id==='story'&&m.unit?'<img class="dmTh" id="dmTh" alt="">':'')+'<button type="button" class="dmGo" data-m="'+m.id+'">'+(ok?'تاني؟':E(m.cta))+'</button></div>'}).join('')+
-   (k===3?'<div class="dmAll">🎉 عاش! خلصت مهام النهارده – شوفك بكرة 🔥</div>':'')+
+   (k===M.length?'<div class="dmAll">🎉 عاش! خلصت مهام النهارده – شوفك بكرة 🔥</div>':'')+
    (nt?'<div class="dmNt'+(nt.ok?' ok':'')+'"><div><b>'+nt.t+'</b>'+nt.s+'</div>'+(nt.b?'<button type="button" id="dmNo">'+nt.b+'</button>':'')+'</div>':'')+
-   '</div><div class="dmFt"><button type="button" id="dmCl">'+(k===3?'تمام 👌':k?'كمّل بعدين':'يلا نبدأ 💪')+'</button></div>'}
+   '</div><div class="dmFt"><button type="button" id="dmCl">'+(k===M.length?'تمام 👌':k?'كمّل بعدين':'يلا نبدأ 💪')+'</button></div>'}
  box.innerHTML=hd+bd;const q=x=>box.querySelector(x);
  q('.dmX').onclick=close;
  if(VIEW==='broker'){
@@ -7373,7 +7373,7 @@ function thumb(code,t){const k=code+'|'+t;if(!TH[k])TH[k]=(async()=>{try{const c
 function go(id){const s=load(),M=missions(s),m=M.find(x=>x.id===id);if(!m)return;
  if(id==='story'){close();if(m.unit&&window.adQuick&&adQuick(m.unit,{t:m.t,size:'story'})){setTimeout(()=>toast('📱 الستوري جاهز – دوس <em>مشاركة</em> أو <em>تحميل</em>'),700)}else{try{invOpen()}catch(e){}}return}
  if(id==='broker'){if(!OV)open({view:'broker'});else{VIEW='broker';render()}return}
- if(id==='fu'){close();try{s.fuMode&&s.fuMode.due?fuList():fuAdd()}catch(e){}}}
+ if(id==='fu'){close();try{fuList()}catch(e){}}}
 window.dmOpen=()=>open();
 window.dmTick=()=>tick();
 window.dmGo=id=>{if(id==='msg'){msgCard();return}if(id==='list'||!id)open();else go(id)};
@@ -7381,7 +7381,7 @@ window.dmGo=id=>{if(id==='msg'){msgCard();return}if(id==='list'||!id)open();else
 /* ---------- تسجيل إنجاز المهام (من الأحداث اللي البرنامج بيسجلها أصلاً) ---------- */
 let ORIG=null;
 function mark(id){const s=load(),t=today();s.d[t]=s.d[t]||[];if(s.d[t].includes(id))return;s.d[t].push(id);const m=missions(s).find(x=>x.id===id),xp=m?m.xp:10;s.xp+=xp;
- const all=['story','broker','fu'].every(x=>s.d[t].includes(x));if(all)s.xp+=15;store(s);const n=streak(s);
+ const all=missions(s).every(x=>s.d[t].includes(x.id));if(all)s.xp+=15;store(s);const n=streak(s);
  try{ORIG&&ORIG.call(window,{event:'mission',clientTime:new Date().toISOString(),unit:'',system:id+' • 🔥'+n,client:'',note:all?'all':''})}catch(e){}
  toast('✅ '+E(m?m.title:'مهمة')+' <em>+'+xp+'</em>');chip();
  if(all){setTimeout(()=>{confetti();toast('🏆 خلصت مهام النهارده! <em>+15 بونص</em> 🔥 '+n)},900)}
@@ -7389,17 +7389,17 @@ function mark(id){const s=load(),t=today();s.d[t]=s.d[t]||[];if(s.d[t].includes(
 function hook(){if(typeof window.sendLog!=='function'||window.sendLog.__dm)return;ORIG=window.sendLog;const w=function(x){try{const ev=x&&x.event,nt=String(x&&x.note||'');
   if(ev==='ad_image'&&/download|share/.test(nt))mark('story');
   else if(ev==='avail_image')mark('broker');
-  else if(ev==='followup'){const s=load();if(s.fuMode&&s.fuMode.due&&s.fuMode.date===today()?/تأجيل|حجز|مش مهتم|تعديل|جديدة/.test(nt):/جديدة/.test(nt))mark('fu')}}catch(e){}return ORIG.apply(this,arguments)};w.__dm=true;window.sendLog=w}
+  else if(ev==='followup'){const s=load();if(s.fuMode&&s.fuMode.due&&s.fuMode.date===today()&&/تأجيل|حجز|مش مهتم|تعديل|جديدة/.test(nt))mark('fu')}}catch(e){}return ORIG.apply(this,arguments)};w.__dm=true;window.sendLog=w}
 
 /* ---------- الشريحة في الصفحة ---------- */
-function chip(){const s=load(),n=streak(s),dn=doneToday(s).length;document.querySelectorAll('.dmChip').forEach(b=>{const x=b.querySelector('.dmS'),l=b.querySelector('.dmLeft');if(x)x.textContent=n;if(l)l.textContent=dn<3?String(3-dn):''})}
+function chip(){const s=load(),n=streak(s),dn=doneToday(s).length,tot=missions(s).length;document.querySelectorAll('.dmChip').forEach(b=>b.style.display=noMis()?'none':'');document.querySelectorAll('.dmChip').forEach(b=>{const x=b.querySelector('.dmS'),l=b.querySelector('.dmLeft');if(x)x.textContent=n;if(l)l.textContent=dn<tot?String(tot-dn):''})}
 
 /* ---------- التذكيرات ---------- */
 const SLOTS=[['story',11,'📱 ستوري النهارده جاهز','وحدة النهارده وتصميمها جاهزين – دوس وانزلها في ثانية'],['broker',14,'📣 وقت رسالة البروكرز','رسالة النهارده جاهزة – ابعتها لجروب البروكرز'],['fu',19,'🔔 متابعات النهارده','فيه عملاء مستنيين منك مكالمة أو رسالة']];
 function notifState(s){if(!('Notification' in window))return{t:'🔔 التذكيرات',s:'المتصفح ده مش بيدعم التذكيرات – نزّل البرنامج كتطبيق على موبايلك.',ok:false};
  const p=Notification.permission;if(p==='granted'&&s.notif)return{t:'🔔 التذكيرات شغالة',s:'هفكرك الساعة 11 الصبح و2 الضهر و7 بالليل لو فيه مهمة لسه.',ok:true};
  if(p==='denied')return{t:'🔕 التذكيرات مقفولة',s:'افتحها من إعدادات المتصفح للموقع ده (الإشعارات).',ok:false};
- return{t:'🔔 فعّل التذكيرات',s:'زي دولينجو – هفكرك بمهام كل يوم في مواعيدها.',b:'فعّل'}}
+ return{t:'🔔 فعّل التذكيرات',s:'هفكرك بمهام كل يوم في مواعيدها.',b:'فعّل'}}
 async function enableNotif(){try{const p=await Notification.requestPermission();const s=load();if(p==='granted'){s.notif=true;store(s);show('🎉 التذكيرات اشتغلت','هفكرك بمهام النهارده في مواعيدها 🔥','list');periodic()}else{s.notif=false;store(s)}render()}catch(e){}}
 async function show(title,body,m){try{const reg=navigator.serviceWorker&&await Promise.race([navigator.serviceWorker.getRegistration(),new Promise(r=>setTimeout(()=>r(null),1500))]);
   const o={body,icon:'media/icon-192.png',badge:'media/icon-192.png',tag:'pp-dm-'+m,lang:'ar',dir:'rtl',data:{m}};if(reg&&reg.showNotification){await reg.showNotification(title,o);return}
@@ -7409,7 +7409,7 @@ function nudge(sl){css();let b=document.getElementById('dmNudge');if(b)b.remove(
  b.innerHTML='<span class="i">'+sl[2].split(' ')[0]+'</span><div>'+E(sl[2].replace(/^\S+\s/,''))+'<small>'+E(sl[3])+'</small></div><button type="button">يلا</button><button type="button" class="x" aria-label="بعدين">✕</button>';document.body.appendChild(b);
  b.querySelector('button').onclick=()=>{b.remove();window.dmGo(sl[0])};b.querySelector('.x').onclick=()=>b.remove();setTimeout(()=>{if(b.isConnected)b.remove()},25000)}
 function busy(){return ['loginOv','welcome','lock','ryAsk','wnOv','pwaOv','offerOv','pmOv','avOv','rfOv','dshOv','invOv','viewOv','dmOv'].some(id=>{const e=document.getElementById(id);return e&&!e.classList.contains('hide')&&!e.hidden&&getComputedStyle(e).display!=='none'})||!!document.querySelector('.fuOv')||!!(document.getElementById('pwaBar')&&document.getElementById('pwaBar').classList.contains('on'))}
-function tick(){const s=load(),h=new Date().getHours(),dn=doneToday(s);if(!ses())return;
+function tick(){const s=load(),h=new Date().getHours(),dn=doneToday(s);if(!ses()||noMis())return;
  for(const sl of SLOTS){const k=today()+':'+sl[0];if(h<sl[1]||h>=22||dn.includes(sl[0])||s.nt[k])continue;
   if(sl[0]==='fu'&&!fuDue())continue;
   if(document.visibilityState==='visible'){if(busy())continue;s.nt[k]=1;store(s);sent(sl[0]);nudge(sl)}
@@ -7438,8 +7438,8 @@ function swState(s){try{if(!('caches' in window))return;const st={date:today(),d
 
 /* ---------- التشغيل ---------- */
 let LAST=0;['pointerdown','keydown','input'].forEach(ev=>document.addEventListener(ev,()=>{LAST=Date.now()},true));
-function soft(){const s=load(),dn=doneToday(s).length,n=streak(s);s.shown=today();store(s);nudge(['list',0,'🎯 مهام النهارده جاهزة',(3-dn)+' مهام مستنياك'+(n?' • العداد 🔥'+n:'')+' – خلّصها وزوّد نقاطك'])}
-function auto(){const s=load();chip();swState(s);if(s.shown===today())return;let k=0;(function w(){if(++k>90)return;if(!ses()||busy()){setTimeout(w,4000);return}const s2=load();if(s2.shown===today())return;
+function soft(){const s=load(),dn=doneToday(s).length,n=streak(s);s.shown=today();store(s);nudge(['list',0,'🎯 مهام النهارده جاهزة',(missions(s).length-dn)+' مهام مستنياك'+(n?' • العداد 🔥'+n:'')+' – خلّصها وزوّد نقاطك'])}
+function auto(){const s=load();chip();swState(s);if(noMis()||s.shown===today())return;let k=0;(function w(){if(++k>90)return;if(!ses()||busy()){setTimeout(w,4000);return}const s2=load();if(s2.shown===today())return;
  const c=document.getElementById('code'),working=Date.now()-LAST<8000||(c&&c.value.trim());if(working)soft();else open()})()}
 function boot(){css();hook();chip();const m=new URLSearchParams(location.search).get('m');
  if(m){try{history.replaceState(null,'',location.pathname)}catch(e){}let k=0;(function w(){if(++k>40)return;if(!ses()||busy()){setTimeout(w,700);return}const s=load();s.shown=today();store(s);window.dmGo(m)})()}
@@ -7471,6 +7471,7 @@ const s=document.createElement('style');s.id='uiFixCss';s.textContent=`
  #themeBar.open #sndBtn{flex:1 1 40%;order:1}
  #themeBar.open .volctl{flex:1 1 52%;order:2;justify-content:center;min-height:42px}
  #themeBar.open>[data-l]{flex:1 1 40%;order:3}
+ #themeBar.open #pwaBtn2{flex-basis:100%;order:4;background:#0f5c52!important;color:#fff!important}
  #themeBar.open #tbTog{order:9;flex:1 1 100%;width:auto;height:42px;border-radius:12px!important;font-size:14px!important;font-weight:800;background:rgba(127,127,127,.12)}
  .surprise{width:54px;height:54px;padding:0!important;font-size:0!important;border-radius:50%!important;display:flex;align-items:center;justify-content:center}
  .surprise span{font-size:26px;line-height:1}
@@ -7515,7 +7516,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261129-020439";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261129-161342";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
@@ -7544,17 +7545,22 @@ var n=0;(function wait(){if(++n>600)return;if(document.readyState!=="complete"||
 <script>(function(){if(!/^https:/.test(location.protocol)||!('serviceWorker' in navigator))return;
 window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
 var K='pp-pwa-no',st=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ev=null,bar=document.getElementById('pwaBar');
-if(st)return;function no(){try{return +localStorage.getItem(K)>Date.now()}catch(e){return false}}
-var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios|edgios/i.test(navigator.userAgent);
+if(st){document.documentElement.classList.add('pwaSt');return}function no(){try{return +localStorage.getItem(K)>Date.now()}catch(e){return false}}
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
 function busy(){var ids=['loginOv','welcome','lock','ryAsk','offerOv','pmOv','viewOv','avOv','rfOv','dshOv','dmOv','invOv','wnOv'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&!e.classList.contains('hide')&&!e.hidden&&getComputedStyle(e).display!=='none')return true}return !!document.querySelector('.fuOv')}
 function show(){if(no())return;var n=0;(function w(){if(++n>200)return;if(busy()){setTimeout(w,4000);return}bar.classList.add('on')})()}
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;setTimeout(show,15000)});
 if(ios)setTimeout(show,20000);
 window.addEventListener('appinstalled',function(){bar.classList.remove('on')});
 document.getElementById('pwaNo').onclick=function(){bar.classList.remove('on');try{localStorage.setItem(K,String(Date.now()+14*864e5))}catch(e){}};
-document.getElementById('pwaGo').onclick=function(){if(ev){ev.prompt();ev.userChoice.then(function(){ev=null;bar.classList.remove('on')});return}
- var o=document.createElement('div');o.id='pwaOv';o.setAttribute('dir','rtl');o.innerHTML='<div class="bx"><h3>📲 تثبيت البرنامج على الآيفون</h3><ol><li>من Safari دوس زرار المشاركة <b>⬆️</b> اللي تحت</li><li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> <bdi dir="ltr">(Add to Home Screen)</bdi></li><li>دوس <b>«إضافة»</b> – هتلاقي أيقونة بالميرا على الشاشة</li></ol><button type="button">تمام</button></div>';
- document.body.appendChild(o);o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON'){o.remove();bar.classList.remove('on')}}};
+function guide(){var and=/android/i.test(navigator.userAgent),iosAny=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ var t=iosAny?'<h3>📲 تثبيت البرنامج على الآيفون</h3><ol><li>دوس زرار المشاركة <b>⬆️</b> (في Safari تحت، وفي Chrome فوق جنب العنوان)</li><li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> <bdi dir="ltr">(Add to Home Screen)</bdi></li><li>دوس <b>«إضافة»</b> – هتلاقي أيقونة بالميرا على الشاشة</li></ol>'
+  :and?'<h3>📲 تثبيت البرنامج على الأندرويد</h3><ol><li>من Chrome دوس النقط التلاتة <b>⋮</b> فوق</li><li>اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b></li><li>دوس <b>«تثبيت»</b> – هتلاقي أيقونة بالميرا مع التطبيقات</li></ol>'
+  :'<h3>💻 تثبيت البرنامج على الكمبيوتر</h3><ol><li>من Chrome أو Edge دوس أيقونة التثبيت <b>⊕</b> في آخر خانة العنوان فوق</li><li>أو من القايمة <b>⋮</b> اختار «تثبيت بالميرا»</li><li>هيفتح كبرنامج لوحده وتلاقيه في سطح المكتب</li></ol>';
+ var o=document.createElement('div');o.id='pwaOv';o.setAttribute('dir','rtl');o.setAttribute('data-noi18n','');o.innerHTML='<div class="bx">'+t+'<button type="button">تمام</button></div>';
+ document.body.appendChild(o);o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON'){o.remove();bar.classList.remove('on')}}}
+window.pwaInstall=function(){if(ev){ev.prompt();ev.userChoice.then(function(){ev=null;bar.classList.remove('on')});return}guide()};
+document.getElementById('pwaGo').onclick=window.pwaInstall;
 })();</script>
 </body>
 </html>
