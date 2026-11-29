@@ -7565,11 +7565,11 @@ function fname(){let n='';try{n=(document.getElementById('name').value||'').trim
 async function buildPdf(want){const ov=busyOv('بجهز ملف PDF للعميل');const P=t=>{const e=document.getElementById('dcP');if(e)e.textContent=t};
  try{const [h2c,PL]=await Promise.all([lib('vendor/html2canvas.min.js','html2canvas'),lib('vendor/pdf-lib.min.js','PDFLib')]);
   try{logPrint()}catch(e){}
-  let fitted=false;try{doFit();fitted=true}catch(e){}
+  try{window.ppUnfit&&ppUnfit()}catch(e){}let fitted=false;try{doFit();fitted=true}catch(e){}
   const pages=[...document.querySelectorAll('#planBody .paper')];const doc=await PL.PDFDocument.create();const A4=[595.28,841.89];
   for(let i=0;i<pages.length;i++){P('صفحة البيمنت '+(i+1)+' من '+pages.length);const cv=await h2c(pages[i],{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
    const jb=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));const img=await doc.embedJpg(await jb.arrayBuffer());const pg=doc.addPage(A4);const sc=Math.min(A4[0]/img.width,A4[1]/img.height);const w=img.width*sc,h=img.height*sc;pg.drawImage(img,{x:(A4[0]-w)/2,y:A4[1]-h,width:w,height:h})}
-  if(fitted)try{undoFit()}catch(e){}
+  if(fitted)try{undoFit()}catch(e){}try{window.ppFit&&setTimeout(ppFit,200)}catch(e){}
   for(const f of want){P('بضيف '+f[0]);const b=await (await fetch(f[1])).arrayBuffer();const src=await PL.PDFDocument.load(b,{ignoreEncryption:true});const cp=await doc.copyPages(src,src.getPageIndices());cp.forEach(x=>doc.addPage(x))}
   const bytes=await doc.save();const blob=new Blob([bytes],{type:'application/pdf'});done(blob,want)}
  catch(e){console.error(e);const t=document.getElementById('dcT');if(t)t.textContent='معرفتش أجهز الملف 😕';const pp=document.getElementById('dcP');if(pp)pp.innerHTML='اتأكد إن النت شغال وجرّب تاني.<br><button type="button" style="margin-top:10px;border:0;border-radius:10px;padding:8px 14px;background:#0f5c52;color:#fff;font:inherit;font-weight:800" onclick="this.closest(\'#dcOv\').remove()">تمام</button>'}}
@@ -7737,6 +7737,17 @@ window.addEventListener('offline',off);window.addEventListener('online',off);
 function boot(){hook();const t=()=>{if(ses()&&!document.getElementById('tabBar'))tabs()};t();setInterval(t,3000);if(!navigator.onLine)off()}
 if(document.readyState==='complete')boot();else window.addEventListener('load',boot);
 })();
+/* ===== ورقة البيمنت على الموبايل: تتصغر على قد عرض الشاشة كاملة بدل ما تتقص (والطباعة/PDF بحجمها الطبيعي) ===== */
+(function(){
+let t=null;
+function fit(){const w=document.querySelector('#planBody .scroll');if(!w)return;w.style.zoom='';if(window.innerWidth>760||document.body.classList.contains('printing'))return;
+ const pp=w.querySelector('.paper');if(!pp)return;const need=Math.max(pp.scrollWidth,pp.offsetWidth),avail=w.clientWidth;if(need>avail+2)w.style.zoom=(avail/need).toFixed(4)}
+window.ppFit=fit;window.ppUnfit=()=>{const w=document.querySelector('#planBody .scroll');if(w)w.style.zoom=''};
+const q=()=>{clearTimeout(t);t=setTimeout(fit,120)};
+function boot(){const pb=document.getElementById('planBody');if(pb)new MutationObserver(q).observe(pb,{childList:true,subtree:true});window.addEventListener('resize',q);window.addEventListener('orientationchange',q);
+ window.addEventListener('beforeprint',window.ppUnfit);window.addEventListener('afterprint',()=>setTimeout(fit,300));q()}
+if(document.readyState==='complete')boot();else window.addEventListener('load',boot);
+})();
 
 </script>
 <style>
@@ -7766,7 +7777,7 @@ if(document.readyState==='complete')boot();else window.addEventListener('load',b
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261129-230710";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261129-234624";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
