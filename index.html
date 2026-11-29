@@ -7544,12 +7544,12 @@ button.pmHero::after{content:"";position:absolute;top:0;bottom:0;width:38%;left:
 /* ---------- سؤال قبل الطباعة ---------- */
 function ask(go,pdf){let u=null;try{const I=unitInfo();u=I&&I.u}catch(e){}const lic=licUrl(u);
  const o=document.createElement('div');o.id='dcOv';o.setAttribute('data-noi18n','');
- o.innerHTML='<div class="bx" role="dialog" aria-modal="true"><h3>📎 محتاج تبعت للعميل حاجة مع البيمنت؟</h3><p>'+(pdf?'علّم على اللي العميل محتاجه، وهيتحط مع البيمنت في ملف PDF واحد تبعته على طول.':'علّم على اللي العميل محتاجه، وهيجهزلك بعد الطباعة على طول.')+'</p>'+
+ o.innerHTML='<div class="bx" role="dialog" aria-modal="true"><h3>📎 محتاج تبعت للعميل حاجة مع البيمنت؟</h3><p>'+(pdf?'علّم على اللي العميل محتاجه، وهيتحط مع البيمنت في ملف PDF واحد تبعته على طول.':'علّم على اللي العميل محتاجه، وهيتطبع ورا البيمنت في نفس الملف (اختار «حفظ كـ PDF»).')+'</p>'+
   '<label class="'+(lic?'':'off')+'"><input type="checkbox" id="dcL"'+(lic?'':' disabled')+'><span>📜 رخصة العمارة'+(u?' '+E(bnum(u.bld)):'')+'<small>'+(lic?'ترخيص البناء الرسمي للعمارة':'رخصة العمارة دي لسه مش متاحة في البرنامج')+'</small></span></label>'+
   '<label><input type="checkbox" id="dcF"><span>🏠 مواصفات التشطيب<small>ملحق التشطيب (ألترا سوبر لوكس)</small></span></label>'+
-  '<div class="bt"><button type="button" class="go">'+(pdf?'📄 جهّز ملف PDF':'كمّل الطباعة')+'</button><button type="button" class="no">مش محتاج</button></div></div>';
+  '<div class="bt"><button type="button" class="go">'+(pdf?'📄 جهّز ملف PDF':'🖨️ كمّل الطباعة')+'</button><button type="button" class="no">مش محتاج</button></div></div>';
  document.body.appendChild(o);const q=s=>o.querySelector(s);
- const run=(want)=>{o.remove();if(pdf){buildPdf(want);return}try{go()}catch(e){}if(want.length)setTimeout(()=>files(want,u),700)};
+ const run=(want)=>{o.remove();if(pdf){buildPdf(want);return}addPrintPages(want).then(()=>{try{go()}catch(e){}})};
  q('.go').onclick=()=>{const w=[];if(lic&&q('#dcL').checked)w.push(['📜 رخصة العمارة '+bnum(u.bld),lic,'رخصة-عمارة-'+bnum(u.bld)+'.pdf']);if(q('#dcF').checked)w.push(['🏠 مواصفات التشطيب',FIN,'مواصفات-التشطيب.pdf']);run(w)};
  q('.no').onclick=()=>run([]);o.addEventListener('click',e=>{if(e.target===o)o.remove()})}
 function files(L,u){const o=document.createElement('div');o.id='dcOv';o.setAttribute('data-noi18n','');
@@ -7558,6 +7558,15 @@ function files(L,u){const o=document.createElement('div');o.id='dcOv';o.setAttri
  o.querySelector('.no').onclick=()=>o.remove();o.addEventListener('click',e=>{if(e.target===o)o.remove()});
  o.querySelectorAll('.sh').forEach(b=>b.onclick=async()=>{const f=L[+b.dataset.i];b.textContent='...';try{const r=await fetch(f[1]);const bl=await r.blob();const file=new File([bl],f[2],{type:'application/pdf'});if(navigator.canShare({files:[file]}))await navigator.share({files:[file],title:f[0]});else window.open(f[1],'_blank')}catch(e){}b.textContent='📤 مشاركة'});
  try{sendLog&&sendLog({event:'docs',clientTime:new Date().toISOString(),unit:u?u.code:'',system:L.map(f=>f[2]).join(' + '),client:'',note:''})}catch(e){}}
+/* الصفحات الإضافية (رخصة/تشطيبات) بتتطبع مع البيمنت في نفس نافذة الطباعة – ورقة البيمنت نفسها زي ما هي */
+const IMGS={'docs/license-20.pdf':2,'docs/license-37.pdf':2,'docs/license-39.pdf':2,'docs/license-42.pdf':2,'docs/finishing-1p.pdf':1};
+const pst=document.createElement('style');pst.textContent='.dcPg{display:none}@media print{.dcPg{display:block!important;break-before:page;page-break-before:always;text-align:center;margin:0}.dcPg img{display:block;margin:0 auto;max-width:100%;max-height:270mm;object-fit:contain}}';document.head.appendChild(pst);
+function clearPrintPages(){document.querySelectorAll('.dcPg').forEach(e=>e.remove())}
+window.addEventListener('afterprint',()=>setTimeout(clearPrintPages,500));
+function addPrintPages(want){clearPrintPages();if(!want||!want.length)return Promise.resolve();const host=document.getElementById('planBody');if(!host)return Promise.resolve();const ps=[];
+ want.forEach(f=>{const n=IMGS[f[1]]||0,b=f[1].replace(/^docs\//,'docs/img/').replace(/\.pdf$/,'');for(let i=1;i<=n;i++){const d=document.createElement('div');d.className='dcPg';const im=new Image();im.alt='';im.src=b+'-'+i+'.jpg';d.appendChild(im);host.appendChild(d);ps.push(new Promise(r=>{if(im.complete)r();im.onload=r;im.onerror=r;setTimeout(r,8000)}))}});
+ try{sendLog&&sendLog({event:'docs',clientTime:new Date().toISOString(),unit:(()=>{try{return unitInfo().u.code}catch(e){return ''}})(),system:'print + '+want.map(f=>f[2]).join(' + '),client:'',note:''})}catch(e){}
+ return Promise.all(ps)}
 /* ---------- PDF واحد: البيمنت + الرخصة + التشطيبات (شغال على الموبايل من غير نافذة الطباعة) ---------- */
 const libs={};function lib(src,g){if(window[g])return Promise.resolve(window[g]);if(!libs[src])libs[src]=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=src;sc.onload=()=>ok(window[g]);sc.onerror=no;document.head.appendChild(sc)});return libs[src]}
 function busyOv(t){let o=document.getElementById('dcOv');if(o)o.remove();o=document.createElement('div');o.id='dcOv';o.setAttribute('data-noi18n','');o.innerHTML='<div class="bx" style="text-align:center"><div style="font-size:38px">⏳</div><h3 id="dcT">'+E(t)+'</h3><p id="dcP">ثواني وجاهز…</p></div>';document.body.appendChild(o);return o}
@@ -7566,7 +7575,7 @@ function fname(){let n='';try{n=(document.getElementById('name').value||'').trim
 function arFix(doc){const W=doc.defaultView,AR=/[؀-ۿ]/,MX=/[0-9A-Za-z()\[\]]/;const tw=doc.createTreeWalker(doc.body,4),L=[];let n;while(n=tw.nextNode()){const t=n.nodeValue;if(t&&AR.test(t)&&MX.test(t)&&n.parentElement&&n.parentElement.closest('.paper'))L.push(n)}
  L.forEach(n=>{try{const el=n.parentElement,cs=W.getComputedStyle(el),fs=parseFloat(cs.fontSize)||14,txt=n.nodeValue.replace(/\s+/g,' ');if(!txt.trim())return;
   const k=3,c=doc.createElement('canvas'),x=c.getContext('2d'),font=cs.fontStyle+' '+cs.fontWeight+' '+fs+'px '+cs.fontFamily;x.font=font;const w=Math.ceil(x.measureText(txt).width)+2,h=Math.ceil(fs*1.35);
-  c.width=w*k;c.height=h*k;x.scale(k,k);x.font=font;x.fillStyle=cs.color;x.textBaseline='middle';x.direction=(cs.direction==='rtl'||/^[^A-Za-z0-9]*[؀-ۿ]/.test(txt.trim()))?'rtl':'ltr';x.textAlign=x.direction==='rtl'?'right':'left';x.fillText(txt,x.direction==='rtl'?w-1:1,h/2+fs*.06);
+  c.width=w*k;c.height=h*k;x.scale(k,k);x.font=font;x.fillStyle=cs.color;x.textBaseline='middle';x.direction=(cs.direction==='rtl'||/^[^A-Za-z0-9]*[؀-ۿ]/.test(txt.trim()))?'rtl':'ltr';x.textAlign=x.direction==='rtl'?'right':'left';x.fillText((x.direction==='rtl'?'\u202B':'\u202A')+txt+'\u202C',x.direction==='rtl'?w-1:1,h/2+fs*.06);
   const im=doc.createElement('img');im.src=c.toDataURL('image/png');im.style.cssText='display:inline-block;width:'+w+'px;height:'+h+'px;vertical-align:middle;margin:0;border:0;max-width:none';n.replaceWith(im)}catch(e){}})}
 async function buildPdf(want){const ov=busyOv('بجهز ملف PDF للعميل');const P=t=>{const e=document.getElementById('dcP');if(e)e.textContent=t};
  try{const [h2c,PL]=await Promise.all([lib('vendor/html2canvas.min.js','html2canvas'),lib('vendor/pdf-lib.min.js','PDFLib')]);
@@ -7574,7 +7583,7 @@ async function buildPdf(want){const ov=busyOv('بجهز ملف PDF للعميل'
   try{window.ppUnfit&&ppUnfit()}catch(e){}let fitted=false;try{doFit();fitted=true}catch(e){}
   const pages=[...document.querySelectorAll('#planBody .paper')];const dw=document.querySelector('#planBody .drawwrap');if(dw){const im=dw.querySelector('img');if(im&&im.offsetWidth&&!(im.complete&&!im.naturalWidth)){if(!im.complete)await new Promise(r=>{im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true});setTimeout(r,8000)});if(im.naturalWidth)pages.push(dw)}}const doc=await PL.PDFDocument.create();const A4=[595.28,841.89];
   for(let i=0;i<pages.length;i++){P((pages[i].classList.contains('drawwrap')?'رسمة الوحدة':'صفحة البيمنت')+' '+(i+1)+' من '+pages.length);const cv=await h2c(pages[i],{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,onclone:arFix,ignoreElements:e=>e.classList&&(e.classList.contains('noprint')||e.classList.contains('dsegs'))});
-   const jb=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));const img=await doc.embedJpg(await jb.arrayBuffer());const pg=doc.addPage(A4);const sc=Math.min(A4[0]/img.width,A4[1]/img.height);const w=img.width*sc,h=img.height*sc;pg.drawImage(img,{x:(A4[0]-w)/2,y:A4[1]-h,width:w,height:h})}
+   const jb=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));const img=await doc.embedJpg(await jb.arrayBuffer());const pg=doc.addPage(A4);const M=28,sc=Math.min((A4[0]-2*M)/img.width,(A4[1]-2*M)/img.height);const w=img.width*sc,h=img.height*sc;pg.drawImage(img,{x:(A4[0]-w)/2,y:A4[1]-M-h,width:w,height:h})}
   if(fitted)try{undoFit()}catch(e){}try{window.ppFit&&setTimeout(ppFit,200)}catch(e){}
   for(const f of want){P('بضيف '+f[0]);const b=await (await fetch(f[1])).arrayBuffer();const src=await PL.PDFDocument.load(b,{ignoreEncryption:true});const cp=await doc.copyPages(src,src.getPageIndices());cp.forEach(x=>doc.addPage(x))}
   const bytes=await doc.save();const blob=new Blob([bytes],{type:'application/pdf'});done(blob,want)}
@@ -7589,8 +7598,8 @@ function done(blob,want){const nm=fname(),file=new File([blob],nm,{type:'applica
  try{sendLog&&sendLog({event:'docs',clientTime:new Date().toISOString(),unit:(()=>{try{return unitInfo().u.code}catch(e){return ''}})(),system:'pdf'+(want.length?' + '+want.map(f=>f[2]).join(' + '):''),client:'',note:''})}catch(e){}}
 window.clientPdf=buildPdf;
 /* الطباعة: نفس السؤال + طباعة عادية. تحميل PDF: السؤال وبعدين ملف واحد مدمج */
-{const f=window.printPlan;if(typeof f==='function')window.printPlan=function(){const a=arguments,t=this;const app=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;if(app){ask(null,true);return}ask(()=>f.apply(t,a))}}
-window.exportPdfPlan=function(){ask(null,true)};
+{const f=window.printPlan;window.__rawPrint=f;if(typeof f==='function')window.printPlan=function(){if(window.__noAsk){return f.apply(this,arguments)}const a=arguments,t=this;const app=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;if(app){ask(null,true);return}ask(()=>f.apply(t,a))}}
+{const ex=window.exportPdfPlan;window.exportPdfPlan=function(){const app=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;if(app||typeof ex!=='function'){ask(null,true);return}ask(()=>{window.__noAsk=true;try{ex()}finally{setTimeout(()=>{window.__noAsk=false},1500)}})}}
 
 /* ---------- فتح بيمنت بالرقم (للأونر) ---------- */
 window.serialOpen=function(){const o=document.createElement('div');o.id='dcOv';o.setAttribute('data-noi18n','');
@@ -7786,7 +7795,7 @@ if(document.readyState==='complete')boot();else window.addEventListener('load',b
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261130-000817";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261130-003806";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
