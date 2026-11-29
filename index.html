@@ -3857,9 +3857,9 @@ const TPL=[['t1','لايف ستايل','beach'],['t2','المسقط والتفا
 /* أنظمة السداد اللي تظهر على الصورة – مش مربوطة بالنظام المختار في البيمنت */
 const PAYS={p10:[10,10,'10% مقدم – 10 سنين',1],p8:[5,8,'5% مقدم – 8 سنين'],custom:[0,0,'مخصص'],none:[0,0,'من غير سداد']};
 const INTERIORS=[['in_living.jpg','الريسبشن'],['in_kitchen.jpg','المطبخ'],['in_bed.jpg','غرفة النوم'],['in_bath.jpg','الحمام']];
-const AD={t:'t1',cv:{},plan:'auto',pay:'p10',cdp:10,cy:10,dpAmt:false,price:false,qr:false,size:'post',bv:0,fv:0};
-try{const o=JSON.parse(localStorage.getItem('pp-ad2')||'{}');if(o.t)AD.t=o.t;if(o.cv)AD.cv=o.cv;['plan','pay'].forEach(k=>{if(o[k])AD[k]=o[k]});if(!PAYS[AD.pay])AD.pay='p10';if(+o.cdp>0)AD.cdp=+o.cdp;if(+o.cy>0)AD.cy=+o.cy;AD.price=!!o.price;AD.dpAmt=!!o.dpAmt;AD.qr=o.qr2===true;if(o.size==='story')AD.size='story'}catch(e){}
-const saveAD=()=>{try{localStorage.setItem('pp-ad2',JSON.stringify({t:AD.t,cv:AD.cv,plan:AD.plan,pay:AD.pay,cdp:AD.cdp,cy:AD.cy,dpAmt:AD.dpAmt,price:AD.price,qr2:AD.qr,size:AD.size}))}catch(e){}};
+const AD={t:'t1',cv:{},plan:'plan',pay:'p10',cdp:10,cy:10,dpAmt:false,price:false,qr:false,size:'post',bv:0,fv:0};
+try{const o=JSON.parse(localStorage.getItem('pp-ad2')||'{}');if(o.t)AD.t=o.t;if(o.cv)AD.cv=o.cv;if(o.pay)AD.pay=o.pay;if(o.plan2)AD.plan=o.plan2;if(!PAYS[AD.pay])AD.pay='p10';if(+o.cdp>0)AD.cdp=+o.cdp;if(+o.cy>0)AD.cy=+o.cy;AD.price=!!o.price;AD.dpAmt=!!o.dpAmt;AD.qr=o.qr2===true;if(o.size==='story')AD.size='story'}catch(e){}
+const saveAD=()=>{try{localStorage.setItem('pp-ad2',JSON.stringify({t:AD.t,cv:AD.cv,plan2:AD.plan,pay:AD.pay,cdp:AD.cdp,cy:AD.cy,dpAmt:AD.dpAmt,price:AD.price,qr2:AD.qr,size:AD.size}))}catch(e){}};
 const covOf=t=>AD.cv[t]||(TPL.find(x=>x[0]===t)||TPL[0])[2];
 const n0=x=>Math.round(+x||0).toLocaleString('en-US');
 /* المساحة بالظبط من غير تقريب (112.5 تفضل 112.5) */
@@ -3921,9 +3921,9 @@ function drawQR(g,d,x,y,s){if(!AD.qr||typeof qrcode!=='function')return false;tr
 
 const PLC={};
 function planImg(u){const k=[u.code,AD.plan,(typeof DRAWUP!=='undefined'&&DRAWUP[u.code]||'').length,u.ua,u.ga,u.ra].join('|');if(!PLC[k]){PLC[k]=planImg0(u);PLC[k].then(r=>{if(!r)delete PLC[k]})}return PLC[k]}
-async function planImg0(u){const want=AD.plan==='auto'?(rAvail(u)&&!DRAWUP[u.code]?'open':'plan'):AD.plan;
+async function planImg0(u){const want=AD.plan==='open'&&rAvail(u)&&!DRAWUP[u.code]?'open':'plan';
  const tryR=async()=>{if(!rAvail(u))throw new Error('nor');const r=await fetch(rUrl(u,'open'));if(!r.ok)throw new Error('http');const bm=await createImageBitmap(await r.blob());const b=PLANBOX[rKey(u)];return{im:bm,box:b||null}};
- const tryP=async()=>({im:await createImageBitmap(await planBlob(u)),box:null});
+ const tryP=async()=>({im:await createImageBitmap(await planBlob(u)),box:(DRAWUP[u.code]?null:PLANBOX[rKey(u)])||null});
  try{return await (want==='open'?tryR().catch(tryP):tryP().catch(tryR))}catch(e){return null}}
 async function noPlan(g,x,y,w,h,r){const tw=await img(MED('tower.jpg')).catch(()=>null);g.save();rr(g,x,y,w,h,r||10);g.clip();if(tw)cover(g,tw,x,y,w,h,.5,.45);vgrad(g,x,y+h-110,w,y+h,[[0,'rgba(12,44,37,0)'],[1,'rgba(12,44,37,.85)']]);g.restore();T(g,'المسقط التفصيلي عند مسؤول المبيعات',x+w/2,y+h-28,'700 22px '+AR,'#fff','center')}
 function drawPlan(g,P,x,y,w,h){if(!P)return false;const im=P.im,b=P.box||[0,0,1,1],sx=b[0]*im.width,sy=b[1]*im.height,sw=(b[2]-b[0])*im.width,sh=(b[3]-b[1])*im.height,s=Math.min(w/sw,h/sh),dw=sw*s,dh=sh*s;g.drawImage(im,sx,sy,sw,sh,x+(w-dw)/2,y+(h-dh)/2,dw,dh);return true}
@@ -3975,9 +3975,11 @@ async function t2(g,d){const A=await assets('t2',d.u,true),HH=470;
   T(g,r[0],SX-44,y+sh/2-8,'500 19px '+AR,MUT);const vf=fit(g,r[1],SX-44-SL,26,'800 #px '+AR,'rtl',16);T(g,ell(g,r[1],vf,SX-44-SL),SX-44,y+sh/2+24,vf,/^(السعر|المقدم)/.test(r[0])?'#9A7426':BR);
   if(i<sp.length-1){g.fillStyle=LINE;g.fillRect(SL,y+sh,SX-SL-44,1)}});
  /* interiors */
- const IY=PY+PHh+22,gap=12,iw=(W-100-gap*3)/4,ih=118;
- A.ins.forEach((im,i)=>{const x=W-50-(i+1)*iw-i*gap;g.save();rr(g,x,IY,iw,ih,14);g.clip();g.fillStyle='#ddd';g.fillRect(x,IY,iw,ih);if(im)cover(g,im,x,IY,iw,ih);g.restore();
-  const lb=(i===2&&d.ta==='استوديو')?'منطقة النوم':INTERIORS[i][1];T(g,lb,x+iw/2,IY+ih+30,'600 20px '+AR,BR,'center')});
+ /* صور الداخل حسب نوع الوحدة: الاستوديو مفيهوش غرفة نوم منفصلة */
+ const isSt=d.ta==='استوديو',nb=(String(d.u.spec||'').match(/\d+/)||[1])[0]*1,IL=isSt?[[0,'المعيشة والنوم'],[1,'المطبخ'],[3,'الحمام']]:[[0,'الريسبشن'],[1,'المطبخ'],[2,nb>=2?'غرف النوم':'غرفة النوم'],[3,'الحمام']];
+ const IY=PY+PHh+22,gap=12,n=IL.length,iw=(W-100-gap*(n-1))/n,ih=118;
+ IL.forEach(([k,lb],i)=>{const im=A.ins[k];const x=W-50-(i+1)*iw-i*gap;g.save();rr(g,x,IY,iw,ih,14);g.clip();g.fillStyle='#ddd';g.fillRect(x,IY,iw,ih);if(im)cover(g,im,x,IY,iw,ih);g.restore();
+  T(g,lb,x+iw/2,IY+ih+30,'600 20px '+AR,BR,'center')});
  /* footer */
  const FY=H-118;g.fillStyle=BR;g.fillRect(0,FY,W,118);
  if(d.pay.none)T(g,'استلام ألترا سوبر لوكس',W-50,FY+70,'700 24px '+AR,'#fff');else payBlock(g,d,W-50,FY+76,'#fff',.62);
@@ -4148,7 +4150,7 @@ function open(I,view){css();let ov=document.getElementById('pmOv');if(ov)ov.remo
    '<div class="pmBtns"><button class="btn" type="button" id="pmDl">⬇ تحميل الصورة</button><button class="btn gold" type="button" id="pmSh">📤 مشاركة</button><button class="btn ghost" type="button" id="pmAll">⬇ تحميل الـ5</button><button class="btn navy" type="button" id="pmBack">↩ رجوع للبيمنت</button></div></div>'+
   '<div class="pmSide">'+'<div class="pmCard pmWa"><h4>📸 محتاج صور أحسن أو صور تانية؟</h4><p>لو عندك صور أحسن للمشروع أو محتاج صور تانية تتضاف للتصميمات، ابعتها هنا على واتساب.</p><button type="button" class="pmWaBtn" id="pmWa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.8 9.8 0 0 1-1.5-5.2c0-5.42 4.41-9.83 9.84-9.83 2.63 0 5.1 1.03 6.95 2.88a9.77 9.77 0 0 1 2.88 6.95c0 5.42-4.41 9.83-9.84 9.83zm8.37-18.2A11.76 11.76 0 0 0 12.05.13C5.5.13.17 5.46.17 12c0 2.1.55 4.14 1.59 5.94L.07 24l6.2-1.63a11.8 11.8 0 0 0 5.78 1.47h.01c6.55 0 11.88-5.33 11.88-11.87 0-3.17-1.24-6.15-3.48-8.4z"/></svg>ابعت على واتساب</button></div>'+(u.st!=='Available'?'<div class="pmWarn">تنبيه: حالة الوحدة دي '+esc(u.st)+' – اتأكد إنها متاحة قبل ما تنشرها.</div>':'')+
    '<div class="pmCard"><h4>المقاس</h4>'+chips('size',[['post','بوست فيسبوك / جروب (4:5)'],['story','ستوري واتساب / إنستجرام (9:16)']],AD.size)+'</div>'+'<div class="pmCard"><h4>QR على الصورة</h4>'+chips('qr',[['0','من غير QR'],['1','مع QR للتواصل']],AD.qr?'1':'0')+'<p class="pmNote">لو كاتب رقمك تحت، الـQR بيفتح واتساب ليك برسالة فيها كود الوحدة. لو مش كاتبه بيتصل بـ 16339.</p></div>'+'<div class="pmCard"><h4>صورة الخلفية للتصميم ده</h4><div id="pmCvBox"></div></div>'+
-   '<div class="pmCard"><h4>المسقط</h4>'+chips('plan',[['auto','تلقائي'],['open','تصميم واقعي',hasR?'':'مش متاح للنموذج ده'],['plan','رسم هندسي']],AD.plan)+'<p class="pmNote">بيظهر في تصميم «المسقط والتفاصيل» و«فاخر غامق».</p></div>'+
+   '<div class="pmCard"><h4>المسقط</h4>'+chips('plan',[['plan','رسمة 2D (الأصلية)'],['open','3D',hasR?'':'مش متاح للنموذج ده']],AD.plan==='auto'?'plan':AD.plan)+'<p class="pmNote">بيظهر في تصميم «المسقط والتفاصيل» و«فاخر غامق».</p></div>'+
    '<div class="pmCard"><h4>السعر والسداد على الصورة</h4>'+chips('pay',Object.keys(PAYS).map(k=>[k,PAYS[k][2]]),AD.pay)+'<div class="pmRow" id="pmCus" style="margin-top:10px;'+(AD.pay==='custom'?'':'display:none')+'"><label style="flex:1;font-size:13px">المقدم %<input type="number" id="pmCdp" min="0" max="100" step="0.5" value="'+AD.cdp+'" style="width:100%"></label><label style="flex:1;font-size:13px">عدد السنين<input type="number" id="pmCy" min="1" max="15" step="1" value="'+AD.cy+'" style="width:100%"></label></div>'+'<label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13.5px"><input type="checkbox" id="pmPr"'+(AD.price?' checked':'')+'> إظهار سعر الوحدة</label>'+'<label style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13.5px"><input type="checkbox" id="pmDa"'+(AD.dpAmt?' checked':'')+'> إظهار قيمة المقدم بالجنيه</label>'+'<p class="pmNote">ده للصورة والنصوص بس، ومش مربوط بالنظام اللي مختاره في البيمنت.</p></div>'+
    '<div class="pmCard"><h4>بياناتك على الصورة والنص</h4><div class="pmRow"><input type="tel" id="pmPh" placeholder="رقمك (اختياري) – مثال 01012345678" value="'+esc(R.ph)+'"><input type="text" id="pmNm" placeholder="اسمك" value="'+esc(R.nm)+'"></div><p class="pmNote">لو سبت الرقم فاضي هيظهر الخط الساخن 16339.</p></div>'+
    '<div class="pmCard"><h4>📣 نص لجروب البروكرز</h4><textarea id="pmTb" dir="rtl"></textarea><div class="pmBtns" style="margin-top:8px;justify-content:flex-start"><button class="btn" type="button" id="pmCb">نسخ</button><button class="btn ghost" type="button" id="pmNb">صيغة تانية</button></div></div>'+
@@ -7623,7 +7625,20 @@ const css=document.createElement('style');css.textContent=`
  #tabBar button b{position:absolute;top:2px;left:calc(50% - 20px);min-width:17px;height:17px;border-radius:99px;background:#c0392b;color:#fff;font-size:10.5px;display:flex;align-items:center;justify-content:center;padding:0 4px}
  #tabBar button b:empty{display:none}
  body.hasTabs #themeBar{display:none!important}
- body.acOpen #tabBar{z-index:9995}
+ #tabBar{z-index:9993}
+ body.hasTabs #invOv,body.hasTabs #dmOv,body.hasTabs .fuOv,body.hasTabs #acOv,body.hasTabs #avOv,body.hasTabs #dshOv{bottom:calc(env(safe-area-inset-bottom,0px) + 64px)!important}
+ body.hasTabs #invOv,body.hasTabs #avOv,body.hasTabs #acOv{z-index:9992!important}
+ body.hasTabs .fuOv,body.hasTabs #dmOv{z-index:9991!important}
+ body.hasTabs .fuOv.lst,body.hasTabs #dmOv{padding:0!important;background:var(--bg,#f6f1e6)!important;backdrop-filter:none!important}
+ body.hasTabs .fuOv.lst .fuBox,body.hasTabs #dmOv .dmBox{max-width:none!important;width:100%;height:100%;max-height:none!important;border-radius:0!important;border:0!important;box-shadow:none!important}
+ body.hasTabs #dmOv .dmHd{border-radius:0!important;padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
+ body.hasTabs .fuOv.lst .fuHd{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+ body.hasTabs .fuOv.lst .fuHd .x,body.hasTabs #dmOv .dmX{display:none!important}
+ body.hasTabs .surprise,body.hasTabs #tourHelp{display:none!important}
+ body.hasTabs #dmBtn,body.hasTabs #invBtn,body.hasTabs #fuBtn,body.hasTabs #pwaBtn{display:none!important}
+ body.hasTabs .pkBtns .invBtn{padding:7px 12px;font-size:12.5px}
+ body.hasTabs .hero{padding:14px 14px 12px!important;border-radius:18px}
+ body.hasTabs .note{font-size:11.5px;padding:8px 12px}
  body.hasTabs .surprise{bottom:calc(env(safe-area-inset-bottom,0px) + 80px)!important}
  body.hasTabs #tourHelp{bottom:calc(env(safe-area-inset-bottom,0px) + 144px)!important}
  body.hasTabs #dmNudge,body.hasTabs #fuToast{bottom:calc(env(safe-area-inset-bottom,0px) + 82px)!important}
@@ -7675,6 +7690,7 @@ function account(){let o=document.getElementById('acOv');if(o)o.remove();o=docum
   '<h4>⚙️ الإعدادات</h4><div class="acC"><small>الشكل</small><div class="acRow">'+[['light','☀️ فاتح'],['dark','🌙 غامق'],['fun','🎨 ملوّن']].map(t=>'<button type="button" data-t="'+t[0]+'"'+(th===t[0]?' class="on"':'')+'>'+t[1]+'</button>').join('')+'</div>'+
   '<small>اللغة</small><div class="acRow"><button type="button" data-l="ar"'+((window.LANG||'ar')==='ar'?' class="on"':'')+'>عربي</button><button type="button" data-l="en"'+(window.LANG==='en'?' class="on"':'')+'>English</button></div>'+
   '<div class="acRow"><button type="button" id="acSnd">'+(typeof SND!=='undefined'&&SND?'🔊 الصوت شغال':'🔇 الصوت مقفول')+'</button><button type="button" id="acGame">🕹️ مغامرة</button></div>'+
+  '<div class="acRow"><button type="button" id="acTour">❓ شرح البرنامج</button><button type="button" id="acSurp">🎁 مفاجأة</button></div>'+
   '<div class="acRow"><button type="button" id="acInst" class="pwaChip" style="background:#0f5c52;color:#fff;border-color:#0f5c52">📲 ثبّت التطبيق</button>'+(noMis()?'':'<button type="button" id="acNot">🔔 التذكيرات</button>')+'</div></div>'+
   '<button type="button" class="acOut" id="acOut">تسجيل خروج</button></div>';
  document.body.appendChild(o);document.body.classList.add('acOpen');new MutationObserver((m,ob)=>{if(!o.isConnected){document.body.classList.remove('acOpen');ob.disconnect()}}).observe(document.body,{childList:true});const q=s=>o.querySelector(s),close=()=>{o.remove();setTab('home')};
@@ -7687,6 +7703,8 @@ function account(){let o=document.getElementById('acOv');if(o)o.remove();o=docum
  q('#acSnd').onclick=()=>{try{sndToggle()}catch(e){}account()};
  q('#acGame').onclick=()=>{o.remove();setTab('home');try{pmToggle()}catch(e){}};
  q('#acInst').onclick=()=>{try{pwaInstall()}catch(e){}};
+ q('#acTour').onclick=()=>{o.remove();try{startTour()}catch(e){}};
+ q('#acSurp').onclick=()=>{o.remove();try{surprise()}catch(e){}};
  const nb=q('#acNot');if(nb)nb.onclick=()=>{o.remove();setTab('home');try{dmOpen()}catch(e){}};
  q('#acOut').onclick=()=>{try{logout()}catch(e){}};
  setTab('me')}
@@ -7698,10 +7716,15 @@ function tabs(){if(document.getElementById('tabBar'))return;const b=document.cre
  const T=[['home','🏠','الرئيسية'],['units','🏢','الوحدات'],noMis()?['cmp','⚖️','مقارنة']:['dm','🎯','المهام'],['fu','📋','متابعاتي'],['me','👤','حسابي']];
  b.innerHTML=T.map(x=>'<button type="button" data-t="'+x[0]+'"'+(x[0]==='home'?' class="on"':'')+'><i>'+x[1]+'</i>'+x[2]+'<b class="'+(x[0]==='dm'?'tbDm':x[0]==='fu'?'tbFu':'')+'"></b></button>').join('');
  document.body.appendChild(b);document.body.classList.add('hasTabs');
- b.onclick=e=>{const x=e.target.closest('button');if(!x)return;const t=x.dataset.t;const ac=document.getElementById('acOv');if(ac&&t!=='me')ac.remove();setTab(t);
+ b.onclick=e=>{const x=e.target.closest('button');if(!x)return;const t=x.dataset.t;if(t===cur()&&t!=='home')return;closeAll();setTab(t);
   try{if(t==='home'){window.scrollTo({top:0,behavior:'smooth'})}else if(t==='units')invOpen();else if(t==='dm')dmOpen();else if(t==='cmp')cmOpen();else if(t==='fu')fuList();else if(t==='me')account()}catch(err){}
-  if(t!=='me'&&t!=='home')setTimeout(()=>setTab('home'),600)};
+  };
  badges();setInterval(badges,30000)}
+/* كل تاب صفحة: أي شاشة مفتوحة بتتقفل لما تروح لتاب تاني، والتاب المنوّر بيتبع الشاشة المفتوحة */
+const vis=id=>{const e=document.getElementById(id);return !!e&&!e.classList.contains('hide')&&!e.hidden&&getComputedStyle(e).display!=='none'};
+function cur(){if(vis('acOv'))return 'me';if(vis('invOv'))return 'units';if(vis('dmOv'))return 'dm';if(document.querySelector('.fuOv.lst'))return 'fu';if(vis('avOv')&&document.getElementById('avOv').classList.contains('cmMode'))return 'cmp';return 'home'}
+function closeAll(){try{if(vis('invOv'))invClose()}catch(e){}['acOv','dmOv','avOv','dcOv'].forEach(id=>{const e=document.getElementById(id);if(e&&id!=='dcOv')e.remove()});document.querySelectorAll('.fuOv').forEach(e=>e.remove());document.body.classList.remove('acOpen')}
+setInterval(()=>{if(document.getElementById('tabBar'))setTab(cur())},400);
 function badges(){try{const dm=document.querySelector('#tabBar .tbDm'),fu=document.querySelector('#tabBar .tbFu');const l=document.querySelector('.dmChip .dmLeft'),c=document.querySelector('#fuBtn .fuCount');if(dm)dm.textContent=l?l.textContent:'';if(fu)fu.textContent=c?c.textContent:''}catch(e){}}
 
 /* ---------- مؤشر الأوفلاين ---------- */
@@ -7742,7 +7765,7 @@ if(document.readyState==='complete')boot();else window.addEventListener('load',b
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261129-185017";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261129-224549";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
