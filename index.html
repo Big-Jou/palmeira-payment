@@ -7740,9 +7740,11 @@ if(document.readyState==='complete')boot();else window.addEventListener('load',b
 /* ===== ورقة البيمنت على الموبايل: تتصغر على قد عرض الشاشة كاملة بدل ما تتقص (والطباعة/PDF بحجمها الطبيعي) ===== */
 (function(){
 let t=null;
-function fit(){const w=document.querySelector('#planBody .scroll');if(!w)return;w.style.zoom='';if(window.innerWidth>760||document.body.classList.contains('printing'))return;
- const pp=w.querySelector('.paper');if(!pp)return;const need=Math.max(pp.scrollWidth,pp.offsetWidth),avail=w.clientWidth;if(need>avail+2)w.style.zoom=(avail/need).toFixed(4)}
-window.ppFit=fit;window.ppUnfit=()=>{const w=document.querySelector('#planBody .scroll');if(w)w.style.zoom=''};
+const st=document.createElement('style');st.textContent='@media screen and (max-width:760px){body.ppDesk #planBody .scroll{overflow:hidden!important}body.ppDesk #planBody .paper{width:800px!important;max-width:none!important;min-width:800px!important;box-sizing:border-box;margin:0 0 14px!important}}';document.head.appendChild(st);
+/* على الموبايل: الورقة بنفس شكل الـ PDF (عرض 800) ومتصغرة على قد الشاشة */
+function fit(){const w=document.querySelector('#planBody .scroll');if(!w)return;w.style.zoom='';const mob=window.innerWidth<=760&&!document.body.classList.contains('printing');document.body.classList.toggle('ppDesk',mob);if(!mob)return;
+ const avail=w.clientWidth;if(avail>0&&avail<800)w.style.zoom=(avail/800).toFixed(4)}
+window.ppFit=fit;window.ppUnfit=()=>{const w=document.querySelector('#planBody .scroll');if(w)w.style.zoom='';document.body.classList.remove('ppDesk')};
 const q=()=>{clearTimeout(t);t=setTimeout(fit,120)};
 function boot(){const pb=document.getElementById('planBody');if(pb)new MutationObserver(q).observe(pb,{childList:true,subtree:true});window.addEventListener('resize',q);window.addEventListener('orientationchange',q);
  window.addEventListener('beforeprint',window.ppUnfit);window.addEventListener('afterprint',()=>setTimeout(fit,300));q()}
@@ -7777,7 +7779,7 @@ if(document.readyState==='complete')boot();else window.addEventListener('load',b
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261129-234624";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261129-235016";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
