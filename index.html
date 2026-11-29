@@ -7625,15 +7625,16 @@ const css=document.createElement('style');css.textContent=`
  #tabBar button b{position:absolute;top:2px;left:calc(50% - 20px);min-width:17px;height:17px;border-radius:99px;background:#c0392b;color:#fff;font-size:10.5px;display:flex;align-items:center;justify-content:center;padding:0 4px}
  #tabBar button b:empty{display:none}
  body.hasTabs #themeBar{display:none!important}
- #tabBar{z-index:9993}
  body.hasTabs #invOv,body.hasTabs #dmOv,body.hasTabs .fuOv,body.hasTabs #acOv,body.hasTabs #avOv,body.hasTabs #dshOv{bottom:calc(env(safe-area-inset-bottom,0px) + 64px)!important}
- body.hasTabs #invOv,body.hasTabs #avOv,body.hasTabs #acOv{z-index:9992!important}
- body.hasTabs .fuOv,body.hasTabs #dmOv{z-index:9991!important}
  body.hasTabs .fuOv.lst,body.hasTabs #dmOv{padding:0!important;background:var(--bg,#f6f1e6)!important;backdrop-filter:none!important}
  body.hasTabs .fuOv.lst .fuBox,body.hasTabs #dmOv .dmBox{max-width:none!important;width:100%;height:100%;max-height:none!important;border-radius:0!important;border:0!important;box-shadow:none!important}
  body.hasTabs #dmOv .dmHd{border-radius:0!important;padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
  body.hasTabs .fuOv.lst .fuHd{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
  body.hasTabs .fuOv.lst .fuHd .x,body.hasTabs #dmOv .dmX{display:none!important}
+ /* ترتيب الطبقات: صفحات التابات تحت الشريط، والشاشات اللي بتتفتح منها (الإعلان، الاستمارة…) فوق الكل */
+ #tabBar{z-index:120}
+ body.hasTabs #invOv,body.hasTabs #avOv,body.hasTabs #acOv,body.hasTabs #dmOv,body.hasTabs .fuOv.lst{z-index:110!important}
+ body.hasTabs .invDet{z-index:118!important;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 74px)!important}
  body.hasTabs .surprise,body.hasTabs #tourHelp{display:none!important}
  body.hasTabs #dmBtn,body.hasTabs #invBtn,body.hasTabs #fuBtn,body.hasTabs #pwaBtn{display:none!important}
  body.hasTabs .pkBtns .invBtn{padding:7px 12px;font-size:12.5px}
@@ -7765,7 +7766,7 @@ if(document.readyState==='complete')boot();else window.addEventListener('load',b
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261129-224549";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261129-230710";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
