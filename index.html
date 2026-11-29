@@ -7452,6 +7452,42 @@ if(document.readyState==='complete')boot();else window.addEventListener('load',b
 })();
 
 </script>
+<script>
+/* ===== PMB:ui – ترتيب الأزرار العايمة اللي تحت على الموبايل (الإعدادات تتقفل في زرار ⚙️، والمفاجأة والشرح دواير فوق بعض) ===== */
+(function(){
+const s=document.createElement('style');s.id='uiFixCss';s.textContent=`
+#tbTog{display:none}
+@media (max-width:760px){
+ body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 92px)}
+ #themeBar{left:12px;right:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);max-width:none;flex-wrap:nowrap;padding:0;gap:0;border-radius:50%;transition:border-radius .2s}
+ #themeBar:not(.open)>*:not(#tbTog){display:none!important}
+ #tbTog{display:flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0!important;border-radius:50%!important;font-size:22px!important;line-height:1;background:transparent;border:0;color:var(--ink);cursor:pointer}
+ #themeBar.open{flex-wrap:wrap;width:min(330px,calc(100vw - 24px));padding:12px;gap:8px;border-radius:22px;box-shadow:0 24px 50px -18px rgba(0,0,0,.6);animation:tbUp .28s cubic-bezier(.2,1.2,.35,1) both}
+ @keyframes tbUp{from{transform:translateY(14px);opacity:0}}
+ #themeBar.open .tsep{display:none!important}
+ #themeBar.open>button{flex:1 1 28%;min-height:42px;border:1px solid var(--line)!important;border-radius:12px!important;padding:8px 6px!important;font-size:13.5px!important;justify-content:center}
+ #themeBar.open #pmBtn{flex-basis:100%;order:-2}
+ #themeBar.open>[data-t]{order:-1}
+ #themeBar.open #sndBtn{flex:1 1 40%;order:1}
+ #themeBar.open .volctl{flex:1 1 52%;order:2;justify-content:center;min-height:42px}
+ #themeBar.open>[data-l]{flex:1 1 40%;order:3}
+ #themeBar.open #tbTog{order:9;flex:1 1 100%;width:auto;height:42px;border-radius:12px!important;font-size:14px!important;font-weight:800;background:rgba(127,127,127,.12)}
+ .surprise{width:54px;height:54px;padding:0!important;font-size:0!important;border-radius:50%!important;display:flex;align-items:center;justify-content:center}
+ .surprise span{font-size:26px;line-height:1}
+ #tourHelp{right:17px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)!important}
+ #dmNudge{bottom:calc(env(safe-area-inset-bottom,0px) + 82px)!important}
+ body.tbOpen .surprise,body.tbOpen #tourHelp{opacity:0;pointer-events:none;transition:opacity .2s}
+}`;document.head.appendChild(s);
+function init(){const tb=document.getElementById('themeBar');if(!tb||document.getElementById('tbTog'))return;
+ const b=document.createElement('button');b.type='button';b.id='tbTog';b.setAttribute('data-noi18n','');b.setAttribute('aria-label','الشكل والصوت واللغة');b.title='الشكل والصوت واللغة';tb.insertBefore(b,tb.firstChild);
+ const paint=()=>{const o=tb.classList.contains('open');b.textContent=o?'✕ قفل':'⚙️';document.body.classList.toggle('tbOpen',o)};paint();
+ b.addEventListener('click',e=>{e.stopPropagation();tb.classList.toggle('open');paint()});
+ tb.addEventListener('click',e=>{const t=e.target.closest('button');if(t&&(t.id==='pmBtn'||t.dataset.l)){setTimeout(()=>{tb.classList.remove('open');paint()},150)}});
+ document.addEventListener('click',e=>{if(tb.classList.contains('open')&&!tb.contains(e.target)){tb.classList.remove('open');paint()}},true)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+</script>
 <style>
 #verBan{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translate(-50%,-140%);opacity:0;z-index:9999;width:min(560px,calc(100vw - 20px));box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:14px;padding:14px 14px 14px 16px;border-radius:20px;color:#fff;font-family:'Cairo',Tahoma,sans-serif;direction:rtl;
  background:radial-gradient(120% 140% at 100% 0%,rgba(217,189,128,.22) 0%,rgba(217,189,128,0) 45%),linear-gradient(135deg,#0a3a32 0%,#0f5c52 58%,#0c4a41 100%);
@@ -7479,7 +7515,7 @@ if(document.readyState==='complete')boot();else window.addEventListener('load',b
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261128-203850";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261129-020439";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
