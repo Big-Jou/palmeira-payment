@@ -7762,7 +7762,7 @@ function account(){let o=document.getElementById('acOv');if(o)o.remove();o=docum
   '<h4>⚙️ الإعدادات</h4><div class="acC"><small>الشكل</small><div class="acRow">'+[['light','☀️ فاتح'],['dark','🌙 غامق'],['fun','🎨 ملوّن']].map(t=>'<button type="button" data-t="'+t[0]+'"'+(th===t[0]?' class="on"':'')+'>'+t[1]+'</button>').join('')+'</div>'+
   '<small>اللغة</small><div class="acRow"><button type="button" data-l="ar"'+((window.LANG||'ar')==='ar'?' class="on"':'')+'>عربي</button><button type="button" data-l="en"'+(window.LANG==='en'?' class="on"':'')+'>English</button></div>'+
   '<div class="acRow"><button type="button" id="acSnd">'+(typeof SND!=='undefined'&&SND?'🔊 الصوت شغال':'🔇 الصوت مقفول')+'</button><button type="button" id="acGame">🕹️ مغامرة</button></div>'+
-  '<div class="acRow"><button type="button" id="acPw">🔑 غيّر الباسورد</button></div>'+'<div class="acRow"><button type="button" id="acTour">❓ شرح البرنامج</button><button type="button" id="acSurp">🎁 مفاجأة</button></div>'+
+  '<div class="acRow"><button type="button" id="acTour">❓ شرح البرنامج</button><button type="button" id="acSurp">🎁 مفاجأة</button></div>'+
   '<div class="acRow"><button type="button" id="acInst" class="pwaChip" style="background:#0f5c52;color:#fff;border-color:#0f5c52">📲 ثبّت التطبيق</button>'+(noMis()?'':'<button type="button" id="acNot">🔔 التذكيرات</button>')+'</div></div>'+
   '<button type="button" class="acOut" id="acOut">تسجيل خروج</button></div>';
  document.body.appendChild(o);document.body.classList.add('acOpen');new MutationObserver((m,ob)=>{if(!o.isConnected){document.body.classList.remove('acOpen');ob.disconnect()}}).observe(document.body,{childList:true});const q=s=>o.querySelector(s),close=()=>{o.remove();setTab('home')};
@@ -7778,7 +7778,6 @@ function account(){let o=document.getElementById('acOv');if(o)o.remove();o=docum
  q('#acTour').onclick=()=>{o.remove();try{startTour()}catch(e){}};
  q('#acSurp').onclick=()=>{o.remove();try{surprise()}catch(e){}};
  const nb=q('#acNot');if(nb)nb.onclick=()=>{o.remove();setTab('home');try{dmOpen()}catch(e){}};
- q('#acPw').onclick=()=>{try{pwChangeOpen()}catch(e){}};
  q('#acOut').onclick=()=>{try{logout()}catch(e){}};
  setTab('me')}
 window.acOpen=account;
@@ -7826,7 +7825,7 @@ if(document.readyState==='complete')boot();else window.addEventListener('load',b
 
 </script>
 <script>
-/* ===== PMB:pw – 👁️ إظهار الباسورد + 🔑 تغيير الباسورد بنفسك ===== */
+/* ===== PMB:pw – 👁️ إظهار الباسورد ===== */
 (function(){
 const st=document.createElement('style');st.textContent=`
 .pwEyeW{position:relative;display:block}
@@ -7847,40 +7846,13 @@ const st=document.createElement('style');st.textContent=`
 /* 👁️ عين جنب أي خانة باسورد */
 function eye(inp){if(!inp||inp.dataset.eye)return;inp.dataset.eye='1';const w=document.createElement('span');w.className='pwEyeW';const cs=getComputedStyle(inp);if(cs.display==='inline-block'||cs.maxWidth!=='none'){w.style.display='inline-block';w.style.maxWidth=cs.maxWidth;w.style.width=inp.style.width||'100%'}
  inp.parentNode.insertBefore(w,inp);w.appendChild(inp);const b=document.createElement('button');b.type='button';b.className='pwEye';b.setAttribute('data-noi18n','');b.tabIndex=-1;b.setAttribute('aria-label','إظهار الباسورد');b.textContent='👁️';w.appendChild(b);
- const keep=e=>e.preventDefault();b.addEventListener('mousedown',keep);b.addEventListener('touchstart',keep,{passive:false});
+ const keep=e=>e.preventDefault();b.addEventListener('mousedown',keep);
  b.addEventListener('click',()=>{const sh=inp.type==='password';inp.type=sh?'text':'password';b.textContent=sh?'🙈':'👁️';b.setAttribute('aria-label',sh?'إخفاء الباسورد':'إظهار الباسورد');try{inp.focus({preventScroll:true})}catch(e){}});
  inp.addEventListener('pwHide',()=>{inp.type='password';b.textContent='👁️'})}
 function scan(){document.querySelectorAll('input[type=password]:not([data-eye])').forEach(eye)}
 /* لما الباسورد يتمسح أو خانة تتقفل ترجع مخفية */
 let PND=0;new MutationObserver(()=>{if(PND)return;PND=1;requestAnimationFrame(()=>{PND=0;scan()})}).observe(document.documentElement,{childList:true,subtree:true});
-/* 🔑 تغيير الباسورد */
-const ERR={bad:'الباسورد الحالي غلط',short:'الباسورد الجديد لازم 6 حروف أو أرقام على الأقل',locked:'اتقفل مؤقتًا بسبب محاولات كتيرة – جرّب بعد 10 دقايق'};
-function strength(p){let s=0;if(p.length>=6)s++;if(p.length>=10)s++;if(/[A-Z]/.test(p)&&/[a-z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;return Math.min(4,s)}
-window.pwChangeOpen=function(email){const old=document.getElementById('pwcOv');if(old)old.remove();
- const me=email||(typeof SES!=='undefined'&&SES&&SES.email)||((document.getElementById('lgEmail')||{}).value||'').trim();
- const o=document.createElement('div');o.id='pwcOv';o.setAttribute('data-noi18n','');
- o.innerHTML='<div class="bx" role="dialog" aria-modal="true"><h3>🔑 غيّر الباسورد</h3><p>الباسورد الجديد هيشتغل على كل الأجهزة، والقديم هيبطل.</p>'+
-  '<label>الإيميل</label><input id="pwcE" type="email" autocomplete="username" value="'+String(me).replace(/"/g,'&quot;')+'"'+(me?' readonly style="opacity:.75"':'')+'>'+
-  '<label>الباسورد الحالي</label><input id="pwcO" type="password" autocomplete="current-password">'+
-  '<label>الباسورد الجديد</label><input id="pwcN" type="password" autocomplete="new-password"><div class="mt"><i></i></div>'+
-  '<label>اكتب الجديد تاني</label><input id="pwcN2" type="password" autocomplete="new-password">'+
-  '<div class="er" id="pwcErr"></div><div class="bt"><button type="button" class="go" id="pwcGo">حفظ الباسورد</button><button type="button" class="no" id="pwcNo">إلغاء</button></div></div>';
- document.body.appendChild(o);scan();const q=s=>o.querySelector(s),er=q('#pwcErr'),close=()=>o.remove();
- q('#pwcNo').onclick=close;o.addEventListener('click',e=>{if(e.target===o)close()});
- q('#pwcN').addEventListener('input',e=>{const s=strength(e.target.value),i=q('.mt i');i.style.width=(s*25)+'%';i.style.background=['#c0392b','#e67e22','#d4ac0d','#27ae60','#0f5c52'][s]});
- setTimeout(()=>{try{(me?q('#pwcO'):q('#pwcE')).focus()}catch(e){}},150);
- o.addEventListener('keydown',e=>{if(e.key==='Enter')q('#pwcGo').click();if(e.key==='Escape')close()});
- q('#pwcGo').onclick=async()=>{const em=q('#pwcE').value.trim(),op=q('#pwcO').value,np=q('#pwcN').value,np2=q('#pwcN2').value;er.style.color='';
-  if(!em||!op||!np){er.textContent='اكتب الإيميل والباسورد الحالي والجديد';return}
-  if(np.length<6){er.textContent=ERR.short;return}if(np!==np2){er.textContent='الباسورد الجديد مش زي اللي كتبته تاني';return}if(np===op){er.textContent='الباسورد الجديد زي القديم';return}
-  const b=q('#pwcGo');b.disabled=true;b.textContent='⏳ بيتحفظ…';
-  try{const r=await apiCall({action:'pwChange',email:em,oldPassword:op,newPassword:np});
-   if(r&&r.ok){er.style.color='#1d7a43';er.textContent='✅ اتغيّر الباسورد – استخدم الجديد من هنا ورايح';try{snd('ok')}catch(e){}b.textContent='تمام';b.disabled=false;b.onclick=close;q('#pwcO').value=q('#pwcN').value=q('#pwcN2').value='';return}
-   er.textContent=ERR[r&&r.error]||'السيرفر لسه مش متجهز لتغيير الباسورد – كلّم الأدمن'}
-  catch(e){er.textContent='تعذّر الاتصال بالسيرفر – تأكد من الإنترنت'}
-  b.disabled=false;b.textContent='حفظ الباسورد'}};
-function init(){scan();const lb=document.getElementById('lgBtn');if(lb&&!document.getElementById('pwcLink')){const a=document.createElement('button');a.type='button';a.id='pwcLink';a.textContent='🔑 عايز تغيّر الباسورد؟';a.onclick=()=>pwChangeOpen();lb.insertAdjacentElement('afterend',a)}}
-const lo=()=>document.getElementById('logoutBtn');setInterval(()=>{const l=lo();if(!l)return;let b=document.getElementById('pwcFoot');if(!b){b=document.createElement('button');b.type='button';b.id='pwcFoot';b.className=l.className;b.style.cssText='padding:7px 18px;font-size:13px';b.textContent='🔑 غيّر الباسورد';b.onclick=()=>pwChangeOpen();l.insertAdjacentElement('beforebegin',b);l.insertAdjacentText('beforebegin',' ')}b.style.display=l.style.display==='none'?'none':'inline-block'},1500);
+function init(){scan()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
@@ -7912,7 +7884,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261130-094015";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261130-095459";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
