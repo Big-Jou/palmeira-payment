@@ -7851,17 +7851,21 @@ if(document.readyState==='complete')boot();else window.addEventListener('load',b
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261130-004346";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261130-093427";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
+var READY="",PF=0,SWC=function(){try{return navigator.serviceWorker&&navigator.serviceWorker.controller}catch(e){return null}};
+try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",function(e){var d=e.data||{};if(d.ppReady&&d.ppReady!==V){READY=d.ppReady;NEW=true;TGT=TGT||d.ppReady;tryApply()}})}catch(e){}
+/* النسخة الجديدة بتتحمل كاملة في الخلفية الأول (والبرنامج شغال عادي)، وبعدين الريفرش بياخد ثانية بس */
+function prefetch(){var c=SWC();if(!c||READY||Date.now()-PF<60000)return;PF=Date.now();try{c.postMessage({ppPrefetch:1})}catch(e){}}
 function reload(){try{sessionStorage.setItem("pp-upd","1");sessionStorage.setItem("pp-upd-to",TGT)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration?navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}).catch(function(){}).then(function(){setTimeout(go,150)}):setTimeout(go,250)}catch(e){setTimeout(go,250)}}
 /* تحديث تلقائي من غير ما حد يدوس: لما مفيش شغل مفتوح (مفيش وحدة أو اسم عميل مكتوب، ولا شاشة مفتوحة، ولا حد بيكتب) */
 function busy(){var ids=["loginOv","welcome","lock","ryAsk","offerOv","pmOv","viewOv","avOv","rfOv","dshOv","invOv","pwaOv","dmOv","dmMsg","wnOv"];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&!e.classList.contains("hide")&&!e.hidden&&getComputedStyle(e).display!=="none")return true}
  if(document.querySelector(".fuOv"))return true;var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var c=document.getElementById("code"),n=document.getElementById("name");return !!((c&&c.value.trim())||(n&&n.value.trim()))}
-function tryApply(){if(!NEW)return;if(!tried()&&!busy()&&(document.hidden||Date.now()-LAST>20000)){reload();return}
+function tryApply(){if(!NEW)return;if(SWC()&&!READY){prefetch();clearTimeout(W);W=setTimeout(tryApply,15000);return}if(!tried()&&!busy()&&(document.hidden||Date.now()-LAST>20000)){reload();return}
  if(tried()||busy()||Date.now()-LAST>120000){if(Date.now()>=sn())B.classList.add("on")}clearTimeout(W);W=setTimeout(tryApply,15000)}
-B.querySelector(".vbGo").onclick=function(){this.innerHTML='<span class="sp"></span>جاري التحديث…';this.disabled=true;reload()};
+B.querySelector(".vbGo").onclick=function(){var b=this;b.innerHTML='<span class="sp"></span>جاري التحديث…';b.disabled=true;if(!SWC()||READY){reload();return}prefetch();var n=0,t=setInterval(function(){n++;if(READY||n>90){clearInterval(t);reload()}},1000)};
 B.querySelector(".vbX").onclick=function(){B.classList.remove("on");try{sessionStorage.setItem("vb-snooze",Date.now()+15*60000)}catch(e){}};
 function chk(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){NEW=true;TGT=t;tryApply()}}).catch(function(){})}
 setTimeout(chk,8000);setInterval(chk,120000);

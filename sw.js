@@ -4,11 +4,21 @@ const SHELL='pp-shell-v1',IMG='pp-img-v1';
 const APP=()=>[self.registration.scope,self.registration.scope+'index.html'];
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!==SHELL&&k!==IMG&&k!=='pp-dm').map(k=>caches.delete(k)));await self.clients.claim()})()));
+
+/* تحميل النسخة الجديدة كاملة في الخلفية – الصفحة المفتوحة مش بتستنى */
+let RF=null;const verOf=t=>{const m=String(t).match(/var V="([^"]+)"/);return m?m[1]:''};
+function refresh(force){if(RF)return RF;RF=(async()=>{try{const c=await caches.open(SHELL),old=await c.match(self.registration.scope);let ov='';
+ if(old){try{ov=verOf(await old.clone().text())}catch(x){}try{const vr=await fetch(self.registration.scope+'version.txt?t='+Date.now(),{cache:'no-store'});const nv=vr.ok?(await vr.text()).trim():'';if(nv&&nv===ov){if(force){const cs=await self.clients.matchAll({type:'window'});cs.forEach(x=>x.postMessage({ppReady:ov}))}return ov}}catch(x){if(!force)return ov}}
+ const res=await fetch(self.registration.scope,{cache:'no-cache',credentials:'same-origin'});if(!res||!res.ok)return ov;const body=await res.text(),v=verOf(body);
+ await c.put(self.registration.scope,new Response(body,{headers:{'Content-Type':'text/html; charset=utf-8'}}));
+ const cs=await self.clients.matchAll({type:'window'});cs.forEach(x=>x.postMessage({ppReady:v}));return v}catch(x){return ''}finally{setTimeout(()=>{RF=null},1000)}})();return RF}
+self.addEventListener('message',e=>{const d=e.data||{};if(d.ppPrefetch){const p=refresh(true).then(v=>{try{e.source&&e.source.postMessage({ppReady:v})}catch(x){}});e.waitUntil&&e.waitUntil(p)}});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;let u;try{u=new URL(r.url)}catch(x){return}
  if(u.origin!==self.location.origin)return;const path=u.origin+u.pathname;
- if(r.mode==='navigate'&&APP().includes(path)){e.respondWith((async()=>{const c=await caches.open(SHELL),old=await c.match(self.registration.scope);const net=fetch(path,{cache:'no-cache',credentials:'same-origin'}).then(res=>{if(res&&res.ok)c.put(self.registration.scope,res.clone()).catch(()=>{});return res});
-  if(!old)return net.catch(()=>Response.error());/* شبكة ضعيفة: لو النت اتأخر أكتر من 4 ثواني افتح آخر نسخة محفوظة */
-  return Promise.race([net,new Promise(r=>setTimeout(()=>r(old),4000))]).catch(()=>old)})());return}
+ if(r.mode==='navigate'&&APP().includes(path)){e.respondWith((async()=>{const c=await caches.open(SHELL),old=await c.match(self.registration.scope);
+  /* لو فيه نسخة محفوظة بتفتح فورًا، والنسخة الجديدة بتتحمل في الخلفية وتتحفظ كاملة، وبعدين الصفحة تتحدث لوحدها في ثانية */
+  if(old){e.waitUntil(refresh(false));return old}
+  try{const res=await fetch(path,{cache:'no-cache',credentials:'same-origin'});if(res&&res.ok)c.put(self.registration.scope,res.clone()).catch(()=>{});return res}catch(x){return Response.error()}})());return}
  if(path.startsWith(self.registration.scope+'media/')||path.startsWith(self.registration.scope+'renders/')){e.respondWith((async()=>{const c=await caches.open(IMG),hit=await c.match(r);const net=fetch(r).then(res=>{if(res&&res.ok)c.put(r,res.clone()).catch(()=>{});return res}).catch(()=>hit||Response.error());return hit||net})())}
 });
 
