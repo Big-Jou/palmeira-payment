@@ -7666,9 +7666,25 @@ window.serialOpen=function(){const o=document.createElement('div');o.id='dcOv';o
  inp.oninput=()=>{let d=inp.value.replace(/\D/g,'').slice(0,8);inp.value=d.length>4?d.slice(0,4)+'-'+d.slice(4):d};
  q('.no').onclick=()=>o.remove();inp.onkeydown=e=>{if(e.key==='Enter')q('.go').click()};
  q('.go').onclick=async()=>{const sr=inp.value;if(!/^\d{4}-\d{4}$/.test(sr)){M('الرقم 8 أرقام زي 0123-4567');return}const ix=+sr.slice(0,4),code=ix<9999&&DATA[ix]?DATA[ix][0]:'';
-  M('⏳ بدوّر على البيمنت…');try{const call=b=>apiCall(Object.assign({token:SES.token},b));const r=await call({action:'offList',unit:code});if(!r||!r.ok)throw 0;
-   const rows=(r.rows||[]).slice().reverse();for(const x of rows){const g=await call({action:'offGet',id:x.id});if(!g||!g.ok)continue;let D=null;try{D=JSON.parse(g.data)}catch(e){}if(D&&D.sum&&D.sum.serial===sr&&D.st){o.remove();try{const iv=document.getElementById('invOv');if(iv&&typeof invClose==='function')invClose()}catch(e){}window.applyState(D.st);setTimeout(()=>{try{document.getElementById('plan').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},300);return}}
-   M('❌ ملقيتش بيمنت بالرقم ده'+(code?' على الوحدة '+code:'')+' – البيمنت بيتسجل لما يتطبع أو يتحمل.')}catch(e){M('تعذّر الوصول للسيرفر – جرّب تاني')}}};
+  M('⏳ بدوّر على البيمنت…');const go=b=>q('.go');go().disabled=true;
+  const call=b=>apiCall(Object.assign({token:SES&&SES.token},b));
+  const openD=D=>{o.remove();try{const iv=document.getElementById('invOv');if(iv&&typeof invClose==='function')invClose()}catch(e){}window.applyState(D.st);setTimeout(()=>{try{document.getElementById('plan').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},300)};
+  try{
+   if(!apiUrl()||!sesOk()){M('لازم تكون مسجّل دخول والنت شغال');return}
+   /* 1) بحث سريع على السيرفر بالرقم نفسه (Links.gs) */
+   let r=null;try{r=await call({action:'serialFind',serial:sr})}catch(e){r=null}
+   if(r&&r.ok&&r.found){let D=null;try{D=JSON.parse(r.data)}catch(e){}if(D&&D.st){openD(D);return}}
+   if(r&&r.ok&&!r.found){M('❌ ملقيتش بيمنت بالرقم ده (اتدوّر في '+(r.total||0)+' بيمنت محفوظة). البيمنت بتتسجل بس لما تتطبع أو تتحمل PDF/Excel.');return}
+   if(r&&r.error==='auth'){M('السيرفر مش متعرف على حسابك كأونر – اعمل تسجيل خروج وادخل تاني');return}
+   if(r&&r.error==='nooffers'){M('لسه مفيش ولا بيمنت متسجلة على السيرفر – بتتسجل لما تتطبع أو تتحمل');return}
+   /* 2) الطريقة القديمة (لو Links.gs لسه مش متركب) */
+   let ping=null;try{ping=await apiCall({action:'ping',ctr:1})}catch(e){}
+   if(!(ping&&ping.ctr)){M('⚠️ ملف العقود (Contracts.gs) مش شغال على السيرفر، فالبيمنتات مش بتتحفظ أصلًا. ركّب Links.gs + Contracts.gs واعمل Deploy جديد.');return}
+   const units=[code].filter(Boolean);const all=await call({action:'offList'});if(!all||!all.ok){M('السيرفر رفض الطلب: '+((all&&all.error)||'مش معروف'));return}
+   const rows=(all.rows||[]).slice().sort((x,y)=>(String(y.t)>String(x.t)?1:-1));const pri=rows.filter(x=>units.includes(String(x.unit).toUpperCase())),rest=rows.filter(x=>!units.includes(String(x.unit).toUpperCase()));
+   let n=0;for(const x of pri.concat(rest).slice(0,80)){n++;if(n%5===0)M('⏳ بدوّر… ('+n+')');const g=await call({action:'offGet',id:x.id});if(!g||!g.ok)continue;let D=null;try{D=JSON.parse(g.data)}catch(e){}if(D&&D.sum&&D.sum.serial===sr&&D.st){openD(D);return}}
+   M('❌ ملقيتش بيمنت بالرقم ده. البيمنت بتتسجل بس لما تتطبع أو تتحمل.')
+  }catch(e){M('تعذّر الوصول للسيرفر – اتأكد من النت وجرّب تاني')}finally{try{go().disabled=false}catch(e){}}}};
 function ownBtn(){try{if(!isOwner())return}catch(e){return}const w=document.querySelector('.pkBtns');if(!w||document.getElementById('srBtn'))return;const b=document.createElement('button');b.type='button';b.className='invBtn';b.id='srBtn';b.setAttribute('data-noi18n','');b.textContent='🔢 بيمنت بالرقم';b.onclick=()=>serialOpen();w.appendChild(b)}
 setInterval(ownBtn,3000);setTimeout(ownBtn,1500);
 })();
@@ -7887,7 +7903,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261201-084650";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261201-085250";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
@@ -8005,7 +8021,7 @@ window.clientLink=async function(){const I=unitInfo();if(!I){alert('اختار �
   const nm=P.n,root=location.origin+location.pathname.replace(/[^\/]*$/,'')+'p.html';P.n='';const data=await enc(P);if(my!==busy)return;
   const short=await reg(ID,I.u.code,SYS,data);if(my!==busy)return;
   if(short)URL_=root+'?i='+ID+(nm?'#n='+b64u(new TextEncoder().encode(nm)):'');else{P.n=nm;URL_=root+'#'+(await enc(P))}
-  if(my!==busy)return;paint()};
+  if(my!==busy)return;paint();try{window.offSaveNow&&offSaveNow()}catch(e){}};
  o.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{if(scope===b.dataset.s)return;scope=b.dataset.s;LS('pp-lk-scope',scope);build()});
  q('#lkPh').addEventListener('change',build);
  const logIt=how=>{try{sendLog({event:'client_link',clientTime:new Date().toISOString(),unit:I.u.code,system:SYS,client:'',note:how})}catch(e){}};
