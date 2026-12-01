@@ -28,7 +28,7 @@ body{margin:0;font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:v
 .hero h1{margin:2px 0 6px;font-size:30px;line-height:1.25;font-weight:800}
 .hero .code{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:700;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);padding:6px 12px;border-radius:12px;direction:ltr}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
-.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-18px;position:relative;z-index:3}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-18px;position:relative;z-index:3}.kpis.flat{margin-top:0}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 10px 24px -18px rgba(0,0,0,.4)}
 .kpi span{display:block;font-size:12px;color:var(--mut);font-weight:700}
 .kpi b{display:block;font-size:19px;color:var(--em2);font-weight:800;direction:ltr;text-align:right}
@@ -42,18 +42,25 @@ h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transpare
 .fact small{display:block;font-size:11.5px;color:var(--mut);font-weight:700}.fact b{font-size:14.5px}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;text-align:center}
 .plan img{max-width:100%;max-height:520px;border-radius:10px;cursor:zoom-in}
-.paperWrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;overflow:hidden;direction:ltr}
-.paper{direction:ltr;width:600px;font-family:'Cairo',Calibri,Arial,sans-serif;color:#111}
+.paperWrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 8px;direction:ltr}
+.paper{direction:ltr;font-family:'Cairo',Calibri,Arial,sans-serif;color:#111}
 .paper+.paper{margin-top:18px;padding-top:14px;border-top:2px dashed var(--line)}
-.paper h3{text-align:center;font-size:15px;margin:6px 0 10px;border-bottom:3px double #222;padding-bottom:6px}
+.paper h3{text-align:center;font-size:clamp(12px,3.4vw,15px);margin:4px 0 10px;border-bottom:3px double #222;padding-bottom:6px;line-height:1.5}
 .paper h3 .refNo{display:block;font-size:11px;color:#777;font-weight:600}
-.paper table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:6px}
-.paper td,.paper th{border:1px solid #222;padding:5px 8px;text-align:left;white-space:nowrap}
-.paper th{background:#111;color:#fff}
-.paper td.k{background:#f1f1f1;font-weight:700}.paper td.num{text-align:right;font-weight:700}
+.paper table{width:100%;border-collapse:collapse;font-size:clamp(10px,2.9vw,13px);margin-bottom:8px;table-layout:auto}
+.paper td,.paper th{border:1px solid #9aa3a0;padding:6px 6px;text-align:left;vertical-align:middle;line-height:1.35}
+.paper th{background:#0f5c52;color:#fff;border-color:#0f5c52;font-weight:700}
+.paper td.k{background:#f3efe4;font-weight:700}.paper td.num{text-align:right;font-weight:700;white-space:nowrap}
 .paper .ar{direction:rtl;text-align:right}
-.paper tr.tot td{background:#eee;font-weight:800}
+.paper tr.tot td{background:#e8f1ee;font-weight:800;border-top:2px solid #0f5c52}
+.paper tbody tr.zb td{background:#f8f6f1}
+.paper tbody tr.ny td{border-top:2.5px solid #0f5c52}
+.paper tr.yh td{background:#0f5c52;color:#e7cf96;font-weight:800;text-align:center;font-size:.92em;padding:3px;border-color:#0f5c52}
 .paper .sig{display:none}.paper .sp{height:6px}
+.sysT{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sysT::-webkit-scrollbar{display:none}
+.sysT button{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.sysT button.on{background:var(--em2);color:#fff;border-color:var(--em2)}
 .hint{font-size:12px;color:var(--mut);text-align:center;margin:6px 0 0}
 .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .gal figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#ddd}
@@ -96,30 +103,40 @@ function clean(html){const d=new DOMParser().parseFromString('<div>'+html+'</div
 const safeImg=u=>typeof u==='string'&&(/^media\/[\w.\/-]+\.(webp|png|jpe?g|svg)$/.test(u)||/^https:\/\/drive\.google\.com\/thumbnail\?id=[\w-]+&sz=w\d+$/.test(u))?u:'';
 const digits=p=>String(p||'').replace(/[^\d+]/g,'');
 const GAL=[['aqua.jpg','البحيرة الكريستالية'],['club.jpg','النادي الاجتماعي'],['c_beach.jpg','الشاطئ الرملي'],['pool_wide.jpg','حمامات السباحة'],['c_gym.jpg','جيم مجهز'],['c_aerial.jpg','المشروع من فوق']];
+const API='https://script.google.com/macros/s/AKfycbwAGmzfrFEjh50TmPq3LJl0Tz2VVGzAvPoXTiIMxtxY88UbXlb_WV4E7bgEp8NZSMBg/exec';
 async function main(){const h=location.hash.slice(1);if(!h){fail('اللينك ده ناقص – اطلبه تاني من المندوب');return}
- let D;try{D=await decode(h)}catch(e){fail(e&&e.message==='old'?'المتصفح ده قديم شوية ومش قادر يفتح العرض – افتحه من Chrome أو حدّث الموبايل':'اللينك ده مش سليم – اطلبه تاني من المندوب');return}
+ try{D=await decode(h)}catch(e){fail(e&&e.message==='old'?'المتصفح ده قديم شوية ومش قادر يفتح العرض – افتحه من Chrome أو حدّث الموبايل':'اللينك ده مش سليم – اطلبه تاني من المندوب');return}
  const nm=D.n?String(D.n).trim():'',R=D.r||{},ph=digits(R.p),wa=ph?(ph.startsWith('+')?ph.slice(1):(ph.startsWith('0')?'2'+ph:ph)):'',img=safeImg(D.d);
  document.title='عرض سعر '+(D.c||'')+' – Palmeira';
- const K=D.k||{};let h2='';
+ if(!Array.isArray(D.s))D.s=[{nm:'',k:D.k||{},p:D.p||[]}];SI=Math.min(Math.max(+D.si||0,0),D.s.length-1);
+ let h2='';
  h2+='<header class="hero"><div class="bg"></div><div class="top"><img src="media/logo_pal_white.png" alt="Palmeira">'+(D.ref?'<span class="ref">Ref. '+E(D.ref)+'</span>':'')+'</div>'+
-  '<div class="hello">'+(nm?'أهلًا '+E(nm)+' 👋':'أهلًا بيك 👋')+'</div><h1>عرض سعر خاص<br>لوحدتك في بالميرا</h1><div><span class="code">🏠 '+E(D.c||'')+'</span></div></header>';
- h2+='<main class="wrap">';
- const kp=[];if(K.tot)kp.push(['big','إجمالي سعر الوحدة',K.tot]);if(K.dp)kp.push(['','المقدم',K.dp]);if(K.ins)kp.push(['','القسط',K.ins]);if(K.yrs)kp.push(['','مدة السداد',K.yrs]);if(K.cnt)kp.push(['','عدد الدفعات',K.cnt]);
- if(kp.length)h2+='<div class="kpis">'+kp.map(k=>'<div class="kpi '+k[0]+'"><span>'+E(k[1])+'</span><b>'+E(k[2])+'</b></div>').join('')+'</div>';
+  '<div class="hello">'+(nm?'أهلًا '+E(nm)+' 👋':'أهلًا بيك 👋')+'</div><h1>'+(D.s.length>1?'أنظمة السداد<br>لوحدتك في بالميرا':'عرض سعر خاص<br>لوحدتك في بالميرا')+'</h1><div><span class="code">🏠 '+E(D.c||'')+'</span></div></header>';
+ h2+='<main class="wrap"><div id="kp"></div>';
  const F=[['📐','المساحة',D.a?D.a+' م²':''],['🛏️','النوع',D.t],['🏢','العمارة',D.b],['⬆️','الدور',D.f],['🌳','جاردن / روف',D.g]].filter(x=>x[2]);
  if(F.length)h2+='<h2>🏡 تفاصيل الوحدة</h2><div class="facts reveal">'+F.map(x=>'<div class="fact"><i>'+x[0]+'</i><div><small>'+E(x[1])+'</small><b>'+E(x[2])+'</b></div></div>').join('')+'</div>';
  if(img)h2+='<h2>📐 رسمة الوحدة</h2><div class="plan reveal"><img src="'+img+'" alt="رسمة الوحدة" id="planImg"><p class="hint">اضغط على الرسمة تكبّرها</p></div>';
- if(Array.isArray(D.p)&&D.p.length)h2+='<h2>💳 خطة السداد</h2><div class="paperWrap reveal">'+D.p.map(x=>'<div class="paper">'+clean(x)+'</div>').join('')+'</div>';
+ h2+='<h2 id="plH">💳 '+(D.s.length>1?'أنظمة السداد':'خطة السداد')+'</h2>'+(D.s.length>1?'<p class="hint" style="margin:-4px 0 8px">اختار النظام اللي يناسبك 👇</p><div class="sysT">'+D.s.map((x,i)=>'<button type="button" data-i="'+i+'">'+E(x.nm||('نظام '+(i+1)))+'</button>').join('')+'</div><div id="kp2"></div>':'')+'<div class="paperWrap reveal" id="pw"></div>';
  h2+='<h2>✨ الحياة في بالميرا</h2><div class="gal reveal">'+GAL.map(g=>'<figure><img loading="lazy" src="media/'+g[0]+'" alt=""><figcaption>'+g[1]+'</figcaption></figure>').join('')+'</div>';
  if(R.n||ph){h2+='<h2>🤝 مستشارك العقاري</h2><div class="rep reveal"><div class="av">'+E(String(R.n||'P').trim().charAt(0))+'</div><div style="flex:1;min-width:0"><small>متابع معاك</small><b>'+E(R.n||'')+'</b>'+(ph?'<div style="direction:ltr;text-align:right;font-size:13px;color:var(--mut)">'+E(R.p)+'</div>':'')+'</div></div>';
   if(ph)h2+='<div class="acts"><a class="wa" href="https://wa.me/'+E(wa)+'?text='+encodeURIComponent('أهلًا '+(R.n||'')+'، بخصوص عرض السعر للوحدة '+(D.c||'')+(D.ref?' (Ref. '+D.ref+')':''))+'" target="_blank" rel="noopener">💬 واتساب</a><a class="call" href="tel:'+E(ph)+'">📞 اتصل</a></div>'}
  h2+='<div class="foot"><img src="media/logo_pal_green.png" alt=""><img src="media/logo_ma_green.png" alt=""><br>'+(D.dt?'عرض بتاريخ '+E(D.dt)+' · ':'')+'الأسعار والأنظمة حسب المتاح وقت الحجز ومحتاجة تأكيد من المستشار العقاري</div></main>';
- app.innerHTML=h2;fit();
+ app.innerHTML=h2;show(SI);document.querySelectorAll('.sysT button').forEach(b=>b.onclick=()=>{show(+b.dataset.i);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})});
+ if(D.id&&!/[?&]pv=1/.test(location.search))try{fetch(API,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'linkOpen',id:String(D.id)})}).catch(()=>{})}catch(e){}
  const pi=$('#planImg'),z=$('#zoom');if(pi)pi.onclick=()=>{z.querySelector('img').src=pi.src;z.style.display='flex'};z.onclick=()=>{z.style.display='none'};
  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
  document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'))}
-function fit(){const w=document.querySelector('.paperWrap');if(!w)return;const z=Math.min(1,(w.clientWidth-20)/600);w.querySelectorAll('.paper').forEach(p=>{p.style.zoom=z})}
-window.addEventListener('resize',fit);main();window.addEventListener('hashchange',main);
+let D=null,SI=0;
+function kpis(K,flat){const kp=[];if(K.tot)kp.push(['big','إجمالي سعر الوحدة',K.tot]);if(K.dp)kp.push(['','المقدم',K.dp]);if(K.ins)kp.push(['','القسط',K.ins]);if(K.yrs)kp.push(['','مدة السداد',K.yrs]);if(K.cnt)kp.push(['','عدد الدفعات',K.cnt]);
+ return kp.length?'<div class="kpis'+(flat?' flat':'')+'">'+kp.map(k=>'<div class="kpi '+k[0]+'"><span>'+E(k[1])+'</span><b>'+E(k[2])+'</b></div>').join('')+'</div>':''}
+/* خطوط واضحة: كل سطر لوحده، وخط تقيل وعنوان مع بداية كل سنة */
+function lines(root){root.querySelectorAll('table').forEach(t=>{const rows=[...t.querySelectorAll('tr')];let py=null,z=0;rows.forEach(r=>{const c=r.cells[0];if(!c||r.querySelector('th'))return;const m=(c.textContent||'').match(/\d{2}\/\d{2}\/(\d{4})/);if(!m){return}
+  z++;if(z%2===0)r.classList.add('zb');if(py!==null&&m[1]!==py){r.classList.add('ny');const h=document.createElement('tr');h.className='yh';h.innerHTML='<td colspan="'+r.cells.length+'">'+m[1]+'</td>';r.parentNode.insertBefore(h,r)}else if(py===null){const h=document.createElement('tr');h.className='yh';h.innerHTML='<td colspan="'+r.cells.length+'">'+m[1]+'</td>';r.parentNode.insertBefore(h,r)}py=m[1]})})}
+function show(i){SI=i;const S=D.s[i]||D.s[0];const multi=D.s.length>1;
+ document.getElementById('kp').innerHTML=multi?'':kpis(S.k||{});const k2=document.getElementById('kp2');if(k2)k2.innerHTML=kpis(S.k||{},true)+'<div style="height:10px"></div>';
+ const pw=document.getElementById('pw');pw.innerHTML=(S.p||[]).map(x=>'<div class="paper">'+clean(x)+'</div>').join('');lines(pw);pw.classList.add('in');
+ document.querySelectorAll('.sysT button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
+main();window.addEventListener('hashchange',main);
 })();
 </script>
 </body>
