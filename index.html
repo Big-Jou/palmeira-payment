@@ -6962,7 +6962,7 @@ window.rfOpen=function(){const kind=kindNow();if(kind==='pol'){try{say('بالك
 /* ===== PMB:dash – 📊 لوحة المتابعة (للأونر بس) ===== */
 (function(){
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const EV={plan:['بيمنت','#0f5c52'],print:['طباعة / PDF','#2d3047'],ad_image:['صورة إعلانية','#c9a24a'],avail_image:['صورة المتاح','#e08a2c'],form:['استمارة حجز','#7a5a12'],feedback:['اقتراح','#8e44ad'],followup:['متابعة عميل','#2d6a8a'],compare:['مقارنة وحدات','#6b4f9e'],mission:['مهمة يومية','#e67e22']};
+const EV={client_link:['لينك للعميل','#1fa855'],refund:['طلب استرداد','#17324d'],plan:['بيمنت','#0f5c52'],print:['طباعة / PDF','#2d3047'],ad_image:['صورة إعلانية','#c9a24a'],avail_image:['صورة المتاح','#e08a2c'],form:['استمارة حجز','#7a5a12'],feedback:['اقتراح','#8e44ad'],followup:['متابعة عميل','#2d6a8a'],compare:['مقارنة وحدات','#6b4f9e'],mission:['مهمة يومية','#e67e22']};
 const DS={rows:null,per:7,me:true,busy:false,err:''};
 const tOf=x=>{const t=Date.parse(x['Time']||x['Client Time']||'');return isNaN(t)?0:t};
 const who=x=>String(x['Rep Name']||x['Rep Email']||'—').trim();
@@ -7906,7 +7906,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261201-093851";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261201-103112";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
@@ -8039,7 +8039,7 @@ function toast(r){let t=document.getElementById('lkToast');if(!t){t=document.cre
  try{snd('ok')}catch(e){}try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}
  try{if(window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(g=>g.showNotification('👀 العميل فتح العرض دلوقتي',{body:'وحدة '+r.unit+(r.n>1?' – للمرة '+r.n:'')+' • كلّمه وهو لسه فاكرها',icon:'media/icon-192.png',badge:'media/icon-192.png',tag:'lk-'+r.id,lang:'ar',dir:'rtl'}))}catch(e){}}
 let LKB=0;async function poll(){if(LKB||!sesOk()||!apiUrl()||!LS('pp-lk-mine'))return;LKB=1;try{const k='pp-lk-since:'+em(),since=+(LS(k)||0)||Date.now()-6*36e5;
- const r=await apiCall({action:'linkSeen',email:em(),since});if(r&&r.ok&&Array.isArray(r.rows)){const seen=JSON.parse(LS('pp-lk-seen')||'{}');let mx=since;
+ const r=await apiCall({action:'linkSeen',token:SES.token,since});if(r&&r.ok&&Array.isArray(r.rows)){const seen=JSON.parse(LS('pp-lk-seen')||'{}');let mx=since;
   r.rows.sort((a,b)=>a.t-b.t).forEach(x=>{mx=Math.max(mx,x.t);const key=x.id+':'+x.n;if(seen[key])return;seen[key]=1;toast(x)});LS(k,String(mx));const ks=Object.keys(seen);LS('pp-lk-seen',JSON.stringify(Object.fromEntries(ks.slice(-300).map(z=>[z,1]))))}}catch(e){}LKB=0}
 setInterval(poll,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});setTimeout(poll,8000);
 function addBtn(){document.querySelectorAll('button[onclick="offerOpen()"]').forEach(b=>{if(b.nextElementSibling&&b.nextElementSibling.classList.contains('lkBtn'))return;const n=document.createElement('button');n.type='button';n.className='btn lkBtn';n.style.cssText='background:#1fa855;color:#fff;border-color:#1fa855';n.textContent='🔗 لينك للعميل';n.onclick=()=>clientLink();b.insertAdjacentElement('afterend',n);b.insertAdjacentText('afterend',' ')})}
