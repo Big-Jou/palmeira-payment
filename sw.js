@@ -1,3 +1,5 @@
+/* إشعارات OneSignal (المندوب ييجيله إشعار حتى والبرنامج مقفول) */
+try{importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js')}catch(x){}
 /* Palmeira app service worker: network-first for the app page (so every update shows right away),
    offline fallback to the last copy, and cache for project photos. Other sites in this repo are not touched. */
 const SHELL='pp-shell-v1',IMG='pp-img-v1';
@@ -40,8 +42,9 @@ async function dmMsgs(){try{const c=await caches.open('pp-dm');let st=null;try{c
   seen.push(m.id);await c.put('msg-seen',new Response(JSON.stringify(seen.slice(-100))));await self.registration.showNotification(m.title||'💌 رسالة ليك',dmOpt(m.body||'','msg'));return true}}catch(x){}return false}
 self.addEventListener('periodicsync',e=>{if(e.tag==='pp-dm')e.waitUntil(dmMsgs().then(sh=>sh||dmRemind(false)))});
 self.addEventListener('push',e=>{let p=null;try{p=e.data?e.data.json():null}catch(x){}
+ if(p&&p.custom)return; /* إشعار OneSignal – هو اللي بيعرضه */
  e.waitUntil(p&&p.title?self.registration.showNotification(p.title,dmOpt(p.body||'',p.m||'list')):dmRemind(true))});
-self.addEventListener('notificationclick',e=>{e.notification.close();const m=(e.notification.data&&e.notification.data.m)||'list';
+self.addEventListener('notificationclick',e=>{if(!/^(pp-dm|lk-)/.test(e.notification.tag||''))return;e.notification.close();const m=(e.notification.data&&e.notification.data.m)||'list';
  e.waitUntil((async()=>{const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
   for(const c of cs){if(c.url.startsWith(self.registration.scope)){try{await c.focus()}catch(x){}c.postMessage({dm:m});return}}
   await self.clients.openWindow(self.registration.scope+'?m='+encodeURIComponent(m))})())});

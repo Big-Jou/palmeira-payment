@@ -7906,7 +7906,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261201-103112";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261201-103845";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
@@ -8171,6 +8171,27 @@ window.refundOpen=function(){const old=document.getElementById('rqOv');if(old)ol
 /* مكان الزرار: تحت على الكمبيوتر جنب «تسجيل الخروج» */
 function foot(){const l=document.getElementById('logoutBtn');if(!l)return;let b=document.getElementById('rqFoot');if(!b){b=document.createElement('button');b.type='button';b.id='rqFoot';b.className=l.className;b.textContent='🧾 طلب استرداد';b.onclick=()=>refundOpen();l.insertAdjacentElement('beforebegin',b);l.insertAdjacentText('beforebegin',' ')}b.style.display=l.style.display==='none'?'none':'inline-block'}
 setInterval(foot,1500);setTimeout(foot,800);
+})();
+</script>
+<script>
+/* ===== PMB:os – 🔔 إشعارات OneSignal: بتوصل للمندوب حتى والبرنامج مقفول (إشعار فتح لينك العميل + رسايل الأونر) ===== */
+(function(){
+if(!/^https:/.test(location.protocol)||!('serviceWorker' in navigator)||!window.Notification)return;
+const APP='fca5b5c3-40e1-4c61-8510-5a9a829a1dff',BASE=location.pathname.replace(/[^\/]*$/,'');
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+const s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.defer=true;document.head.appendChild(s);
+let who='';
+OneSignalDeferred.push(async function(OS){
+ try{await OS.init({appId:APP,serviceWorkerPath:BASE.replace(/^\//,'')+'sw.js',serviceWorkerParam:{scope:BASE},notifyButton:{enable:false},allowLocalhostAsSecureOrigin:false,welcomeNotification:{disable:true}})}catch(e){return}
+ const sync=async()=>{try{const ok=typeof sesOk==='function'&&sesOk(),em=ok?String(SES.email||'').toLowerCase():'';
+  if(em&&em!==who){await OS.login(em);who=em;try{OS.User.addTag('role',SES.role||'')}catch(e){}}
+  else if(!em&&who){await OS.logout();who=''}
+  if(em&&Notification.permission==='granted'&&OS.User.PushSubscription&&!OS.User.PushSubscription.optedIn)await OS.User.PushSubscription.optIn()}catch(e){}};
+ sync();setInterval(sync,5000);
+ /* أي مكان في البرنامج بيطلب إذن الإشعارات (زي «🔔 التذكيرات») بيفعّل OneSignal كمان */
+ const rp=Notification.requestPermission.bind(Notification);
+ Notification.requestPermission=function(){return rp.apply(null,arguments).then(r=>{if(r==='granted')setTimeout(sync,300);return r})};
+});
 })();
 </script>
 </body>
