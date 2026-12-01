@@ -1278,6 +1278,8 @@ window.addEventListener('beforeprint',doFit);window.addEventListener('afterprint
  const G=()=>{const h=new Date().getHours();return h<12?'صباح الخير':h<17?'نهارك سعيد':'مساء الخير'};
  const pk=(n,key)=>{let last=-1;try{const v=localStorage.getItem(key);if(v!==null)last=+v}catch(e){}let i;do{i=Math.floor(Math.random()*n)}while(i===last&&n>1);try{localStorage.setItem(key,String(i))}catch(e){}return i};
  const w=document.getElementById('welcome');let t;
+ /* في التطبيق المتثبت الشاشة دي ملهاش لازمة – اللوجو بيظهر في شاشة الفتح، والبرنامج يفتح على الشغل على طول */
+ if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone){w.remove();window.welcomeRefresh=()=>{};return}
  function close(){clearTimeout(t);w.classList.add('hide');setTimeout(()=>w.remove(),700)}
  function setMsg(){const en=(window.LANG==='en'),L=en?ME:M,m=L[pk(L.length,en?'pp-welcome-en':'pp-welcome')].replace('{g}',G());document.getElementById('wMsg').textContent=m;return m}
  const m=setMsg();window.welcomeRefresh=()=>{if(document.getElementById('wMsg'))setMsg()};
@@ -7903,7 +7905,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261201-085250";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261201-091040";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
