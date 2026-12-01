@@ -104,8 +104,14 @@ const safeImg=u=>typeof u==='string'&&(/^media\/[\w.\/-]+\.(webp|png|jpe?g|svg)$
 const digits=p=>String(p||'').replace(/[^\d+]/g,'');
 const GAL=[['aqua.jpg','البحيرة الكريستالية'],['club.jpg','النادي الاجتماعي'],['c_beach.jpg','الشاطئ الرملي'],['pool_wide.jpg','حمامات السباحة'],['c_gym.jpg','جيم مجهز'],['c_aerial.jpg','المشروع من فوق']];
 const API='https://script.google.com/macros/s/AKfycbwAGmzfrFEjh50TmPq3LJl0Tz2VVGzAvPoXTiIMxtxY88UbXlb_WV4E7bgEp8NZSMBg/exec';
-async function main(){const h=location.hash.slice(1);if(!h){fail('اللينك ده ناقص – اطلبه تاني من المندوب');return}
- try{D=await decode(h)}catch(e){fail(e&&e.message==='old'?'المتصفح ده قديم شوية ومش قادر يفتح العرض – افتحه من Chrome أو حدّث الموبايل':'اللينك ده مش سليم – اطلبه تاني من المندوب');return}
+async function load(){const qs=new URLSearchParams(location.search),id=(qs.get('i')||'').replace(/[^\w-]/g,''),pv=qs.get('pv')==='1',h=location.hash.slice(1);
+ if(id){app.innerHTML='<div class="err" style="font-weight:600;color:#6b7a75">⏳ بنجهّز العرض…</div>';
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'linkGet',id,pv:pv?1:0})}).then(x=>x.json());
+  if(!r||!r.ok||!r.data)throw new Error('gone');const d=await decode(r.data);d.id=id;d._srv=1;
+  const m=h.match(/(?:^|&)n=([\w-]+)/);if(m)try{d.n=new TextDecoder().decode(b64d(m[1]))}catch(e){}return d}
+ if(!h)throw new Error('empty');return decode(h)}
+async function main(){
+ try{D=await load()}catch(e){fail(e&&e.message==='old'?'المتصفح ده قديم شوية ومش قادر يفتح العرض – افتحه من Chrome أو حدّث الموبايل':e&&e.message==='empty'?'اللينك ده ناقص – اطلبه تاني من المندوب':e&&e.message==='gone'?'العرض ده مش موجود – اطلب لينك جديد من المندوب':'مش قادرين نفتح العرض دلوقتي – اتأكد من النت وجرّب تاني');return}
  const nm=D.n?String(D.n).trim():'',R=D.r||{},ph=digits(R.p),wa=ph?(ph.startsWith('+')?ph.slice(1):(ph.startsWith('0')?'2'+ph:ph)):'',img=safeImg(D.d);
  document.title='عرض سعر '+(D.c||'')+' – Palmeira';
  if(!Array.isArray(D.s))D.s=[{nm:'',k:D.k||{},p:D.p||[]}];SI=Math.min(Math.max(+D.si||0,0),D.s.length-1);
@@ -122,7 +128,7 @@ async function main(){const h=location.hash.slice(1);if(!h){fail('اللينك �
   if(ph)h2+='<div class="acts"><a class="wa" href="https://wa.me/'+E(wa)+'?text='+encodeURIComponent('أهلًا '+(R.n||'')+'، بخصوص عرض السعر للوحدة '+(D.c||'')+(D.ref?' (Ref. '+D.ref+')':''))+'" target="_blank" rel="noopener">💬 واتساب</a><a class="call" href="tel:'+E(ph)+'">📞 اتصل</a></div>'}
  h2+='<div class="foot"><img src="media/logo_pal_green.png" alt=""><img src="media/logo_ma_green.png" alt=""><br>'+(D.dt?'عرض بتاريخ '+E(D.dt)+' · ':'')+'الأسعار والأنظمة حسب المتاح وقت الحجز ومحتاجة تأكيد من المستشار العقاري</div></main>';
  app.innerHTML=h2;show(SI);document.querySelectorAll('.sysT button').forEach(b=>b.onclick=()=>{show(+b.dataset.i);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})});
- if(D.id&&!/[?&]pv=1/.test(location.search))try{fetch(API,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'linkOpen',id:String(D.id)})}).catch(()=>{})}catch(e){}
+ if(D.id&&!D._srv&&!/[?&]pv=1/.test(location.search))try{fetch(API,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'linkOpen',id:String(D.id)})}).catch(()=>{})}catch(e){}
  const pi=$('#planImg'),z=$('#zoom');if(pi)pi.onclick=()=>{z.querySelector('img').src=pi.src;z.style.display='flex'};z.onclick=()=>{z.style.display='none'};
  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
  document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'))}
@@ -136,7 +142,7 @@ function show(i){SI=i;const S=D.s[i]||D.s[0];const multi=D.s.length>1;
  document.getElementById('kp').innerHTML=multi?'':kpis(S.k||{});const k2=document.getElementById('kp2');if(k2)k2.innerHTML=kpis(S.k||{},true)+'<div style="height:10px"></div>';
  const pw=document.getElementById('pw');pw.innerHTML=(S.p||[]).map(x=>'<div class="paper">'+clean(x)+'</div>').join('');lines(pw);pw.classList.add('in');
  document.querySelectorAll('.sysT button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
-main();window.addEventListener('hashchange',main);
+main();
 })();
 </script>
 </body>

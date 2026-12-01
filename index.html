@@ -7787,10 +7787,11 @@ window.acOpen=account;
 /* ---------- شريط التنقل ---------- */
 function setTab(t){document.querySelectorAll('#tabBar button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
 function tabs(){if(document.getElementById('tabBar'))return;const b=document.createElement('nav');b.id='tabBar';b.setAttribute('data-noi18n','');b.setAttribute('aria-label','التنقل');
- const T=[['home','🏠','الرئيسية'],['units','🏢','الوحدات'],noMis()?['cmp','⚖️','مقارنة']:['dm','🎯','المهام'],['fu','📋','متابعاتي'],['me','👤','حسابي']];
+ const TBI={"home": "<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5\"/>", "units": "<rect x=\"4\" y=\"3\" width=\"10\" height=\"18\" rx=\"1.5\"/><path d=\"M14 9h5a1 1 0 0 1 1 1v11H14M7.5 7h3M7.5 11h3M7.5 15h3M17 13h.01M17 17h.01M3 21h18\"/>", "dm": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><circle cx=\"12\" cy=\"12\" r=\".8\" fill=\"currentColor\"/>", "cmp": "<path d=\"M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z\"/>", "fu": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V3h6v1M9 10h6M9 14h6M9 18h3\"/>", "me": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>"},ic=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+TBI[k]+'</svg>';
+ const T=[['home',ic('home'),'الرئيسية'],['units',ic('units'),'الوحدات'],noMis()?['cmp',ic('cmp'),'مقارنة']:['dm',ic('dm'),'المهام'],['fu',ic('fu'),'متابعاتي'],['me',ic('me'),'حسابي']];
  b.innerHTML=T.map(x=>'<button type="button" data-t="'+x[0]+'"'+(x[0]==='home'?' class="on"':'')+'><i>'+x[1]+'</i>'+x[2]+'<b class="'+(x[0]==='dm'?'tbDm':x[0]==='fu'?'tbFu':'')+'"></b></button>').join('');
  document.body.appendChild(b);document.body.classList.add('hasTabs');
- b.onclick=e=>{const x=e.target.closest('button');if(!x)return;const t=x.dataset.t;if(t===cur()&&t!=='home')return;closeAll();setTab(t);
+ b.onclick=e=>{const x=e.target.closest('button');if(!x)return;const t=x.dataset.t;try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}if(t===cur()&&t!=='home')return;closeAll();setTab(t);
   try{if(t==='home'){window.scrollTo({top:0,behavior:'smooth'})}else if(t==='units')invOpen();else if(t==='dm')dmOpen();else if(t==='cmp')cmOpen();else if(t==='fu')fuList();else if(t==='me')account()}catch(err){}
   };
  badges();setInterval(badges,30000)}
@@ -7886,7 +7887,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261201-084047";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261201-084650";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
@@ -7982,7 +7983,9 @@ async function payload(scope,id){const I=unitInfo();if(!I)return null;const u=I.
  const S=scope==='all'?allSystems():[snap()],ci=Math.max(0,S.findIndex(x=>x.cur));
  return {v:2,id,c:u.code,n:($('name')&&$('name').value.trim())||'',t,a:String(u.ua||''),b:'عمارة '+q[0]+'-'+q[1],f:isFinite(fl)?(fl===0?'الأرضي':'الدور '+fl):'',g:g>0?g+' م²':'',d,s:S.map(x=>({nm:x.nm,k:x.k,p:x.p})),si:ci,r:{n:rn(),p:LS(phK())||''},ref:(S[ci]||S[0]).ref,dt:new Date().toLocaleDateString('en-GB')}}
 const newId=()=>{const a=new Uint8Array(9);crypto.getRandomValues(a);return b64u(a)};
-function reg(id,unit,system){try{if(!apiUrl()||!sesOk())return;apiCall({action:'linkNew',token:SES.token,id,unit,system,rep:rn(),email:em()}).catch(()=>{});const L=JSON.parse(LS('pp-lk-mine')||'[]');L.push({id,unit,t:Date.now()});LS('pp-lk-mine',JSON.stringify(L.slice(-200)))}catch(e){}}
+/* بيسجّل اللينك على السيرفر ويحفظ أرقامه هناك (من غير اسم العميل) – فاللينك بيبقى قصير. لو السيرفر مش جاهز بيرجع اللينك الطويل */
+async function reg(id,unit,system,data){try{if(!apiUrl()||!sesOk())return false;const L=JSON.parse(LS('pp-lk-mine')||'[]');L.push({id,unit,t:Date.now()});LS('pp-lk-mine',JSON.stringify(L.slice(-200)));
+ const r=await Promise.race([apiCall({action:'linkNew',token:SES.token,id,unit,system,rep:rn(),email:em(),data}),new Promise(z=>setTimeout(()=>z(null),8000))]);return !!(r&&r.ok&&r.short)}catch(e){return false}}
 window.clientLink=async function(){const I=unitInfo();if(!I){alert('اختار الوحدة الأول');return}
  const old=document.getElementById('lkOv');if(old)old.remove();
  const o=document.createElement('div');o.id='lkOv';o.setAttribute('data-noi18n','');
@@ -7997,9 +8000,12 @@ window.clientLink=async function(){const I=unitInfo();if(!I){alert('اختار �
  const msg=()=>{const n=($('name')&&$('name').value.trim())||'';return (n?'أهلًا '+n+' 👋\n':'أهلًا 👋\n')+(scope==='all'?'دي كل أنظمة السداد المتاحة':'ده عرض السعر وخطة السداد')+' لوحدة '+I.u.code+' في بالميرا – العلمين الجديدة 🌴\nكل التفاصيل والرسمة والصور هنا:\n'+URL_};
  const paint=()=>{o.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.s===scope));
   q('#lkUrl').textContent=URL_||'⏳ بيتعمل…';o.querySelectorAll('.bt .dis').forEach(x=>{if(URL_)x.classList.remove('dis')});
-  if(URL_){q('#lkWa').href='https://wa.me/?text='+encodeURIComponent(msg());q('#lkPv').href=URL_.replace('p.html#','p.html?pv=1#')}};
+  if(URL_){q('#lkWa').href='https://wa.me/?text='+encodeURIComponent(msg());q('#lkPv').href=URL_.indexOf('p.html?i=')>0?URL_.replace('p.html?i=','p.html?pv=1&i='):URL_.replace('p.html#','p.html?pv=1#')}};
  const build=async()=>{const my=++busy;URL_='';paint();LS(phK(),q('#lkPh').value.trim());ID=newId();const P=await payload(scope,ID);if(my!==busy||!P)return;SYS=scope==='all'?'كل الأنظمة':((P.s[P.si]||{}).nm||'');
-  URL_=location.origin+location.pathname.replace(/[^\/]*$/,'')+'p.html#'+(await enc(P));if(my!==busy)return;paint();reg(ID,I.u.code,SYS)};
+  const nm=P.n,root=location.origin+location.pathname.replace(/[^\/]*$/,'')+'p.html';P.n='';const data=await enc(P);if(my!==busy)return;
+  const short=await reg(ID,I.u.code,SYS,data);if(my!==busy)return;
+  if(short)URL_=root+'?i='+ID+(nm?'#n='+b64u(new TextEncoder().encode(nm)):'');else{P.n=nm;URL_=root+'#'+(await enc(P))}
+  if(my!==busy)return;paint()};
  o.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{if(scope===b.dataset.s)return;scope=b.dataset.s;LS('pp-lk-scope',scope);build()});
  q('#lkPh').addEventListener('change',build);
  const logIt=how=>{try{sendLog({event:'client_link',clientTime:new Date().toISOString(),unit:I.u.code,system:SYS,client:'',note:how})}catch(e){}};
@@ -8021,5 +8027,28 @@ function addBtn(){document.querySelectorAll('button[onclick="offerOpen()"]').for
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBtn);else addBtn();setInterval(addBtn,2000);
 })();
 </script>
+<style id="tbV2">
+/* شريط التنقل – شكل جديد: عايم، أيقونات خطية موحّدة، والتاب المختار في كبسولة */
+@media (max-width:760px){
+ #tabBar{left:10px!important;right:10px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important;border-radius:24px!important;border:1px solid rgba(15,92,82,.12)!important;
+  background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);
+  box-shadow:0 14px 34px -14px rgba(8,45,40,.45),0 2px 6px rgba(0,0,0,.05)!important;padding:6px 4px!important;gap:2px}
+ #tabBar button{opacity:1!important;color:#7b8a84!important;background:transparent!important;font-size:10.5px!important;font-weight:700!important;gap:3px!important;padding:4px 0 3px!important;-webkit-tap-highlight-color:transparent;transition:color .2s}
+ #tabBar button i{display:flex;align-items:center;justify-content:center;width:52px;height:30px;border-radius:99px;transition:background .25s,transform .25s cubic-bezier(.2,1.4,.4,1)}
+ #tabBar button i svg{width:22px;height:22px}
+ #tabBar button.on{color:#0f5c52!important;font-weight:800!important}
+ #tabBar button.on i{background:#0f5c52;color:#fff;transform:translateY(-1px)}
+ #tabBar button.on i svg{stroke-width:2.1}
+ #tabBar button:active i{transform:scale(.88)}
+ #tabBar button b{top:0!important;left:calc(50% - 26px)!important;border:2px solid #fff;height:18px!important;min-width:18px!important;font-size:10px!important}
+ body.hasTabs{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 165px)!important}
+ body.hasTabs #invOv,body.hasTabs #dmOv,body.hasTabs .fuOv,body.hasTabs #acOv,body.hasTabs #avOv,body.hasTabs #dshOv{bottom:0!important;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px)!important;box-sizing:border-box}
+ body.hasTabs .invDet{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 92px)!important}
+ html[data-theme="dark"] #tabBar,body.dark #tabBar,body[data-theme="dark"] #tabBar{background:rgba(18,32,30,.88)!important;border-color:rgba(255,255,255,.08)!important}
+ html[data-theme="dark"] #tabBar button,body.dark #tabBar button,body[data-theme="dark"] #tabBar button{color:#9fb2ab!important}
+ html[data-theme="dark"] #tabBar button.on,body.dark #tabBar button.on,body[data-theme="dark"] #tabBar button.on{color:#e7cf96!important}
+ html[data-theme="dark"] #tabBar button.on i,body.dark #tabBar button.on i,body[data-theme="dark"] #tabBar button.on i{background:#e7cf96;color:#0b2a26}
+}
+</style>
 </body>
 </html>
