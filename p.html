@@ -85,6 +85,15 @@ h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transpare
 <body>
 <div id="app"></div>
 <div id="zoom"><img alt=""></div>
+<style>.xg{display:inline-block;width:fit-content;align-self:flex-start;margin:6px 0 10px;padding:6px 14px;border-radius:99px;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(135deg,#9e1b2c,#c62f3e 55%,#9e1b2c);box-shadow:inset 0 0 0 1px rgba(255,215,140,.55)}.xg b{color:#ffd98a}#xSn{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30}@media print{#xSn,.xg{display:none!important}}</style>
+<script>/* PMB:xmas – زينة الكريسماس لصفحة العميل (1 ديسمبر – 10 يناير) */
+(function(){var d=new Date(),m=d.getMonth();if(!(m===11||(m===0&&d.getDate()<=10)))return;window.XS=m===11?d.getFullYear()+1:d.getFullYear();
+ if(matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ addEventListener('DOMContentLoaded',function(){var c=document.createElement('canvas');c.id='xSn';c.setAttribute('aria-hidden','true');document.body.appendChild(c);var x=c.getContext('2d'),F=[],W,H,L=0;
+  function sz(){var r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);var n=Math.round(Math.min(70,Math.max(24,W*H/18000)));while(F.length<n)F.push(mk(1));F.length=n}
+  function mk(a){return{x:Math.random()*W,y:a?Math.random()*H:-8,r:.8+Math.random()*2.4,s:.35+Math.random()*.8,w:Math.random()*6.3,a:.5+Math.random()*.4}}
+  function t(ts){requestAnimationFrame(t);if(document.hidden||ts-L<30)return;L=ts;x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.s;f.w+=.02;f.x+=Math.sin(f.w)*.4;if(f.y>H+6){F[i]=mk(0);continue}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle='rgba(200,215,225,'+f.a+')';x.fill()}}
+  sz();addEventListener('resize',sz);requestAnimationFrame(t)})})();</script>
 <script>
 (function(){
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -117,7 +126,7 @@ async function main(){
  if(!Array.isArray(D.s))D.s=[{nm:'',k:D.k||{},p:D.p||[]}];SI=Math.min(Math.max(+D.si||0,0),D.s.length-1);
  let h2='';
  h2+='<header class="hero"><div class="bg"></div><div class="top"><img src="media/logo_pal_white.png" alt="Palmeira">'+(D.ref?'<span class="ref">Ref. '+E(D.ref)+'</span>':'')+'</div>'+
-  '<div class="hello">'+(nm?'أهلًا '+E(nm)+' 👋':'أهلًا بيك 👋')+'</div><h1>'+(D.s.length>1?'أنظمة السداد<br>لوحدتك في بالميرا':'عرض سعر خاص<br>لوحدتك في بالميرا')+'</h1><div><span class="code">🏠 '+E(D.c||'')+'</span></div></header>';
+  '<div class="hello">'+(nm?'أهلًا '+E(nm)+' 👋':'أهلًا بيك 👋')+'</div>'+(window.XS?'<div class="xg">🎄 ميري كريسماس وسنة سعيدة <b>'+window.XS+'</b> ✨</div>':'')+'<h1>'+(D.s.length>1?'أنظمة السداد<br>لوحدتك في بالميرا':'عرض سعر خاص<br>لوحدتك في بالميرا')+'</h1><div><span class="code">🏠 '+E(D.c||'')+'</span></div></header>';
  h2+='<main class="wrap"><div id="kp"></div>';
  const F=[['📐','المساحة',D.a?D.a+' م²':''],['🛏️','النوع',D.t],['🏢','العمارة',D.b],['⬆️','الدور',D.f],['🌳','جاردن / روف',D.g]].filter(x=>x[2]);
  if(F.length)h2+='<h2>🏡 تفاصيل الوحدة</h2><div class="facts reveal">'+F.map(x=>'<div class="fact"><i>'+x[0]+'</i><div><small>'+E(x[1])+'</small><b>'+E(x[2])+'</b></div></div>').join('')+'</div>';

@@ -307,6 +307,51 @@ select:disabled{opacity:.5}
 <body><div id="ppSplash" data-noi18n aria-hidden="true"><style>#ppSplash{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(120% 90% at 50% 0%,rgba(217,189,128,.22),transparent 55%),linear-gradient(160deg,#0b4038,#0f5c52 55%,#08302a);transition:opacity .5s,visibility .5s}#ppSplash.out{opacity:0;visibility:hidden}#ppSplash img{width:min(210px,52vw);opacity:0;transform:scale(.9);animation:spIn .9s cubic-bezier(.2,1.1,.35,1) .1s forwards}#ppSplash i{display:block;height:2px;width:0;background:linear-gradient(90deg,transparent,#e6cf98,transparent);animation:spLn 1s ease .5s forwards}#ppSplash b{font:600 13px Cairo,Tahoma,sans-serif;letter-spacing:.35em;color:#e6cf98;opacity:0;animation:spFd .8s ease .8s forwards;direction:ltr}@keyframes spIn{to{opacity:1;transform:none}}@keyframes spLn{to{width:min(220px,56vw)}}@keyframes spFd{to{opacity:.9}}@media print{#ppSplash{display:none!important}}</style><img src="media/logo_pal_white.png" alt=""><i></i><b>PAYMENT PLAN</b><script>(function(){var s=document.getElementById('ppSplash'),t0=Date.now();function hide(){s.classList.add('out');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},600)}function go(){setTimeout(hide,Math.max(0,1600-(Date.now()-t0)))}if(document.readyState==='complete')go();else window.addEventListener('load',go);setTimeout(hide,6000)})();</script></div>
 
 <div class="bg"></div>
+<!-- PMB:xmas – تحديث الكريسماس ورأس السنة (بيشتغل لوحده من 1 ديسمبر لـ 10 يناير، وفيه زرار يقفله) -->
+<style id="xmasCss">
+#xSnow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40;display:none}
+body.xmas #xSnow{display:block}
+.xLights,.xCap,.xGreet,.xHat{display:none}
+body.xmas .xLights{display:flex;position:absolute;top:-9px;left:22px;right:22px;justify-content:space-between;pointer-events:none;z-index:3}
+body.xmas .xLights:before{content:"";position:absolute;left:-6px;right:-6px;top:2px;height:14px;border-top:2px solid rgba(40,60,50,.55);border-radius:50%}
+.xLights i{position:relative;width:11px;height:16px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:var(--y,6px);background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:xTw 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.xLights i:before{content:"";position:absolute;top:-4px;left:3px;width:5px;height:5px;border-radius:2px;background:#3d4a44}
+@keyframes xTw{0%,100%{opacity:1;filter:none}50%{opacity:.35;box-shadow:0 0 2px 0 var(--c)}}
+body.xmas .xCap{display:block;position:absolute;left:10px;right:10px;top:-2px;height:18px;pointer-events:none;z-index:2;
+ background:radial-gradient(circle at 10px 0,#fff 9px,transparent 10px) 0 0/34px 18px repeat-x,radial-gradient(circle at 26px 0,#fff 6px,transparent 7px) 0 0/34px 18px repeat-x;filter:drop-shadow(0 2px 2px rgba(0,0,0,.08));border-radius:20px 20px 0 0}
+body.xmas .xGreet{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;margin:10px auto 2px;padding:7px 18px;border-radius:99px;font-weight:800;font-size:14px;letter-spacing:.2px;
+ color:#fff;background:linear-gradient(135deg,#9e1b2c,#c62f3e 55%,#9e1b2c);box-shadow:0 8px 22px -10px rgba(158,27,44,.8),inset 0 0 0 1px rgba(255,215,140,.55)}
+.xGreet b{color:#ffd98a;font-weight:800}
+.xGreet .xs{font-size:16px}
+body.xmas .hero h1{position:relative;display:inline-block}
+body.xmas .xHat{display:block;position:absolute;width:46px;height:40px;top:-10px;left:-22px;transform:rotate(-24deg);pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+body.xmas .tbV2 .on svg,body.xmas .tb2 .on svg{filter:drop-shadow(0 0 4px rgba(255,217,138,.9))}
+body.xmas .welcome .w-card{position:relative;overflow:visible}
+body.xmas .welcome .w-card:before{content:"🎄";position:absolute;top:-70px;inset-inline-start:50%;translate:-50% 0;font-size:46px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+#xmBtn{white-space:nowrap}
+@media (max-width:640px){body.xmas .xGreet{font-size:12.5px;padding:6px 12px}body.xmas .xHat{width:34px;height:30px;top:-6px;left:-16px}body.xmas .xLights{left:12px;right:12px}.xLights i:nth-child(n+14){display:none}}
+@media (prefers-reduced-motion:reduce){.xLights i{animation:none}}
+@media print{#xSnow,.xLights,.xCap,.xGreet,.xHat{display:none!important}}
+</style>
+<canvas id="xSnow" aria-hidden="true"></canvas>
+<script>
+(function(){
+ /* موسم الكريسماس: من 1 ديسمبر لحد 10 يناير */
+ var d=new Date(),m=d.getMonth(),dd=d.getDate();
+ var SEASON=(m===11)||(m===0&&dd<=10);
+ function pref(){try{return localStorage.getItem('pp-xmas')}catch(e){return null}}
+ window.xmasOn=function(){return SEASON&&pref()!=='0'};
+ var Y=(m===11?d.getFullYear()+1:d.getFullYear());
+ var XM=["{g}، ميري كريسماس 🎄 وكل سنة وانت طيب – ربنا يجعل "+Y+" سنة خير ورزق واسع وصفقات مباركة.",
+  "كل سنة وانت طيب 🎄✨ ربنا يبارك في شغلك ويجعل السنة الجديدة "+Y+" أحلى من اللي فاتت.",
+  "{g} 🎄 أجمل أمنيات الكريسماس ليك ولأهلك – سنة "+Y+" سعيدة مليانة نجاحات."];
+ var XME=["{g}, Merry Christmas 🎄 – may "+Y+" bring you blessings, growth and great deals.",
+  "Season's greetings 🎄✨ Wishing you a joyful Christmas and a prosperous "+Y+".",
+  "{g} 🎄 Warm Christmas wishes to you and your family – happy new year "+Y+"!"];
+ window.xmasMsg=function(en){if(!xmasOn())return '';var L=en?XME:XM;var h=new Date().getHours(),g=en?(h<12?'Good morning':h<17?'Good afternoon':'Good evening'):(h<12?'صباح الخير':h<17?'نهارك سعيد':'مساء الخير');return L[Math.floor(Math.random()*L.length)].replace('{g}',g)};
+ window.xmasYear=Y;window.xmasSeason=SEASON;
+})();
+</script>
 <div id="welcome" class="welcome" role="dialog" aria-live="polite"><div class="w-card">
 <div class="w-logos"><img class="logo" data-logo="pal" alt=""><img class="logo" data-logo="mo" alt=""></div>
 <div class="w-rule"></div>
@@ -1299,7 +1344,7 @@ window.addEventListener('beforeprint',doFit);window.addEventListener('afterprint
  /* في التطبيق المتثبت الشاشة دي ملهاش لازمة – اللوجو بيظهر في شاشة الفتح، والبرنامج يفتح على الشغل على طول */
  if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone){w.remove();window.welcomeRefresh=()=>{};return}
  function close(){clearTimeout(t);w.classList.add('hide');setTimeout(()=>w.remove(),700)}
- function setMsg(){const en=(window.LANG==='en'),L=en?ME:M,m=L[pk(L.length,en?'pp-welcome-en':'pp-welcome')].replace('{g}',G());document.getElementById('wMsg').textContent=m;return m}
+ function setMsg(){const en=(window.LANG==='en'),L=en?ME:M,m=L[pk(L.length,en?'pp-welcome-en':'pp-welcome')].replace('{g}',G());document.getElementById('wMsg').textContent=(window.xmasMsg&&xmasMsg(en))||m;return m}
  const m=setMsg();window.welcomeRefresh=()=>{if(document.getElementById('wMsg'))setMsg()};
  const dur=Math.round(Math.min(28,Math.max(12,8+m.length*0.09))*1000);document.querySelector('#welcome .w-bar i').style.animationDuration=dur+'ms';
  t=setTimeout(close,dur);
@@ -7924,7 +7969,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261201-152321";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261202-131235";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
@@ -8210,6 +8255,49 @@ OneSignalDeferred.push(async function(OS){
  const rp=Notification.requestPermission.bind(Notification);
  Notification.requestPermission=function(){return rp.apply(null,arguments).then(r=>{if(r==='granted')setTimeout(sync,300);return r})};
 });
+})();
+</script>
+<script>
+/* PMB:xmas – الزينة والتلج */
+(function(){
+ if(!window.xmasSeason)return;
+ var HAT='<svg class="xHat" viewBox="0 0 64 56" aria-hidden="true"><path d="M10 44 C16 22 30 8 46 6 C52 14 54 28 54 42 Z" fill="#c62f3e"/><path d="M46 6 C34 10 22 4 14 12" stroke="#c62f3e" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="12" cy="14" r="6.5" fill="#fff"/><rect x="4" y="40" width="56" height="13" rx="6.5" fill="#fff"/></svg>';
+ var COLS=['#ff4d5e','#ffd166','#4cd38a','#6ec6ff','#ff9f43'];
+ function deco(){
+  var h=document.querySelector('.hero');
+  if(h&&!h.querySelector('.xLights')){
+   var L=document.createElement('div');L.className='xLights';L.setAttribute('aria-hidden','true');var s='';
+   for(var i=0;i<22;i++){var y=6+Math.round(7*Math.sin(Math.PI*((i%11)/10)));s+='<i style="--c:'+COLS[i%COLS.length]+';--d:'+(i%5*.45).toFixed(2)+'s;--y:'+y+'px"></i>'}
+   L.innerHTML=s;h.appendChild(L);
+   var C=document.createElement('div');C.className='xCap';C.setAttribute('aria-hidden','true');h.appendChild(C);
+   var t=h.querySelector('h1');if(t&&!t.querySelector('.xHat'))t.insertAdjacentHTML('beforeend',HAT);
+   var p=h.querySelector('.ttl p');if(p&&!h.querySelector('.xGreet')){var g=document.createElement('div');g.className='xGreet';g.setAttribute('data-noi18n','');p.insertAdjacentElement('afterend',g)}
+  }
+  var g2=document.querySelector('.xGreet');if(g2)g2.innerHTML=(window.LANG==='en')?'<span class="xs">🎄</span> Merry Christmas & Happy New Year <b>'+xmasYear+'</b> <span class="xs">✨</span>':'<span class="xs">🎄</span> ميري كريسماس وسنة سعيدة <b>'+xmasYear+'</b> <span class="xs">✨</span>';
+  var bar=document.getElementById('themeBar');
+  if(bar&&!document.getElementById('xmBtn')){var b=document.createElement('button');b.type='button';b.id='xmBtn';b.onclick=function(){toggle()};var sep=bar.querySelector('.tsep');bar.insertBefore(b,sep||null)}
+  var xb=document.getElementById('xmBtn');if(xb)xb.textContent=xmasOn()?'🎄 Xmas: On':'🎄 Xmas: Off';
+ }
+ /* التلج */
+ var cv=document.getElementById('xSnow'),cx=cv&&cv.getContext('2d'),F=[],W=0,H=0,raf=0,last=0;
+ var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function size(){var r=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);var n=Math.round(Math.min(90,Math.max(28,W*H/16000)));while(F.length<n)F.push(mk(true));F.length=n}
+ function mk(any){return{x:Math.random()*W,y:any?Math.random()*H:-10,r:.8+Math.random()*2.6,s:.35+Math.random()*.9,w:Math.random()*6.28,a:.45+Math.random()*.45}}
+ function dark(){var t=document.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&t!=='fun'&&matchMedia('(prefers-color-scheme: dark)').matches)}
+ function tick(ts){raf=requestAnimationFrame(tick);if(ts-last<30)return;last=ts;cx.clearRect(0,0,W,H);var dk=dark();
+  for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.s;f.w+=.02;f.x+=Math.sin(f.w)*.45;if(f.y>H+6||f.x<-10||f.x>W+10){F[i]=mk(false);continue}
+   cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fillStyle=dk?'rgba(255,255,255,'+f.a+')':'rgba(160,185,200,'+(f.a*.85)+')';cx.fill()}}
+ function start(){if(!cv||RM||raf||!xmasOn()||document.hidden)return;size();raf=requestAnimationFrame(tick)}
+ function stop(){if(raf){cancelAnimationFrame(raf);raf=0}if(cx)cx.clearRect(0,0,W,H)}
+ function apply(){document.body.classList.toggle('xmas',xmasOn());deco();if(xmasOn())start();else stop()}
+ function toggle(){try{localStorage.setItem('pp-xmas',xmasOn()?'0':'1')}catch(e){}apply();try{snd(xmasOn()?'chime':'ok')}catch(e){}}
+ window.xmasToggle=toggle;
+ addEventListener('resize',function(){if(raf)size()});
+ document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
+ var _sl=window.setLang;if(typeof _sl==='function')window.setLang=function(){var r=_sl.apply(this,arguments);try{deco()}catch(e){}return r};
+ apply();
+ /* رسالة مرة واحدة في الموسم */
+ try{if(xmasOn()&&localStorage.getItem('pp-xmas-hi')!==String(xmasYear)){localStorage.setItem('pp-xmas-hi',String(xmasYear));setTimeout(function(){try{say('🎄 ميري كريسماس! البرنامج اتزيّن للكريسماس ورأس السنة – تقدر تقفل الزينة من زرار «🎄 Xmas» تحت')}catch(e){}},2600)}}catch(e){}
 })();
 </script>
 </body>
