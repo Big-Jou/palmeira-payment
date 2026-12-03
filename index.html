@@ -4280,7 +4280,7 @@ async function avDraw(cv,L,pg){const g=cv.getContext('2d');cv.width=AW;cv.height
  const notes=ks.length?ks.map(avSysTxt):['استلام الوحدات ألترا سوبر لوكس','أنظمة سداد حتى 10 سنين'];
  notes.forEach((t,i)=>T(g,'• '+t,AW-50,FY+(notes.length>1?48+i*40:72),fit(g,'• '+t,AW*.55,22,'600 #px '+AR),i?'#F3E6C4':'#fff'));
  phoneIcon(g,66,FY+58,30,GOLD2);T(g,contactTxt(d),94,FY+72,'800 44px '+AR,'#fff','left','ltr');T(g,d.R.ph?(d.R.nm||'للحجز والتفاصيل'):'ALMOAMERON-ALARAB.COM',50,FY+108,'500 18px '+AR,'rgba(255,255,255,.8)','left',d.R.ph?'rtl':'ltr');
- if(maw){const h=64,w=h*maw.naturalWidth/maw.naturalHeight;g.drawImage(maw,AW*0.27-w/2,FY+(128-h)/2,w,h)}
+ if(maw){const h=64,w=h*maw.naturalWidth/maw.naturalHeight;g.font='800 44px '+AR;const tw=g.measureText(contactTxt(d)).width,x0=Math.max(AW*0.27-w/2,94+tw+44);g.drawImage(maw,x0,FY+(128-h)/2,w,h)}
  return pages}
 function avText(L){const rows=L,ks=avKs(),R=rep(),ct=R.ph?(R.nm?R.nm+' – ':'')+R.ph:'16339',now=new Date(),ds=now.getDate()+'/'+(now.getMonth()+1)+'/'+now.getFullYear();
  const head=['🏢 *Palmeira Residence – العلمين الجديدة*','📋 '+(AV.mode==='sum'?'ملخص المتاح':'المتاح النهارده')+' – '+(AV.b?avBl(AV.b):'كل العمارات')+(AV.cat==='all'?'':' – '+AVC.find(c=>c[0]===AV.cat)[1])+' ('+ds+')','✅ '+avN(L.length)+' متاحة',''];
@@ -7927,7 +7927,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261203-165216";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261203-200850";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
