@@ -307,6 +307,80 @@ select:disabled{opacity:.5}
 <body><div id="ppSplash" data-noi18n aria-hidden="true"><style>#ppSplash{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(120% 90% at 50% 0%,rgba(217,189,128,.22),transparent 55%),linear-gradient(160deg,#0b4038,#0f5c52 55%,#08302a);transition:opacity .5s,visibility .5s}#ppSplash.out{opacity:0;visibility:hidden}#ppSplash img{width:min(210px,52vw);opacity:0;transform:scale(.9);animation:spIn .9s cubic-bezier(.2,1.1,.35,1) .1s forwards}#ppSplash i{display:block;height:2px;width:0;background:linear-gradient(90deg,transparent,#e6cf98,transparent);animation:spLn 1s ease .5s forwards}#ppSplash b{font:600 13px Cairo,Tahoma,sans-serif;letter-spacing:.35em;color:#e6cf98;opacity:0;animation:spFd .8s ease .8s forwards;direction:ltr}@keyframes spIn{to{opacity:1;transform:none}}@keyframes spLn{to{width:min(220px,56vw)}}@keyframes spFd{to{opacity:.9}}@media print{#ppSplash{display:none!important}}</style><img src="media/logo_pal_white.png" alt=""><i></i><b>PAYMENT PLAN</b><script>(function(){var s=document.getElementById('ppSplash'),t0=Date.now();function hide(){s.classList.add('out');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},600)}function go(){setTimeout(hide,Math.max(0,1600-(Date.now()-t0)))}if(document.readyState==='complete')go();else window.addEventListener('load',go);setTimeout(hide,6000)})();</script></div>
 
 <div class="bg"></div>
+<!-- PMB:mood – مود المواسم (الشتا / الإسراء والمعراج / رمضان / عيد الفطر) – بيشتغل لوحده بالتاريخ الهجري، وفيه زرار يقفله -->
+<style id="moodCss">
+#mdFx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40;display:none}
+body.mood #mdFx{display:block}
+.mdTop,.mdGreet,.mdIc{display:none}
+body.mood .hero h1{position:relative;display:inline-block}
+body.mood .mdIc{display:block;position:absolute;width:40px;height:40px;top:-14px;left:-30px;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.2))}
+body.mood .mdGreet{white-space:nowrap;display:inline-flex;align-items:center;gap:9px;margin:10px auto 2px;padding:7px 18px;border-radius:99px;font-weight:800;font-size:14px;color:#fff;
+ background:var(--mdBg);box-shadow:0 8px 22px -10px var(--mdSh),inset 0 0 0 1px rgba(255,215,140,.55)}
+.mdGreet b{color:#ffd98a;font-weight:800}.mdGreet small{font-weight:600;opacity:.9;font-size:12px}
+body.mood .mdTop{display:flex;position:absolute;top:0;left:18px;right:18px;justify-content:space-between;pointer-events:none;z-index:3}
+.mdTop>div{display:flex;gap:14px;justify-content:space-around;width:var(--gw,90px)}
+.mdTop span{position:relative;display:block;transform-origin:50% 0;animation:mdSw 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.mdTop span:before{content:"";display:block;width:1px;height:var(--l,14px);margin:0 auto;background:rgba(201,162,90,.8)}
+.mdTop svg{display:block;width:22px;height:34px;filter:drop-shadow(0 0 6px rgba(255,200,90,.65))}
+.mdTop i{display:block;width:7px;height:7px;margin:0 auto;border-radius:50%;background:#ffe6a8;box-shadow:0 0 8px 2px rgba(255,214,120,.8);animation:mdTw 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes mdSw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes mdTw{0%,100%{opacity:1}50%{opacity:.3}}
+body.m-winter{--mdBg:linear-gradient(135deg,#2f4858,#3f6475 55%,#2f4858);--mdSh:rgba(47,72,88,.8)}
+body.m-isra{--mdBg:linear-gradient(135deg,#14213d,#23356a 55%,#14213d);--mdSh:rgba(20,33,61,.8)}
+body.m-ramadan{--mdBg:linear-gradient(135deg,#1b2a4a,#2c3f73 55%,#1b2a4a);--mdSh:rgba(27,42,74,.8)}
+body.m-eid{--mdBg:linear-gradient(135deg,#0f5c52,#17806f 55%,#0f5c52);--mdSh:rgba(15,92,82,.8)}
+body.mood .welcome .w-card{position:relative;overflow:visible}
+body.mood .welcome .w-card:before{content:var(--mdEmo);position:absolute;top:-70px;inset-inline-start:50%;translate:-50% 0;font-size:46px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+body.m-winter{--mdEmo:"☕"}body.m-isra{--mdEmo:"✨"}body.m-ramadan{--mdEmo:"🌙"}body.m-eid{--mdEmo:"🎉"}
+#mdBtn{white-space:nowrap}
+@media (max-width:640px){body.mood .mdGreet{font-size:12.5px;padding:6px 12px}body.mood .mdIc{width:30px;height:30px;top:-8px;left:-22px}body.mood .mdTop{left:8px;right:8px}.mdTop svg{width:17px;height:27px}.mdTop>div{gap:8px}}
+@media (prefers-reduced-motion:reduce){.mdTop span,.mdTop i{animation:none}}
+@media print{#mdFx,.mdTop,.mdGreet,.mdIc{display:none!important}}
+</style>
+<canvas id="mdFx" aria-hidden="true"></canvas>
+<script>
+(function(){
+ /* التاريخ الهجري (أم القرى) – لو الرؤية في مصر اختلفت يوم، غيّر HADJ لـ 1 أو -1 */
+ var HADJ=0;
+ function hij(d){try{var x=new Date(d.getTime()+HADJ*864e5),p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(x),g=function(t){var o=p.find(function(z){return z.type===t});return o?parseInt(o.value,10):0};return{m:g('month'),d:g('day'),y:g('year')}}catch(e){return null}}
+ var now=new Date(),h=hij(now),gm=now.getMonth();
+ function pick(){
+  var q=(location.search.match(/[?&]mood=(\w+)/)||[])[1];if(q&&/^(winter|isra|ramadan|eid)$/.test(q))return q;
+  if(h){
+   if(h.m===10&&h.d<=4)return 'eid';
+   if(h.m===9||(h.m===8&&h.d>=24))return 'ramadan';
+   if(h.m===7&&h.d>=26&&h.d<=28)return 'isra';
+  }
+  if(gm===11||gm===0)return 'winter';
+  return '';
+ }
+ var MODE=pick();
+ function pref(){try{return localStorage.getItem('pp-mood')}catch(e){return null}}
+ window.moodOn=function(){return !!MODE&&pref()!=='0'};
+ window.moodMode=MODE;window.moodHij=h;
+ /* مواعيد الفجر والمغرب في إسكندرية (الهيئة المصرية: الفجر 19.5°) */
+ function ptimes(d){var lat=31.2,lng=29.92,tz=-d.getTimezoneOffset()/60,D2R=Math.PI/180;
+  var jd=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+2440587.5-lng/360,n=jd-2451545;
+  var g=(357.529+.98560028*n)*D2R,q=280.459+.98564736*n,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*D2R,e=(23.439-.00000036*n)*D2R;
+  var RA=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/D2R/15,dec=Math.asin(Math.sin(e)*Math.sin(L));
+  var EqT=q/15-((RA%24)+24)%24;EqT=((EqT+12)%24+24)%24-12;var noon=12+tz-lng/15-EqT;
+  function T(a){return Math.acos((-Math.sin(a*D2R)-Math.sin(dec)*Math.sin(lat*D2R))/(Math.cos(dec)*Math.cos(lat*D2R)))/D2R/15}
+  return{fajr:noon-T(19.5),magh:noon+T(.833)+2/60}}
+ function hm(t){var H=Math.floor(t),M=Math.round((t-H)*60);if(M===60){H++;M=0}var ap=H>=12?'م':'ص';H=H%12||12;return H+':'+(M<10?'0':'')+M+' '+ap}
+ window.moodTimes=function(){var t=ptimes(new Date());return{fajr:hm(t.fajr),magh:hm(t.magh)}};
+ var MS={
+  winter:{ar:["{g} ☕ ليالي الشتاء في العلمين – ربنا يجعل أيامك دافية بالخير والرزق.","{g} 🌧️ «اللهم صيّبًا نافعًا» – ربنا يجعل المطر خير وبركة على شغلك.","{g} ☕ الشتا موسم الشغل الهادي – اشتري في الشتا واستلم في الصيف."],
+          en:["{g} ☕ Winter nights in Alamein – wishing you warm days full of blessings.","{g} 🌧️ May the rain bring goodness and blessings to your work."]},
+  isra:{ar:["{g} ✨ ذكرى الإسراء والمعراج – كل سنة وانت طيب. «سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا»","{g} ✨ في ذكرى الإسراء والمعراج – ربنا يرزقك الخير ويفتح لك الأبواب."],
+        en:["{g} ✨ Blessed Isra & Mi'raj – wishing you and your family every goodness."]},
+  ramadan:{ar:["{g} 🌙 رمضان كريم – اللهم بلغنا رمضان وأعنّا فيه على الصيام والقيام.","{g} 🌙 «شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ» – كل سنة وانت طيب.","{g} 🌙 اللهم إنك عفو تحب العفو فاعفُ عنا – رمضان كريم.","{g} 🌙 ذهب الظمأ وابتلت العروق وثبت الأجر إن شاء الله."],
+           en:["{g} 🌙 Ramadan Kareem – may this month bring you peace and blessings.","{g} 🌙 Wishing you a blessed Ramadan full of goodness."]},
+  eid:{ar:["{g} 🎉 عيد فطر سعيد – تقبل الله منا ومنكم، وكل سنة وانت طيب.","{g} 🎉 كل عام وانتم بخير – عيد سعيد عليك وعلى أهلك."],
+       en:["{g} 🎉 Eid Mubarak – may Allah accept from us and from you.","{g} 🎉 Happy Eid to you and your family!"]}
+ };
+ window.moodMsg=function(en){if(!moodOn())return '';var L=MS[MODE][en?'en':'ar'];var hr=new Date().getHours(),g=en?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):(hr<12?'صباح الخير':hr<17?'نهارك سعيد':'مساء الخير');return L[Math.floor(Math.random()*L.length)].replace('{g}',g)};
+})();
+</script>
 <div id="welcome" class="welcome" role="dialog" aria-live="polite"><div class="w-card">
 <div class="w-logos"><img class="logo" data-logo="pal" alt=""><img class="logo" data-logo="mo" alt=""></div>
 <div class="w-rule"></div>
@@ -1300,7 +1374,7 @@ window.addEventListener('beforeprint',doFit);window.addEventListener('afterprint
  /* في التطبيق المتثبت الشاشة دي ملهاش لازمة – اللوجو بيظهر في شاشة الفتح، والبرنامج يفتح على الشغل على طول */
  if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone){w.remove();window.welcomeRefresh=()=>{};return}
  function close(){clearTimeout(t);w.classList.add('hide');setTimeout(()=>w.remove(),700)}
- function setMsg(){const en=(window.LANG==='en'),L=en?ME:M,m=L[pk(L.length,en?'pp-welcome-en':'pp-welcome')].replace('{g}',G());document.getElementById('wMsg').textContent=m;return m}
+ function setMsg(){const en=(window.LANG==='en'),L=en?ME:M,m=L[pk(L.length,en?'pp-welcome-en':'pp-welcome')].replace('{g}',G());document.getElementById('wMsg').textContent=(window.moodMsg&&moodMsg(en))||m;return m}
  const m=setMsg();window.welcomeRefresh=()=>{if(document.getElementById('wMsg'))setMsg()};
  const dur=Math.round(Math.min(28,Math.max(12,8+m.length*0.09))*1000);document.querySelector('#welcome .w-bar i').style.animationDuration=dur+'ms';
  t=setTimeout(close,dur);
@@ -7927,7 +8001,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261203-200850";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261203-231509";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
@@ -8328,6 +8402,78 @@ window.kpiOpen=function(tab){if(!sesOk()){alert('سجّل دخول الأول');
 /* زرار على الكمبيوتر تحت جنب «طلب استرداد» */
 function foot(){const l=document.getElementById('logoutBtn');if(!l)return;let b=document.getElementById('kpFoot');if(!b){b=document.createElement('button');b.type='button';b.id='kpFoot';b.className=l.className;b.textContent='📊 تقرير الشغل';b.onclick=()=>kpiOpen();l.insertAdjacentElement('beforebegin',b);l.insertAdjacentText('beforebegin',' ')}b.style.display=l.style.display==='none'?'none':'inline-block'}
 setInterval(foot,1500);setTimeout(foot,900);
+})();
+</script>
+<script>
+/* PMB:mood – الزينة والمؤثرات */
+(function(){
+ var MODE=window.moodMode;if(!MODE)return;
+ var LANT='<svg viewBox="0 0 22 34" aria-hidden="true"><path d="M11 0 L15 6 L7 6 Z" fill="#c9a25a"/><rect x="5" y="6" width="12" height="3" rx="1" fill="#c9a25a"/><path d="M5 9 H17 L19 24 H3 Z" fill="#ffd36b" opacity=".9"/><path d="M8 9 V24 M11 9 V24 M14 9 V24" stroke="#b07d2c" stroke-width=".9"/><rect x="3" y="24" width="16" height="3" rx="1" fill="#c9a25a"/><path d="M7 27 H15 L11 34 Z" fill="#c9a25a"/></svg>';
+ var ICON={
+  winter:'<svg class="mdIc" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 30a9 9 0 0 1 1-18 12 12 0 0 1 22 4 7 7 0 0 1-1 14Z" fill="#dfe8ee"/><path d="M18 36l-2 5M25 36l-2 5M32 36l-2 5" stroke="#6ea7c8" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  isra:'<svg class="mdIc" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6a18 18 0 1 0 12 30A15 15 0 1 1 30 6Z" fill="#e6c26a"/><path d="M38 10l1.6 3.4 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5Z" fill="#fff2c4"/></svg>',
+  ramadan:'<svg class="mdIc" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6a18 18 0 1 0 12 30A15 15 0 1 1 30 6Z" fill="#e6c26a"/><path d="M38 10l1.6 3.4 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5Z" fill="#fff2c4"/></svg>',
+  eid:'<svg class="mdIc" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="15" fill="#e8c98a"/><circle cx="24" cy="26" r="10" fill="none" stroke="#b9925a" stroke-width="2" stroke-dasharray="3 3"/><circle cx="24" cy="26" r="3" fill="#fff6e0"/><path d="M14 10l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="#ffd36b"/></svg>'
+ };
+ function greet(){var en=window.LANG==='en',h=window.moodHij;
+  if(MODE==='winter')return en?'🌧️ Winter nights in Alamein <b>☕</b>':'🌧️ ليالي الشتاء في العلمين <b>☕</b>';
+  if(MODE==='isra')return en?'✨ Blessed <b>Isra & Mi\'raj</b>':'✨ ذكرى <b>الإسراء والمعراج</b> – كل سنة وانت طيب';
+  if(MODE==='eid')return en?'🎉 <b>Eid Mubarak</b> – Happy Eid al-Fitr':'🎉 <b>عيد فطر سعيد</b> – تقبل الله منا ومنكم';
+  var t=moodTimes();
+  if(h&&h.m===9){var left=30-h.d+1;return en?'🌙 <b>Ramadan Kareem</b> <small>· Iftar '+t.magh.replace(' م',' pm').replace(' ص',' am')+' (Alex)</small>':'🌙 <b>رمضان كريم</b> <small>· يوم '+h.d+' · المغرب '+t.magh+' · الفجر '+t.fajr+' (إسكندرية)</small>'}
+  var dl=h&&h.m===8?(30-h.d+1):0;
+  return en?'🌙 Ramadan is coming'+(dl?' <small>· '+dl+' days</small>':''):'🌙 <b>اللهم بلغنا رمضان</b>'+(dl?' <small>· فاضل '+dl+' يوم تقريبًا</small>':'');
+ }
+ function pos(){document.querySelectorAll('.hero').forEach(function(hh){var T=hh.querySelector('.mdTop'),t=hh.querySelector('h1');if(!T||!t)return;var hr=hh.getBoundingClientRect(),tr=t.getBoundingClientRect();if(!tr.width)return;T.style.top=(tr.top-hr.top-10)+'px';var gap=Math.max(0,(tr.left-hr.left));T.style.setProperty('--gw',Math.max(40,gap-30)+'px')})}
+ function deco(){
+  var hs=document.querySelectorAll('.hero');
+  hs.forEach(function(hh){
+   if(!hh.querySelector('.mdGreet')){
+    if(MODE!=='winter'){var T=document.createElement('div');T.className='mdTop';T.setAttribute('aria-hidden','true');
+     var one=function(i){var l=6+(i%3)*9;return MODE==='ramadan'?'<span style="--d:'+(i%4*.5).toFixed(1)+'s;--l:'+l+'px">'+LANT+'</span>':'<span style="--d:'+(i%5*.4).toFixed(1)+'s;--l:'+(l+4)+'px"><i style="--d:'+(i%5*.5).toFixed(1)+'s"></i></span>'};
+     var k=MODE==='ramadan'?2:3,a='',z='';for(var i=0;i<k;i++){a+=one(i);z+=one(i+k)}
+     T.innerHTML='<div>'+a+'</div><div>'+z+'</div>';hh.appendChild(T)}
+    var t=hh.querySelector('h1');if(t&&!t.querySelector('.mdIc'))t.insertAdjacentHTML('beforeend',ICON[MODE]);
+    var p=hh.querySelector('.ttl p');if(p){var g=document.createElement('div');g.className='mdGreet';g.setAttribute('data-noi18n','');p.insertAdjacentElement('afterend',g)}
+   }
+  });
+  document.querySelectorAll('.mdGreet').forEach(function(g){g.innerHTML=greet()});
+  pos();
+  var bar=document.getElementById('themeBar');
+  if(bar&&!document.getElementById('mdBtn')){var b=document.createElement('button');b.type='button';b.id='mdBtn';b.onclick=function(){toggle()};var sep=bar.querySelector('.tsep');bar.insertBefore(b,sep||null)}
+  var LB={winter:'☕ Winter',isra:'✨ Isra',ramadan:'🌙 Ramadan',eid:'🎉 Eid'}[MODE];
+  var mb=document.getElementById('mdBtn');if(mb)mb.textContent=LB+(moodOn()?': On':': Off');
+ }
+ /* المؤثرات: مطر خفيف للشتا – نجوم بتلمع للإسراء ورمضان – نجوم دهبي بتنزل للعيد */
+ var cv=document.getElementById('mdFx'),cx=cv&&cv.getContext('2d'),F=[],W=0,H=0,raf=0,last=0;
+ var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function dark(){var t=document.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&t!=='fun'&&matchMedia('(prefers-color-scheme: dark)').matches)}
+ function mk(any){var r=Math.random;
+  if(MODE==='winter')return{x:r()*W*1.2,y:any?r()*H:-20,l:8+r()*14,s:5+r()*5,a:.18+r()*.25};
+  if(MODE==='eid')return{x:r()*W,y:any?r()*H:-10,r:1.2+r()*2.4,s:.4+r()*.8,w:r()*6.28,a:.5+r()*.4,c:['#e6c26a','#ffd98a','#7fd1b9','#f3a6a0'][Math.floor(r()*4)]};
+  return{x:r()*W,y:r()*H*.55,r:.6+r()*1.8,p:r()*6.28,v:.01+r()*.03,a:.35+r()*.5}}
+ function size(){var r=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+  var n=Math.round(Math.min(MODE==='winter'?70:60,Math.max(20,W*H/(MODE==='winter'?14000:20000))));F=[];while(F.length<n)F.push(mk(true))}
+ function star(x,y,r){cx.beginPath();for(var i=0;i<8;i++){var a=i*Math.PI/4,q=i%2?r*.35:r*1.6;cx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}cx.closePath();cx.fill()}
+ function tick(ts){raf=requestAnimationFrame(tick);if(ts-last<30)return;last=ts;cx.clearRect(0,0,W,H);var dk=dark();
+  for(var i=0;i<F.length;i++){var f=F[i];
+   if(MODE==='winter'){f.y+=f.s;f.x-=f.s*.25;if(f.y>H+20||f.x<-20){F[i]=mk(false);continue}
+    cx.strokeStyle=dk?'rgba(200,220,235,'+f.a+')':'rgba(90,130,160,'+f.a+')';cx.lineWidth=1.1;cx.beginPath();cx.moveTo(f.x,f.y);cx.lineTo(f.x+f.l*.25,f.y-f.l);cx.stroke()}
+   else if(MODE==='eid'){f.y+=f.s;f.w+=.03;f.x+=Math.sin(f.w)*.5;if(f.y>H+6){F[i]=mk(false);continue}cx.globalAlpha=f.a;cx.fillStyle=f.c;star(f.x,f.y,f.r);cx.globalAlpha=1}
+   else{f.p+=f.v;var a=f.a*(.55+.45*Math.sin(f.p));cx.fillStyle=dk?'rgba(255,236,180,'+a+')':'rgba(201,162,90,'+(a*.9)+')';star(f.x,f.y,f.r)}}}
+ function start(){if(!cv||RM||raf||!moodOn()||document.hidden)return;size();raf=requestAnimationFrame(tick)}
+ function stop(){if(raf){cancelAnimationFrame(raf);raf=0}if(cx)cx.clearRect(0,0,W,H)}
+ function apply(){var on=moodOn();document.body.classList.toggle('mood',on);['winter','isra','ramadan','eid'].forEach(function(k){document.body.classList.toggle('m-'+k,on&&k===MODE)});deco();if(on)start();else stop()}
+ function toggle(){try{localStorage.setItem('pp-mood',moodOn()?'0':'1')}catch(e){}apply();try{snd(moodOn()?'chime':'ok')}catch(e){}}
+ window.moodToggle=toggle;
+ addEventListener('resize',function(){if(raf)size();pos()});setTimeout(pos,800);setTimeout(pos,2500);
+ document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
+ var _sl=window.setLang;if(typeof _sl==='function')window.setLang=function(){var r=_sl.apply(this,arguments);try{deco()}catch(e){}return r};
+ apply();
+ /* رسالة مرة واحدة في كل موسم */
+ try{var key=MODE+'-'+(window.moodHij?moodHij.y:new Date().getFullYear());
+  var HI={winter:'☕ البرنامج لابس مود «ليالي الشتاء» – تقدر تقفله من زرار «☕ Winter» تحت',isra:'✨ كل سنة وانت طيب بمناسبة ذكرى الإسراء والمعراج',ramadan:'🌙 رمضان كريم! البرنامج لابس مود رمضان – ومواعيد المغرب والفجر لإسكندرية فوق',eid:'🎉 عيد فطر سعيد – تقبل الله منا ومنكم'};
+  if(moodOn()&&localStorage.getItem('pp-mood-hi')!==key){localStorage.setItem('pp-mood-hi',key);setTimeout(function(){try{say(HI[MODE])}catch(e){}},2600)}}catch(e){}
 })();
 </script>
 </body>
