@@ -7927,7 +7927,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261203-130508";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261203-141046";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
@@ -8267,7 +8267,7 @@ const css=document.createElement('style');css.textContent=`
 #kpOv .tw{overflow-x:auto}#kpOv table{width:100%;border-collapse:collapse;font-size:13px}#kpOv th,#kpOv td{padding:7px 5px;border-bottom:1px solid #eef2f0;text-align:center;white-space:nowrap}#kpOv th{color:#6b7a75;font-weight:600;font-size:12px}#kpOv td.z{color:#b7c2be}
 #kpOv .tm a{display:grid;grid-template-columns:minmax(0,1fr) 120px 60px;gap:10px;align-items:center;padding:12px;border:1px solid #e1e7e4;border-radius:14px;margin-bottom:8px;color:inherit;text-decoration:none;cursor:pointer}
 #kpOv .tm a b{display:block}#kpOv .tm a small{color:#6b7a75;font-size:12px}
-#kpOv .empty{padding:30px 10px;text-align:center;color:#6b7a75;line-height:1.8}
+#kpOv .kpSh{display:block;margin:12px 0 4px;padding:11px;border-radius:12px;background:#eaf5f2;color:#0f5c52;font-weight:700;text-align:center;text-decoration:none}#kpOv .empty{padding:30px 10px;text-align:center;color:#6b7a75;line-height:1.8}
 #kpOv .back{border:0;background:#efe9dc;border-radius:10px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer;margin-bottom:10px}
 `;document.head.appendChild(css);
 const months=()=>{const a=[],d=new Date(Date.now()+2*3600e3);for(let i=0;i<6;i++){const x=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()-i,1));a.push(x.toISOString().slice(0,7))}return a};
@@ -8311,7 +8311,7 @@ window.kpiOpen=function(tab){if(!sesOk()){alert('سجّل دخول الأول');
     Object.keys(cache).forEach(k=>{if(k.startsWith(dd.slice(0,7)))delete cache[k]});b.textContent='✅ اتحفظ';try{snd('ok')}catch(e){}setTimeout(()=>{b.disabled=false;b.textContent='💾 احفظ يومي'},1600);bd.querySelector('#kpS').textContent='✏️ اليوم ده متسجل – تقدر تعدله'}
    catch(e){b.disabled=false;b.textContent='💾 احفظ يومي';alert(String(e.message)==='auth'?'سجّل دخول تاني':'متحفظش – '+(String(e.message)==='future'?'مينفعش تسجل يوم لسه مجاش':'اتأكد من النت أو السيرفر'))}}}
  async function mon(email,name,back){ft.hidden=true;ft.innerHTML='';const ms=months();let m=ms[0];
-  const draw=async()=>{const box=bd.querySelector('#kpM');box.innerHTML='<div class="empty">⏳ بنجهز التقرير…</div>';try{const r=await getMonth(m,email);box.innerHTML=monthHTML(r,name||SES.name||SES.email)}catch(e){box.innerHTML=err(e)}};
+  const draw=async()=>{const box=bd.querySelector('#kpM');box.innerHTML='<div class="empty">⏳ بنجهز التقرير…</div>';try{const r=await getMonth(m,email);box.innerHTML=monthHTML(r,name||SES.name||SES.email)+(/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[-\w]+\/edit$/.test(r.sheetUrl||'')?'<a class="kpSh" href="'+r.sheetUrl+'" target="_blank" rel="noopener">📄 افتح شيت الإكسل بتاع الشهر</a>':'')}catch(e){box.innerHTML=err(e)}};
   bd.innerHTML=(back?'<button class="back" type="button">→ رجوع للفريق</button>':'')+'<div class="row"><label for="kpMs">الشهر</label><select id="kpMs">'+ms.map(x=>'<option value="'+x+'">'+mName(x)+'</option>').join('')+'</select></div><div id="kpM"></div>';
   if(back)bd.querySelector('.back').onclick=()=>team();bd.querySelector('#kpMs').onchange=e=>{m=e.target.value;draw()};draw()}
  async function team(){ft.hidden=true;const ms=months();let m=ms[0];
