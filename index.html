@@ -7819,8 +7819,14 @@ function curSerial(){try{const I=unitInfo();if(!I||typeof sel==='undefined'||!se
  let o=null;try{o=window.curState?window.curState():null}catch(e){}if(o){delete o.t}const st=o?JSON.stringify(o):I.u.code+sel;const em=String((typeof SES!=='undefined'&&SES&&SES.email)||'');
  return String(ix<0?9999:ix).padStart(4,'0')+'-'+String(h32(st+'|'+em)%10000).padStart(4,'0')}catch(e){return ''}}
 window.curSerial=curSerial;
-window.refHTML=function(){const s=curSerial();return s?'<small class="refNo">Ref. No. '+s+'</small>':''};
-if(typeof window.planSnapshot==='function'){const ps=window.planSnapshot;window.planSnapshot=function(){const r=ps.apply(this,arguments);try{if(r&&r.payload){r.payload.serial=curSerial()}}catch(e){}return r}}
+/* كود صاحب البيمنت (حرفين) جنب الرقم المرجعي – متخزن متشفر علشان الإيميلات ماتظهرش في الكود */
+const WHO={2010373723:"YA",4052773066:"AA",3861710616:"NH",1019106524:"AO",2217939707:"NM",2501191307:"AH",2516513278:"RY",618802934:"MS",360431575:"DK",597085535:"DA",937036069:"MR",872249443:"MV",2243203355:"AK",3141850288:"MH",1122736373:"ID",638044965:"WF",2560037268:"WF",1777127548:"ES",4109017746:"AS",672372164:"MN",113335453:"BE",1820233721:"HS",4052327695:"AR",1667586954:"EG"};
+function whoCode(){try{const em=String((typeof SES!=='undefined'&&SES&&SES.email)||'').trim().toLowerCase();if(!em)return '';const c=WHO[h32('pmb|'+em)];if(c)return c;
+ const w=String((SES&&SES.name)||'').replace(/[^A-Za-z ]/g,' ').trim().split(/\s+/).filter(Boolean);if(w.length>=2)return (w[0][0]+w[1][0]).toUpperCase();if(w.length===1)return w[0].slice(0,2).toUpperCase();
+ const e=em.replace(/@.*/,'').replace(/[^a-z]/g,'');return e.slice(0,2).toUpperCase()}catch(e){return ''}}
+window.whoCode=whoCode;
+window.refHTML=function(){const s=curSerial();if(!s)return '';const w=whoCode();return '<small class="refNo">Ref. No. '+s+(w?'-'+w:'')+'</small>'};
+if(typeof window.planSnapshot==='function'){const ps=window.planSnapshot;window.planSnapshot=function(){const r=ps.apply(this,arguments);try{if(r&&r.payload){r.payload.serial=curSerial();r.payload.who=whoCode()}}catch(e){}return r}}
 const st=document.createElement('style');st.textContent=`.paper h3 .refNo{display:block;font-size:10.5px;font-weight:700;letter-spacing:.6px;color:#6a6a6a;margin-top:3px;direction:ltr}
 #dcOv{position:fixed;inset:0;z-index:9998;background:rgba(6,24,20,.55);display:flex;align-items:center;justify-content:center;padding:14px;font-family:'Cairo',Tahoma,sans-serif;direction:rtl;color:#14302b}
 #dcOv .bx{background:#fffdf8;border:1px solid #d9bd80;border-radius:20px;max-width:430px;width:100%;padding:18px;box-shadow:0 30px 70px -24px rgba(0,0,0,.6)}
@@ -8146,7 +8152,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261205-112445";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){var V="20261206-094800";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
