@@ -99,7 +99,7 @@ function mk(){if(bar)return;bar=document.createElement('div');bar.id='muSel';bar
  bar.querySelector('button').onclick=()=>{const p=$('plan');if(p)p.scrollIntoView({behavior:'smooth',block:'start'})}}
 function upd(){if(!document.body.classList.contains('hasTabs')||innerWidth>760){bar&&bar.classList.remove('on');return}mk();
  const s=document.querySelector('#cards .card.sel'),home=(document.querySelector('#tabBar button.on')||{dataset:{}}).dataset.t==='home';
- const ov=document.querySelector('#dmOv,#acOv,.fuOv,#avOv,#dshOv,#invOv.on,#pmOv,#wnOv');
+ const ov=document.querySelector('#dmOv,#acOv,.fuOv,#avOv,#dshOv,#invOv.on,#pmOv,#wnOv,#jaiOv');
  const show=!!s&&home&&!planVis&&!ov&&!document.documentElement.classList.contains('pm');
  if(s){const big=s.querySelector('.big'),amt=s.querySelector('.amt'),code=($('code')||{}).value||'';
   const t=(big?big.textContent.replace(/\s+/g,' ').trim():'');bar.querySelector('b').textContent=(/^\d/.test(t)?'نظام '+t:t)+(code?' · '+code:'');
