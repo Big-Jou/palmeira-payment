@@ -2,7 +2,7 @@
 try{importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js')}catch(x){}
 /* Palmeira app service worker: network-first for the app page (so every update shows right away),
    offline fallback to the last copy, and cache for project photos. Other sites in this repo are not touched.
-   data/*.js files carry a content hash in their name, so cache-first is safe for them. */
+   data/*.js carry a content hash in their name and js/*.js carry ?h=<hash> (tools/stamp.py), so cache-first is safe for both. */
 const SHELL='pp-shell-v1',IMG='pp-img-v1';
 const APP=()=>[self.registration.scope,self.registration.scope+'index.html'];
 self.addEventListener('install',()=>self.skipWaiting());
@@ -22,7 +22,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;l
   /* لو فيه نسخة محفوظة بتفتح فورًا، والنسخة الجديدة بتتحمل في الخلفية وتتحفظ كاملة، وبعدين الصفحة تتحدث لوحدها في ثانية */
   if(old){e.waitUntil(refresh(false));return old}
   try{const res=await fetch(path,{cache:'no-cache',credentials:'same-origin'});if(res&&res.ok)c.put(self.registration.scope,res.clone()).catch(()=>{});return res}catch(x){return Response.error()}})());return}
- if(path.startsWith(self.registration.scope+'media/')||path.startsWith(self.registration.scope+'renders/')||path.startsWith(self.registration.scope+'data/')){e.respondWith((async()=>{const c=await caches.open(IMG),hit=await c.match(r);const net=fetch(r).then(res=>{if(res&&res.ok)c.put(r,res.clone()).catch(()=>{});return res}).catch(()=>hit||Response.error());return hit||net})())}
+ if(path.startsWith(self.registration.scope+'media/')||path.startsWith(self.registration.scope+'renders/')||path.startsWith(self.registration.scope+'data/')||path.startsWith(self.registration.scope+'js/')){e.respondWith((async()=>{const c=await caches.open(IMG),hit=await c.match(r);const net=fetch(r).then(res=>{if(res&&res.ok)c.put(r,res.clone()).catch(()=>{});return res}).catch(()=>hit||Response.error());return hit||net})())}
 });
 
 /* 🎯 تذكيرات المهام اليومية: الضغط على الإشعار بيفتح المهمة، وتذكير في الخلفية (Periodic Sync على أندرويد) و Push لو اتفعّل سيرفر */
