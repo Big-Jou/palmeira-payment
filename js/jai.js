@@ -130,20 +130,50 @@ function open(pre){if(ov)return;ov=document.createElement('div');ov.id='jaiOv';o
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=ov.querySelector('.mic');
  if(!SR)mic.style.display='none';else mic.onclick=()=>{if(rec){try{rec.stop()}catch(e){}return}rec=new SR();rec.lang='ar-EG';rec.interimResults=true;rec.continuous=false;const base=ta.value?ta.value+' ':'';
   rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;ta.value=base+t;ta.oninput()};rec.onend=()=>{rec=null;mic.classList.remove('on');if(ta.value.trim())send(ta.value)};rec.onerror=()=>{};mic.classList.add('on');try{rec.start()}catch(e){rec=null;mic.classList.remove('on')}};
- draw();if(pre){ta.value=pre;send(pre)}else setTimeout(()=>{if(innerWidth>760)ta.focus()},200)}
+ draw();chk();if(pre){ta.value=pre;send(pre)}else setTimeout(()=>{if(innerWidth>760)ta.focus()},200)}
 function close(){if(rec){try{rec.stop()}catch(e){}}if(ov){ov.remove();ov=null}}
 const ERR={nokey:'المساعد لسه مش متفعل – الأونر محتاج يحط مفتاح التشغيل.',limit:'خلصت عدد طلبات المساعد النهارده 🙏 كمّل بكرة أو اعمل البيمنت يدوي.',busy:'المساعد عليه ضغط دلوقتي – جرّب كمان دقيقة.',auth:'سجّل دخول تاني وجرّب.',parse:'ماقدرتش أفهم الرد – جرّب تكتب الطلب بشكل تاني.',empty:'اكتب الطلب الأول.'};
+/* اتصال المساعد بالسيرفر: مهلة أطول + تفرقة بين أنواع المشاكل علشان الرسالة تبقى واضحة */
+async function aiPost(body){const u=apiUrl();if(!u)throw{k:'noapi'};const ac=window.AbortController?new AbortController():null;const tm=setTimeout(()=>{try{ac&&ac.abort()}catch(e){}},90000);
+ let res,txt;try{res=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:ac?ac.signal:undefined});txt=await res.text()}
+ catch(e){throw{k:e&&e.name==='AbortError'?'timeout':navigator.onLine===false?'offline':'net'}}finally{clearTimeout(tm)}
+ try{return JSON.parse(txt)}catch(e){if(/authoriz|تفويض|التفويض|permission|إذن/i.test(txt))throw{k:'authz'};throw{k:'html',t:String(txt).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,160)}}}
+function failMsg(e,own){const k=e&&e.k;
+ if(k==='offline')return 'الموبايل مش متصل بالنت – اتأكد من النت وجرّب تاني.';
+ if(k==='timeout')return 'المساعد أخد وقت طويل – جرّب تاني أو اكتب الطلب أقصر.';
+ if(k==='authz')return own?'السيرفر محتاج إذن تشغيل المساعد (مرة واحدة): افتح مشروع Apps Script ← اختار الدالة aiTest ← تشغيل ← وافق على الأذونات.':'المساعد مش متاح دلوقتي – بلّغ الأونر.';
+ if(k==='html')return own?'السيرفر رجّع صفحة خطأ بدل الرد: '+(e.t||''):'المساعد مش متاح دلوقتي – جرّب كمان شوية.';
+ return 'مفيش اتصال بالسيرفر – اتأكد من النت وجرّب تاني.'}
+function srvMsg(r,own){const d=String(r.detail||'');
+ if(r.error==='server'&&/UrlFetchApp|permission|authoriz|إذن/i.test(d))return failMsg({k:'authz'},own);
+ if(r.error==='model'){if(/API key not valid|API_KEY_INVALID/i.test(d))return own?'مفتاح AI_KEY اللي في السيرفر غلط – اعمل مفتاح جديد من aistudio.google.com وحطه مكانه.':'المساعد مش متاح دلوقتي – بلّغ الأونر.';
+  if(/PERMISSION_DENIED|SERVICE_DISABLED|has not been used/i.test(d))return own?'المفتاح محتاج تفعيل Gemini API في مشروعه على جوجل (من aistudio.google.com اعمل المفتاح من جديد).':'المساعد مش متاح دلوقتي – بلّغ الأونر.';
+  if(/location is not supported|FAILED_PRECONDITION/i.test(d))return own?'المفتاح ده مش شغال في المنطقة دي – فعّل الدفع على المفتاح أو استخدم مفتاح تاني.':'المساعد مش متاح دلوقتي – بلّغ الأونر.'}
+ return (ERR[r.error]||'حصلت مشكلة – جرّب تاني.')+(own&&d?'\n('+d.slice(0,160)+')':'')}
+let CHK=null;
+async function chk(){if(CHK==='ok'||!ready())return;const own=(()=>{try{return isOwner()}catch(e){return false}})();let m='';
+ try{const r=await aiPost({action:'ai',token:ses().token,check:true});if(r&&r.ok&&r.ready){CHK='ok';return}
+  if(r&&r.ok&&!r.ready)m=own?'المساعد لسه مش متفعل: حط مفتاح جيميناي في السيرفر (إعدادات المشروع ← خصائص النص البرمجي ← AI_KEY) وبعدين شغّل aiTest مرة.':'المساعد لسه مش متفعل – قريب إن شاء الله.';
+  else if(r&&r.error==='unknown_action')m=own?'السيرفر لسه على النسخة القديمة – انشر آخر إصدار (نشر ← إدارة عمليات النشر ← إصدار جديد).':'المساعد مش متاح دلوقتي.';
+  else if(r&&!r.ok)m=srvMsg(r,own)}catch(e){m=failMsg(e,own)}
+ if(m&&ov&&!HIST.some(h=>h.t===m)){HIST.push({r:'e',t:m});save();draw()}}
 async function send(t){t=String(t||'').trim();if(!t||busy)return;const ta=ov&&ov.querySelector('textarea');if(ta){ta.value='';ta.oninput()}
  if(!ready()){HIST.push({r:'u',t},{r:'e',t:'المساعد محتاج نت وتسجيل دخول.'});draw();return}
  HIST.push({r:'u',t});busy=true;draw();
+ const own=(()=>{try{return isOwner()}catch(e){return false}})();
  try{const msgs=HIST.filter(m=>m.r==='u'||m.r==='a').slice(-8).map(m=>({r:m.r,t:m.r==='a'?(m.raw||m.t):m.t}));
-  const r=await apiCall({action:'ai',token:ses().token,msgs,ctx:ctx()});
-  if(!r||!r.ok){HIST.push({r:'e',t:ERR[r&&r.error]||'حصلت مشكلة – جرّب تاني.'})}
-  else{const o=r.out||{};const notes=apply(o.set);await new Promise(z=>setTimeout(z,350));
-   const did=o.set&&Object.keys(o.set).length;
-   HIST.push({r:'a',t:String(o.reply||'تمام').trim()+(notes.length?'\n⚠️ '+notes.join('\n⚠️ '):''),q:String(o.need||'').trim(),raw:JSON.stringify(o).slice(0,1800),res:did&&sel?result():''});
+  let r=null,fail=null;
+  for(let i=0;i<2&&!r;i++){try{r=await aiPost({action:'ai',token:ses().token,msgs,ctx:ctx()})}catch(e){fail=e;if(e&&(e.k==='authz'||e.k==='html'))break;await new Promise(z=>setTimeout(z,1200))}}
+  const pe=m=>{if(!HIST.slice(-3).some(h=>h.r==='e'&&h.t===m))HIST.push({r:'e',t:m})};
+  if(!r){pe(failMsg(fail,own))}
+  else if(!r.ok){pe(r.error==='unknown_action'?(own?'السيرفر لسه على النسخة القديمة – انشر آخر إصدار.':'المساعد مش متاح دلوقتي.'):srvMsg(r,own))}
+  else{const o=r.out||{};let notes=[];
+   try{notes=apply(o.set)}catch(e){notes=['حصلت مشكلة وأنا بطبّق الإعدادات ('+String(e&&e.message||e).slice(0,80)+') – راجع البيمنت']}
+   await new Promise(z=>setTimeout(z,350));
+   const did=o.set&&Object.keys(o.set).length;let res='';try{res=did&&sel?result():''}catch(e){}
+   HIST.push({r:'a',t:String(o.reply||'تمام').trim()+(notes.length?'\n⚠️ '+notes.join('\n⚠️ '):''),q:String(o.need||'').trim(),raw:JSON.stringify(o).slice(0,1800),res});
    try{sendLog({event:'ai',note:t.slice(0,300)})}catch(e){}}
- }catch(e){HIST.push({r:'e',t:'مفيش اتصال بالسيرفر – جرّب تاني.'})}
+ }catch(e){HIST.push({r:'e',t:'حصلت مشكلة: '+String(e&&e.message||e).slice(0,120)})}
  busy=false;save();draw()}
 window.joraAI=open;
 
