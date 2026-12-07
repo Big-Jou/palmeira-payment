@@ -11,6 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -U edge-tts gtts && pip show edge-tts | head -2
+      - run: edge-tts --list-voices | grep -i 'ar-EG\|ar-SA' || true
+      - run: edge-tts --voice en-US-AriaNeural --text 'hello test' --write-media /tmp/en.mp3 && ls -la /tmp/en.mp3 || true
+      - run: edge-tts --voice ar-EG-SalmaNeural --text 'ازيك عامل ايه' --write-media /tmp/ar.mp3 && ls -la /tmp/ar.mp3 || true
       - name: synth
         run: |
           python - <<'P'
