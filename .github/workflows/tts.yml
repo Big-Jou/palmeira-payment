@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install edge-tts==7.0.2
+      - run: pip install -U edge-tts gtts && pip show edge-tts | head -2
       - name: synth
         run: |
           python - <<'P'
@@ -18,8 +18,13 @@ jobs:
           L=json.load(open('lines.json'));os.makedirs('out',exist_ok=True)
           async def go():
               for k,t in L['lines'].items():
-                  c=edge_tts.Communicate(t,L.get('voice','ar-EG-ShakirNeural'),rate=L.get('rate','+0%'),pitch=L.get('pitch','+0Hz'))
-                  await c.save(f'out/{k}.mp3')
+                  try:
+                      c=edge_tts.Communicate(t,L.get('voice','ar-EG-ShakirNeural'),rate=L.get('rate','+0%'),pitch=L.get('pitch','+0Hz'))
+                      await c.save(f'out/{k}.mp3')
+                  except Exception as e:
+                      print('edge failed',e)
+                      from gtts import gTTS
+                      gTTS(t,lang='ar').save(f'out/{k}_g.mp3')
           asyncio.run(go())
           P
       - run: |
