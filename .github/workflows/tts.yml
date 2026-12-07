@@ -21,13 +21,14 @@ jobs:
           L=json.load(open('lines.json'));os.makedirs('out',exist_ok=True)
           async def go():
               for k,t in L['lines'].items():
-                  try:
-                      c=edge_tts.Communicate(t,L.get('voice','ar-EG-ShakirNeural'),rate=L.get('rate','+0%'),pitch=L.get('pitch','+0Hz'))
-                      await c.save(f'out/{k}.mp3')
-                  except Exception as e:
-                      print('edge failed',e)
-                      from gtts import gTTS
-                      gTTS(t,lang='ar').save(f'out/{k}_g.mp3')
+                  for a in range(5):
+                      try:
+                          c=edge_tts.Communicate(t,L.get('voice','ar-EG-ShakirNeural'),rate=L.get('rate','+0%'),pitch=L.get('pitch','+0Hz'))
+                          await c.save(f'out/{k}.mp3')
+                          if os.path.getsize(f'out/{k}.mp3')>1000: break
+                      except Exception as e:
+                          print('retry',k,e)
+                      await asyncio.sleep(3)
           asyncio.run(go())
           P
       - run: |
