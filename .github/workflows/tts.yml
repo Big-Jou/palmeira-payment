@@ -5,32 +5,29 @@ on:
     paths: ['lines.json']
 permissions:
   contents: write
+concurrency:
+  group: tts
+  cancel-in-progress: true
 jobs:
   tts:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -U edge-tts gtts && pip show edge-tts | head -2
-      - run: edge-tts --list-voices | grep -i 'ar-EG\|ar-SA' || true
-      - run: edge-tts --voice en-US-AriaNeural --text 'hello test' --write-media /tmp/en.mp3 && ls -la /tmp/en.mp3 || true
-      - run: edge-tts --voice ar-EG-SalmaNeural --text 'ازيك عامل ايه' --write-media /tmp/ar.mp3 && ls -la /tmp/ar.mp3 || true
+      - run: pip install -U edge-tts
       - name: synth
         run: |
           python - <<'P'
-          import json,asyncio,edge_tts,os
+          import json,os,subprocess
           L=json.load(open('lines.json'));os.makedirs('out',exist_ok=True)
-          async def go():
-              for k,t in L['lines'].items():
-                  for a in range(5):
-                      try:
-                          c=edge_tts.Communicate(t,L.get('voice','ar-EG-ShakirNeural'),rate=L.get('rate','+0%'),pitch=L.get('pitch','+0Hz'))
-                          await c.save(f'out/{k}.mp3')
-                          if os.path.getsize(f'out/{k}.mp3')>1000: break
-                      except Exception as e:
-                          print('retry',k,e)
-                      await asyncio.sleep(3)
-          asyncio.run(go())
+          for k,t in L['lines'].items():
+              for a in range(6):
+                  try:
+                      subprocess.run(['edge-tts','--voice',L.get('voice','ar-EG-ShakirNeural'),'--rate='+L.get('rate','+0%'),'--text',t,'--write-media',f'out/{k}.mp3','--write-subtitles',f'out/{k}.srt'],timeout=60,check=True)
+                      if os.path.getsize(f'out/{k}.mp3')>2000: print('ok',k,flush=True); break
+                  except Exception as e: print('retry',k,a,e,flush=True)
           P
       - run: |
           git config user.name "Big-Jou"; git config user.email "yousefalaa.a.m@gmail.com"
+          git pull --rebase || true
           git add out && git commit -m "voice" && git push
