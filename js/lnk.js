@@ -32,16 +32,26 @@ function papers(){return [...document.querySelectorAll('#planBody .paper')].map(
 function snap(){let S={};try{S=planSnapshot().payload||{}}catch(e){}const sys=String(S.system||''),y=sys.match(/^(\d+)\s*year/i);
  const card=document.querySelector('button.card.sel .big');const nm=card?card.textContent.replace(/\s+/g,' ').trim():sys;
  const cash=/cash/i.test(sys);return {nm,k:{tot:S.net?fmt(S.net):'',dp:!cash&&S.dp?fmt(S.dp):'',ins:!cash&&S.firstInst?fmt(S.firstInst):'',yrs:/cash/i.test(sys)?'كاش':(y?y[1]+(+y[1]>10?' سنة':' سنين'):''),cnt:!cash&&S.installments?String(S.installments):''},p:papers(),sys,ref:S.serial||''}}
-/* كل الأنظمة: بنلف على كروت الأنظمة اللي ظاهرة، وبعدين نرجّع البيمنت زي ما كانت بالظبط */
-function allSystems(){const cur=snap(),keys=[...document.querySelectorAll('button.card[onclick^="pick("]')].filter(b=>!b.querySelector('.tag')||b.classList.contains('sel')).map(b=>(b.getAttribute('onclick').match(/pick\('([^']+)'\)/)||[])[1]).filter(Boolean);
- if(keys.length<2)return [cur];let stt=null;try{stt=window.curState()}catch(e){}const out=[],was=window.BDNOASK;window.BDNOASK=true;const sel0=typeof sel!=='undefined'?sel:null;
- try{keys.forEach(k=>{try{pick(k);const s=snap();if(s.p.length)out.push(Object.assign(s,{cur:k===sel0}))}catch(e){}})}finally{window.BDNOASK=was;try{if(stt)window.applyState(stt);else if(sel0)pick(sel0)}catch(e){}}
+/* كل الأنظمة: الأنظمة الرسمية بس (كاش • 3 • 5 • 8 • 10 – والإداري للوحدات الإدارية) بالشكل العادي من غير أي استثناءات
+   (من غير خصم إضافي، كوارترات زيادة، شيل كوارتر، تأجيل الـ5%، اسبشيل أو بيمنت عقد) – وبعدين نرجّع البيمنت زي ما كانت بالظبط */
+const OFFICIAL=['cash','3','5','8','10','adm'];
+function allSystems(){const cur=snap(),vis=[...document.querySelectorAll('button.card[onclick^="pick("]')].map(b=>(b.getAttribute('onclick').match(/pick\('([^']+)'\)/)||[])[1]).filter(Boolean);
+ const keys=OFFICIAL.filter(k=>vis.includes(k));if(!keys.length)return [cur];
+ let stt=null;try{stt=window.curState()}catch(e){}const out=[],was=window.BDNOASK,ct0=CT.on;window.BDNOASK=true;const sel0=typeof sel!=='undefined'?sel:null;
+ try{if(stt){const c=JSON.parse(JSON.stringify(stt));c.v=c.v||{};Object.assign(c.v,{disc:'0',netT:'',dp:'',ddChk:true,m5Sel:'0',spOn:false});c.nx=0;c.sk1=false;c.ct=false;c.sp=false;c.bd=null;c.ovr=null;
+   CT.on=false;try{ctLabel()}catch(e){}window.applyState(c)}
+  keys.forEach(k=>{try{pick(k);const s=snap();if(!s.p.length)return;
+   if(SYS[k]&&SYS[k].dp==='manual'){let P={};try{P=planSnapshot().payload||{}}catch(e){}const fv=id=>($(id)&&$(id).value)||'';
+    s.c={net:Math.round(+P.net||0),cnt:SYS[k].cnt,ct:fv('contract'),f1:fv('first'),y:SYS[k].n}}
+   out.push(Object.assign(s,{cur:k===sel0}))}catch(e){}})}
+ finally{window.BDNOASK=was;try{CT.on=ct0;try{ctLabel()}catch(e){}if(stt)window.applyState(stt);else if(sel0)pick(sel0)}catch(e){}}
+ if(out.length&&!out.some(x=>x.cur))out[0].cur=true;
  return out.length?out:[cur]}
 async function payload(scope,id){const I=unitInfo();if(!I)return null;const u=I.u,q=u.code.split('-');
  let d='';try{const b=drawBase(u);if(typeof b==='string'&&(/^media\//.test(b)||/^https:\/\/drive\.google\.com\/thumbnail/.test(b)))d=b}catch(e){}
  let t='';try{t=typeAr(u)}catch(e){}const fl=parseInt(q[2],10),g=(+u.ga||0)+(+u.ra||0);
  const S=scope==='all'?allSystems():[snap()],ci=Math.max(0,S.findIndex(x=>x.cur));
- return {v:2,id,c:u.code,n:($('name')&&$('name').value.trim())||'',t,a:String(u.ua||''),b:'عمارة '+q[0]+'-'+q[1],f:isFinite(fl)?(fl===0?'الأرضي':'الدور '+fl):'',g:g>0?g+' م²':'',d,s:S.map(x=>({nm:x.nm,k:x.k,p:x.p})),si:ci,r:{n:rn(),p:LS(phK())||''},ref:(S[ci]||S[0]).ref,dt:new Date().toLocaleDateString('en-GB')}}
+ return {v:2,id,c:u.code,n:($('name')&&$('name').value.trim())||'',t,a:String(u.ua||''),b:'عمارة '+q[0]+'-'+q[1],f:isFinite(fl)?(fl===0?'الأرضي':'الدور '+fl):'',g:g>0?g+' م²':'',d,s:S.map(x=>x.c?{nm:x.nm,k:x.k,p:x.p,c:x.c}:{nm:x.nm,k:x.k,p:x.p}),si:ci,r:{n:rn(),p:LS(phK())||''},ref:(S[ci]||S[0]).ref,dt:new Date().toLocaleDateString('en-GB')}}
 const newId=()=>{const a=new Uint8Array(9);crypto.getRandomValues(a);return b64u(a)};
 /* بيسجّل اللينك على السيرفر ويحفظ أرقامه هناك (من غير اسم العميل) – فاللينك بيبقى قصير. لو السيرفر مش جاهز بيرجع اللينك الطويل */
 async function reg(id,unit,system,data){try{if(!apiUrl()||!sesOk())return false;const L=JSON.parse(LS('pp-lk-mine')||'[]');L.push({id,unit,t:Date.now()});LS('pp-lk-mine',JSON.stringify(L.slice(-200)));
