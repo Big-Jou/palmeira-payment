@@ -56,6 +56,7 @@ const newId=()=>{const a=new Uint8Array(9);crypto.getRandomValues(a);return b64u
 /* بيسجّل اللينك على السيرفر ويحفظ أرقامه هناك (من غير اسم العميل) – فاللينك بيبقى قصير. لو السيرفر مش جاهز بيرجع اللينك الطويل */
 async function reg(id,unit,system,data){try{if(!apiUrl()||!sesOk())return false;const L=JSON.parse(LS('pp-lk-mine')||'[]');L.push({id,unit,t:Date.now()});LS('pp-lk-mine',JSON.stringify(L.slice(-200)));
  const r=await Promise.race([apiCall({action:'linkNew',token:SES.token,id,unit,system,rep:rn(),email:em(),data}),new Promise(z=>setTimeout(()=>z(null),8000))]);return !!(r&&r.ok&&r.short)}catch(e){return false}}
+window.lkReg=reg;window.lkNewId=newId;
 window.clientLink=async function(){const I=unitInfo();if(!I){alert('اختار الوحدة الأول');return}
  const old=document.getElementById('lkOv');if(old)old.remove();
  const o=document.createElement('div');o.id='lkOv';o.setAttribute('data-noi18n','');
@@ -85,7 +86,7 @@ window.clientLink=async function(){const I=unitInfo();if(!I){alert('اختار �
  await build()};
 /* 🔔 إشعار لما العميل يفتح اللينك – بيشيّك كل دقيقة والبرنامج مفتوح (ولما OneSignal يتفعّل هيوصل والبرنامج مقفول كمان) */
 const E2=x=>String(x).replace(/[<>&"']/g,'');
-function toast(r){const who=String(r.who||'').replace(/[<>&"]/g,'').trim(),ttl=who?'👀 '+who+' فتح العرض دلوقتي':'👀 العميل فتح العرض دلوقتي';let t=document.getElementById('lkToast');if(!t){t=document.createElement('div');t.id='lkToast';t.setAttribute('data-noi18n','');document.body.appendChild(t)}
+function toast(r){const who=String(r.who||'').replace(/[<>&"]/g,'').trim(),bk=/بروكر/.test(String(r.unit||'')),ttl=who?'👀 '+who+' فتح العرض دلوقتي':bk?'🤝 البروكر فتح عرض بالميرا دلوقتي':'👀 العميل فتح العرض دلوقتي';let t=document.getElementById('lkToast');if(!t){t=document.createElement('div');t.id='lkToast';t.setAttribute('data-noi18n','');document.body.appendChild(t)}
  t.innerHTML='<i>👀</i><div><b>'+(who?E2(who)+' فتح العرض دلوقتي':'العميل فتح العرض دلوقتي')+'</b><small>وحدة '+String(r.unit).replace(/[<>&"]/g,'')+(r.n>1?' – للمرة '+r.n:'')+' • كلّمه وهو لسه فاكرها</small></div><button type="button">تمام</button>';
  t.querySelector('button').onclick=()=>t.classList.remove('on');requestAnimationFrame(()=>t.classList.add('on'));clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),12000);
  try{snd('ok')}catch(e){}try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}
