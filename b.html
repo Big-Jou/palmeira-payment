@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#062a25">
+<meta name="robots" content="noindex">
+<title>بالميرا للبروكرز – Palmeira Residence</title>
+<meta property="og:title" content="Palmeira Residence – كل اللي محتاجه علشان تبيع بالميرا">
+<meta property="og:description" content="المطور، الموقع، الماستر بلان، الوحدات، أنظمة السداد والعمولة – في عرض واحد">
+<meta property="og:image" content="https://big-jou.github.io/palmeira-payment/media/aqua.jpg">
+<link rel="icon" href="media/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--d:#062a25;--d2:#0b4a42;--em:#0f5c52;--g:#c9a85f;--g2:#e9cf8e;--cr:#f7f2e7;--ink:#14302b;--mut:#6b7a75;--line:rgba(233,207,142,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--d);color:#fff;font-family:Alexandria,Cairo,Tahoma,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.gold{color:var(--g2)}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 46px;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url(media/aqua.jpg) center/cover;transform:scale(1.12);animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.02) translateY(-2%)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,42,37,.55) 0%,rgba(6,42,37,.15) 35%,rgba(6,42,37,.85) 72%,var(--d) 100%)}
+.hero .top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 18px) 18px 0}
+.hero .top img{height:44px}.hero .top .ma{height:40px}
+.hero .in{position:relative;z-index:2}
+.chipT{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;background:rgba(233,207,142,.16);border:1px solid var(--line);color:var(--g2);backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(34px,8.5vw,64px);line-height:1.15;margin:14px 0 10px;font-weight:900}
+.hero p.lead{font-size:clamp(15px,3.8vw,19px);line-height:1.85;opacity:.92;max-width:680px;margin:0}
+.hero .rep{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 18px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.g{background:linear-gradient(135deg,#e9cf8e,#c9a85f);color:#14302b;box-shadow:0 14px 30px -14px rgba(233,207,142,.8)}
+.btn.w{background:#25a35a;color:#fff}
+.btn.o{background:rgba(255,255,255,.1);color:#fff;border:1px solid var(--line)}
+.scrl{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;font-size:12px;opacity:.7;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(6,42,37,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:700;padding:7px 13px;border-radius:99px;color:rgba(255,255,255,.75);border:1px solid transparent;white-space:nowrap}
+.nav a.on{color:#14302b;background:var(--g2)}
+/* sections */
+section{padding:64px 0 22px;scroll-margin-top:56px}
+.kick{font-family:Cinzel,serif;letter-spacing:3px;font-size:12px;color:var(--g);text-transform:uppercase}
+h2{font-size:clamp(25px,6vw,38px);line-height:1.3;margin:6px 0 10px;font-weight:900}
+.sub{color:rgba(255,255,255,.75);line-height:1.9;font-size:15px;margin:0 0 22px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+/* pitch */
+.pitch{position:relative;background:linear-gradient(135deg,rgba(233,207,142,.16),rgba(15,92,82,.25));border:1px solid var(--line);border-radius:24px;padding:22px 20px;font-size:16px;line-height:2}
+.pitch b{color:var(--g2)}
+.cpy{margin-top:12px}
+/* nums */
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.nums{grid-template-columns:repeat(4,1fr)}}
+.num{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:16px 14px;text-align:center}
+.num b{display:block;font-size:34px;font-weight:900;color:var(--g2);line-height:1.1;direction:ltr}
+.num b small{font-size:15px;color:#fff;opacity:.85;margin-inline-start:4px}
+.num span{display:block;font-size:13px;opacity:.8;margin-top:6px;line-height:1.5}
+/* developer */
+.devH{display:flex;align-items:center;gap:14px;margin-bottom:14px}.devH img{height:58px;background:#fff;border-radius:14px;padding:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.stats div{text-align:center;background:var(--cr);color:var(--ink);border-radius:18px;padding:14px 6px}.stats b{display:block;font-size:26px;font-weight:900;color:var(--em);direction:ltr}.stats span{font-size:12.5px;font-weight:700}
+.grp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.grp div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:12px;font-size:12.5px;line-height:1.6}.grp b{display:block;font-size:14px;color:var(--g2)}
+.prj{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}.prj::-webkit-scrollbar{display:none}
+.prj figure{flex:0 0 62%;max-width:260px;margin:0;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:#0d3b34;border:1px solid var(--line)}
+.prj img{width:100%;height:190px;object-fit:cover}
+.prj .ph{height:190px;display:grid;place-items:center;font-size:44px;background:linear-gradient(135deg,#0f5c52,#062a25)}
+.prj figcaption{padding:10px 12px;font-size:12.5px;line-height:1.6}.prj figcaption b{display:block;font-size:14px;color:var(--g2)}
+/* location */
+.loc{display:grid;gap:10px}
+.loc div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:14px}
+.loc i{font-style:normal;font-size:26px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(233,207,142,.14);flex:0 0 auto}
+.loc b{display:block;font-size:15.5px}.loc span{font-size:13px;opacity:.75}
+/* masterplan */
+.mp{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(90% 70% at 50% 45%,#1d7366 0%,#0d4a41 55%,#062a25 100%);aspect-ratio:1/1.05;max-width:620px;margin:0 auto}
+.mp svg{position:absolute;inset:0;width:100%;height:100%}
+.hs{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:0;background:var(--g2);color:#14302b;font:900 15px Alexandria,sans-serif;cursor:pointer;box-shadow:0 0 0 6px rgba(233,207,142,.25),0 10px 20px -8px #000;display:grid;place-items:center;z-index:2}
+.hs:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--g2);animation:pl 2s infinite;opacity:.7}
+@keyframes pl{to{transform:scale(1.6);opacity:0}}
+.hs.on{background:#fff;transform:translate(-50%,-50%) scale(1.15)}
+.mpNote{position:absolute;bottom:10px;left:12px;font-size:10.5px;opacity:.6;z-index:2}
+.mpCard{margin:14px auto 0;max-width:620px;background:var(--cr);color:var(--ink);border-radius:20px;padding:16px;display:flex;gap:12px;align-items:center;min-height:86px;transition:.3s}
+.mpCard i{font-style:normal;font-size:34px}.mpCard b{display:block;font-size:17px}.mpCard span{font-size:13.5px;color:var(--mut);line-height:1.7}
+.mpList{display:grid;gap:6px;margin-top:12px}
+.mpList button{display:flex;gap:10px;align-items:center;text-align:right;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:#fff;font:inherit;font-size:13.5px;cursor:pointer}
+.mpList button em{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--g2);color:#14302b;display:grid;place-items:center;font-weight:900;font-size:12px;flex:0 0 auto}
+.mpList button.on{background:rgba(233,207,142,.16)}
+/* gallery */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gal figure{margin:0;border-radius:16px;overflow:hidden;position:relative}.gal figure:first-child{grid-column:1/-1}
+.gal img{width:100%;height:150px;object-fit:cover}.gal figure:first-child img{height:220px}
+.gal figcaption{position:absolute;bottom:0;left:0;right:0;padding:18px 10px 8px;font-size:12.5px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+/* extras */
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.ex div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:14px;font-size:12.5px;line-height:1.6}.ex i{font-style:normal;font-size:24px}.ex b{display:block;font-size:14px;margin:4px 0 2px;color:var(--g2)}
+/* units */
+.un{display:grid;gap:8px}
+.un div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--cr);color:var(--ink);border-radius:18px;padding:14px 16px}
+.un b{font-size:16px}.un small{display:block;font-size:12px;color:var(--mut)}
+.un .av{text-align:left;font-weight:900;color:var(--em);font-size:15px;white-space:nowrap}.un .av small{color:var(--mut);font-weight:600}
+.fin{margin-top:12px;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#e9cf8e,#c9a85f);color:#14302b;border-radius:18px;padding:14px 16px;font-weight:800}
+/* systems */
+.sys{display:grid;gap:10px}
+.sy{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:14px 16px}
+.sy .yr{flex:0 0 auto;width:74px;height:74px;border-radius:20px;display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,#0f5c52,#0a3a33);border:1px solid var(--line);font-weight:900;font-size:22px;line-height:1.05}.sy .yr small{display:block;font-size:12px;font-weight:600;opacity:.8}
+.sy b{display:block;font-size:16px}.sy .h{display:inline-block;margin:4px 0;font-size:12.5px;font-weight:800;color:#14302b;background:var(--g2);padding:3px 10px;border-radius:99px}.sy span{display:block;font-size:13px;opacity:.8;line-height:1.7}
+.dd{margin-top:12px;background:rgba(37,163,90,.15);border:1px solid rgba(37,163,90,.5);border-radius:18px;padding:14px;font-size:14px;line-height:1.9}
+/* commission */
+.com{position:relative;overflow:hidden;border-radius:28px;padding:26px 20px;background:linear-gradient(135deg,#e9cf8e 0%,#c9a85f 55%,#a88a46 100%);color:#14302b;text-align:center}
+.com:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.35),transparent 30%);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.com>*{position:relative}
+.com .row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0 6px}
+.com .row div{background:#14302b;color:#fff;border-radius:22px;padding:16px 22px;min-width:150px}
+.com .row b{display:block;font-size:46px;font-weight:900;color:var(--g2);line-height:1}.com .row span{font-size:13px;font-weight:700}
+.com p{margin:8px 0 0;font-weight:700;font-size:14px}
+/* steps */
+.st{display:grid;gap:8px;counter-reset:s}
+.st div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.st em{font-style:normal;width:36px;height:36px;border-radius:12px;background:var(--g2);color:#14302b;font-weight:900;display:grid;place-items:center;flex:0 0 auto}
+.st b{display:block;font-size:14.5px}.st span{font-size:12.5px;opacity:.75}
+/* faq */
+.faq details{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;padding:0 14px}
+.faq summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:800;display:flex;justify-content:space-between;gap:10px}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";color:var(--g2);font-size:20px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq p{margin:0 0 14px;line-height:1.9;font-size:14px;opacity:.88}
+/* docs + cta */
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.docs a{text-decoration:none;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:14px;font-weight:800;font-size:14px;display:flex;gap:8px;align-items:center}
+.cta{margin:40px 0 0;background:var(--cr);color:var(--ink);border-radius:26px;padding:22px 18px;text-align:center}
+.cta h3{margin:0 0 4px;font-size:22px}.cta p{margin:0 0 14px;color:var(--mut)}
+.cta .av{width:62px;height:62px;border-radius:50%;margin:0 auto 8px;background:var(--em);color:var(--g2);display:grid;place-items:center;font-size:26px;font-weight:900}
+.cta .b2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.foot{text-align:center;padding:30px 0 calc(env(safe-area-inset-bottom) + 90px);font-size:12px;opacity:.6;line-height:1.8}
+.foot img{height:34px;display:inline-block;margin:0 6px 8px;opacity:.9}
+.fab{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 14px);left:14px;right:14px;z-index:60;display:none;gap:8px}
+.fab.on{display:flex}.fab .btn{flex:1;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+.cpd{position:fixed;top:16px;left:50%;transform:translate(-50%,-80px);background:#25a35a;color:#fff;padding:10px 18px;border-radius:99px;font-weight:800;z-index:99;transition:.3s}.cpd.on{transform:translate(-50%,0)}
+@media(min-width:760px){.prj figure{flex-basis:30%}.gal{grid-template-columns:repeat(3,1fr)}.gal figure:first-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="cpd" id="cpd">✅ اتنسخ</div>
+<script src="js/bkdata.js?h=3b2557b8"></script>
+<script>
+(function(){'use strict';
+const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B=window.BK;let R={};
+try{const h=location.hash.slice(1),m=h.match(/(?:^|&)r=([\w-]+)/);if(m){const s=m[1].replace(/-/g,'+').replace(/_/g,'/');R=JSON.parse(decodeURIComponent(escape(atob(s+'==='.slice((s.length+3)%4)))))||{}}}catch(e){R={}}
+const ph=String(R.p||'').replace(/[^\d+]/g,''),wa=ph?(ph.startsWith('+')?ph.slice(1):ph.startsWith('0')?'2'+ph:ph):'',rn=String(R.n||'').slice(0,60);
+const fmt=n=>Math.round(+n||0).toLocaleString('en-US');
+const sec=(id,kick,title,sub,body)=>'<section id="'+id+'"><div class="wrap"><div class="rv"><div class="kick">'+kick+'</div><h2>'+title+'</h2>'+(sub?'<p class="sub">'+sub+'</p>':'')+'</div><div class="rv">'+body+'</div></div></section>';
+const NAV=[['pitch','بالميرا في دقيقة'],['dev','المطور'],['loc','الموقع'],['mp','الماستر بلان'],['units','الوحدات'],['sys','أنظمة السداد'],['com','عمولتك'],['faq','أسئلة العملاء']];
+let h='';
+h+='<header class="hero"><div class="bg"></div><div class="top"><img src="media/logo_pal_white.png" alt="Palmeira"><img class="ma" src="media/logo_ma_white.png" alt="المعمرون العرب"></div>'+
+ '<div class="wrap in"><span class="chipT">🤝 '+(rn?'من '+E(rn)+' – ':'')+'عرض خاص للبروكرز</span><h1>بالميرا ريزيدنس<br><span class="gold">'+E(B.tag)+'</span></h1>'+
+ '<p class="lead">كل اللي محتاجه علشان تفهم المشروع وتبيعه بثقة: المطور، الموقع، الماستر بلان نقطة نقطة، الوحدات، أنظمة السداد – وعمولتك.</p>'+
+ '<div class="rep"><a class="btn g" href="#pitch">ابدأ ⬇</a>'+(wa?'<a class="btn w" href="https://wa.me/'+E(wa)+'?text='+encodeURIComponent('أهلًا '+rn+'، شفت عرض بالميرا وعاوز أعرف المتاح')+'" target="_blank" rel="noopener">💬 كلّم '+E(rn.split(' ')[0]||'المستشار')+'</a>':'')+'</div></div><div class="scrl">اسحب لتحت ⌄</div></header>';
+h+='<nav class="nav"><div class="wrap">'+NAV.map(n=>'<a href="#'+n[0]+'" data-s="'+n[0]+'">'+n[1]+'</a>').join('')+'</div></nav>';
+h+=sec('pitch','THE PITCH','بالميرا في <span class="gold">دقيقة</span>','الكلام اللي تقوله لعميلك – انسخه وابعته زي ما هو',
+ '<div class="pitch">'+E(B.pitch).replace(/(C4|1\.7 كم|9,000 م²|7 حمامات سباحة|43 فدان|30 سنة|15,000 وحدة|10 سنين)/g,'<b>$1</b>')+'</div><div class="cpy"><button class="btn o" type="button" id="cpP">📋 انسخ الكلام</button></div>'+
+ '<div class="nums" style="margin-top:18px">'+B.nums.map(n=>'<div class="num"><b data-n="'+n[0]+'">0<small>'+E(n[1])+'</small></b><span>'+E(n[2])+'</span></div>').join('')+'</div>');
+const D=B.dev;
+h+=sec('dev','THE DEVELOPER','المطور: <span class="gold">'+E(D.name)+'</span>',E(D.slogan),
+ '<div class="devH"><img src="media/logo_ma.png" alt=""><div><b style="font-size:17px">'+E(D.en)+'</b><div style="font-size:13px;opacity:.75">'+E(D.slogan)+'</div></div></div><p class="sub" style="margin-bottom:6px">'+E(D.about)+'</p>'+
+ '<div class="stats">'+D.stats.map(s=>'<div><b>'+E(s[0])+'</b><span>'+E(s[1])+'</span></div>').join('')+'</div>'+
+ '<h3 style="margin:18px 0 10px;font-size:17px">🏗️ من أعمالنا</h3><div class="prj">'+D.projects.map(p=>'<figure>'+(p[2]?'<img loading="lazy" src="'+p[2]+'" alt="">':'<div class="ph">🏢</div>')+'<figcaption><b>'+E(p[0])+'</b>'+E(p[1])+'</figcaption></figure>').join('')+'</div>'+
+ '<h3 style="margin:18px 0 10px;font-size:17px">🌐 شركات المجموعة</h3><div class="grp">'+D.group.map(g=>'<div>'+g[0]+'<b>'+E(g[1])+'</b>'+E(g[2])+'</div>').join('')+'</div>');
+h+=sec('loc','LOCATION','موقع <span class="gold">ضامن</span> الاستثمار','',
+ '<div class="loc">'+B.loc.map(l=>'<div><i>'+l[0]+'</i><span><b>'+E(l[1])+'</b><span>'+E(l[2])+'</span></span></div>').join('')+'</div>'+
+ '<div class="gal" style="margin-top:14px"><figure><img loading="lazy" src="media/c_aerial.jpg" alt=""><figcaption>بالميرا من فوق</figcaption></figure><figure><img loading="lazy" src="media/c_gateroad.jpg" alt=""><figcaption>المدخل</figcaption></figure><figure><img loading="lazy" src="media/c_night.jpg" alt=""><figcaption>بالليل</figcaption></figure></div>');
+let svg='<svg viewBox="0 0 100 105" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="lg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7fd6e4"/><stop offset="1" stop-color="#2a8fa3"/></radialGradient></defs>'+
+ '<rect x="20" y="2" width="60" height="14" rx="3" fill="rgba(140,200,110,.35)" stroke="rgba(233,207,142,.5)" stroke-width=".3"/><text x="50" y="7" font-size="2.6" fill="#fff" text-anchor="middle" opacity=".8">نادي رياضي 43 فدان</text>'+
+ '<path d="M10 100 L90 100" stroke="rgba(233,207,142,.6)" stroke-width="1.4"/><text x="50" y="104" font-size="2.6" fill="#e9cf8e" text-anchor="middle">محور C4</text>'+
+ '<ellipse cx="50" cy="47" rx="20" ry="11" fill="url(#lg)" opacity=".85"/>';
+[[16,28],[30,24],[42,22],[58,22],[70,24],[84,28],[12,44],[88,44],[14,60],[86,62],[24,70],[38,72],[62,72],[76,70]].forEach(p=>{svg+='<rect x="'+(p[0]-3)+'" y="'+(p[1]-2.2)+'" width="6" height="4.4" rx=".8" fill="rgba(247,242,231,.85)"/>'});
+[[30,40],[66,58],[36,58],[62,36],[20,52],[80,52],[50,62]].forEach(p=>{svg+='<rect x="'+(p[0]-2)+'" y="'+(p[1]-1.2)+'" width="4" height="2.4" rx="1" fill="#59c6db"/>'});
+svg+='<rect x="66" y="74" width="20" height="8" rx="1.5" fill="rgba(233,207,142,.55)"/><rect x="78" y="50" width="10" height="9" rx="1.5" fill="rgba(233,207,142,.4)"/><rect x="40" y="86" width="20" height="6" rx="1.5" fill="rgba(233,207,142,.6)"/></svg>';
+h+=sec('mp','MASTER PLAN','الماستر بلان <span class="gold">نقطة نقطة</span>','دوس على أي رقم وشوف إيه اللي فيه',
+ '<div class="mp" id="mpB">'+svg+B.mp.map(p=>'<button class="hs" type="button" data-i="'+(p.n-1)+'" style="left:'+p.x+'%;top:'+p.y+'%">'+p.n+'</button>').join('')+'<div class="mpNote">مخطط توضيحي – مش بمقياس رسم</div></div>'+
+ '<div class="mpCard" id="mpC"></div><div class="mpList">'+B.mp.map((p,i)=>'<button type="button" data-i="'+i+'"><em>'+p.n+'</em>'+p.ic+' '+E(p.t)+'</button>').join('')+'</div>'+
+ '<div class="ex">'+B.extra.map(x=>'<div><i>'+x[0]+'</i><b>'+E(x[1])+'</b>'+E(x[2])+'</div>').join('')+'</div>'+
+ '<div class="gal" style="margin-top:14px"><figure><img loading="lazy" src="media/aqua.jpg" alt=""><figcaption>البحيرة والأكوا بارك</figcaption></figure><figure><img loading="lazy" src="media/pool_wide.jpg" alt=""><figcaption>حمامات السباحة</figcaption></figure><figure><img loading="lazy" src="media/club.jpg" alt=""><figcaption>النادي الخاص</figcaption></figure><figure><img loading="lazy" src="media/c_bank.jpg" alt=""><figcaption>المجمع البنكي</figcaption></figure><figure><img loading="lazy" src="media/ev.jpg" alt=""><figcaption>شحن العربيات الكهربا</figcaption></figure></div>');
+const A=Array.isArray(R.a)?R.a:[];
+const unitsBody=(A.length?'<div class="un">'+A.map(a=>'<div><span><b>'+E(a[0])+'</b><small>'+(a[2]?'من '+E(a[2])+(a[3]&&a[3]!=a[2]?' لـ '+E(a[3]):'')+' م²':'')+'</small></span><span class="av">'+E(a[1])+' متاح'+(a[4]?'<small><br>يبدأ من '+fmt(a[4])+'</small>':'')+'</span></div>').join('')+'</div><p class="sub" style="margin:10px 0 0;font-size:12.5px">المتاح بتاريخ '+E(R.d||'')+' – بيتغير كل يوم، اسأل على الوحدة قبل ما تعرضها.</p>'
+ :'<div class="un">'+B.units.map(u=>'<div><span><b>'+E(u[0])+'</b><small>'+E(u[2])+'</small></span><span class="av" style="direction:ltr">'+E(u[1])+'</span></div>').join('')+'</div>')+
+ '<div class="fin">✨ '+E(B.finish)+' <a href="'+B.links.fin+'" target="_blank" rel="noopener" style="margin-inline-start:auto;font-size:13px">المواصفات ←</a></div>';
+h+=sec('units','UNITS','الوحدات <span class="gold">المتاحة</span>','من استوديو لحد بنتهاوس – في 29 عمارة',unitsBody);
+h+=sec('sys','PAYMENT PLANS','أنظمة السداد <span class="gold">الرسمية</span>','',
+ '<div class="sys">'+B.sys.map(s=>'<div class="sy"><div class="yr">'+(s.k==='cash'?'CASH':E(s.k)+'<small>سنين</small>')+'</div><div><b>'+E(s.t)+'</b><span class="h">'+E(s.h)+'</span><span>'+E(s.d)+'</span></div></div>').join('')+'</div><div class="dd">💡 '+E(B.dd)+'</div>');
+const C=B.com;
+h+=sec('com','YOUR COMMISSION','عمولتك <span class="gold">معانا</span>','',
+ '<div class="com"><div style="font-size:15px;font-weight:800">بيع بالميرا = عمولة محترمة وسريعة</div><div class="row"><div><b>'+E(C.main)+'</b><span>'+E(C.mainT)+'</span></div><div><b>'+E(C.spot)+'</b><span>'+E(C.spotT)+'</span></div></div><p>'+E(C.note)+'</p></div>'+
+ '<h3 style="margin:22px 0 10px;font-size:17px">🤝 إزاي نشتغل سوا</h3><div class="st">'+B.steps.map(s=>'<div><em>'+s[0]+'</em><span><b>'+E(s[1])+'</b><span>'+E(s[2])+'</span></span></div>').join('')+'</div>');
+h+=sec('faq','OBJECTIONS','العميل هيسألك… <span class="gold">وانت هترد</span>','',
+ '<div class="faq">'+B.obj.map(o=>'<details><summary>'+E(o[0])+'</summary><p>'+E(o[1])+'</p></details>').join('')+'</div>'+
+ '<h3 style="margin:22px 0 10px;font-size:17px">📎 ملفات تبعتها لعميلك</h3><div class="docs"><a href="'+B.links.lic+'" target="_blank" rel="noopener">📜 رخصة البناء</a><a href="'+B.links.fin+'" target="_blank" rel="noopener">✨ مواصفات التشطيب</a></div>'+
+ '<div class="cta"><div class="av">'+E((rn||'P').trim().charAt(0))+'</div><h3>'+(rn?E(rn):'مستشار بالميرا')+'</h3><p>'+(rn?'مستشارك العقاري في بالميرا – موجود في أي وقت':'كلّم المستشار اللي بعتلك اللينك')+'</p>'+
+ (ph?'<div class="b2"><a class="btn w" href="https://wa.me/'+E(wa)+'" target="_blank" rel="noopener">💬 واتساب</a><a class="btn g" href="tel:'+E(ph)+'">📞 اتصل</a></div><div style="direction:ltr;margin-top:8px;color:var(--mut);font-weight:700">'+E(R.p)+'</div>':'')+'</div>');
+h+='<div class="foot"><img src="media/logo_pal_white.png" alt=""><img src="media/logo_ma_white.png" alt=""><br>Palmeira Residence – New Alamein • المعمرون العرب<br>المعلومات للتعريف بالمشروع والأسعار والأنظمة حسب المتاح وقت الحجز</div>';
+h+=(ph?'<div class="fab" id="fab"><a class="btn w" href="https://wa.me/'+E(wa)+'" target="_blank" rel="noopener">💬 واتساب '+E(rn.split(' ')[0])+'</a><a class="btn g" href="tel:'+E(ph)+'">📞 اتصل</a></div>':'');
+$('#app').innerHTML=h;
+/* reveal + counters */
+const cnt=el=>{const t=+el.dataset.n,sm=el.querySelector('small').outerHTML,dec=String(t).includes('.')?1:0,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1400),v=t*(1-Math.pow(1-k,3));el.innerHTML=(dec?v.toFixed(1):Math.round(v).toLocaleString('en-US'))+sm;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(cnt);io.unobserve(e.target)}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+/* nav highlight */
+const links=[...document.querySelectorAll('.nav a')];const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id));const a=links.find(a=>a.dataset.s===e.target.id);if(a)a.scrollIntoView({inline:'center',block:'nearest'})}}),{rootMargin:'-45% 0px -50% 0px'});
+NAV.forEach(n=>{const s=document.getElementById(n[0]);if(s)so.observe(s)});
+/* masterplan */
+const mpSel=i=>{const p=B.mp[i];document.querySelectorAll('.hs,.mpList button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));$('#mpC').innerHTML='<i>'+p.ic+'</i><div><b>'+p.n+'. '+E(p.t)+'</b><span>'+E(p.d)+'</span></div>'};
+document.querySelectorAll('.hs,.mpList button').forEach(b=>b.onclick=()=>mpSel(+b.dataset.i));mpSel(4);
+let auto=setInterval(()=>{const on=document.querySelector('.hs.on');mpSel(((on?+on.dataset.i:0)+1)%B.mp.length)},3500);$('#mpB').addEventListener('click',()=>clearInterval(auto),{once:true});document.querySelector('.mpList').addEventListener('click',()=>clearInterval(auto),{once:true});
+/* copy pitch */
+const cpd=()=>{const c=$('#cpd');c.classList.add('on');setTimeout(()=>c.classList.remove('on'),1600)};
+$('#cpP').onclick=()=>{const t=B.pitch;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(cpd).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');cpd()}catch(e){}ta.remove()})};
+/* fab */
+const fab=$('#fab');if(fab)addEventListener('scroll',()=>fab.classList.toggle('on',scrollY>innerHeight*.9),{passive:true});
+document.title='بالميرا للبروكرز'+(rn?' – '+rn:'');
+})();
+</script>
+</body>
+</html>

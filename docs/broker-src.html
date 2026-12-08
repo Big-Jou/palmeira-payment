@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دليل البروكر – بالميرا ريزيدنس</title>
+<meta name="robots" content="noindex">
+<!-- المصدر بتاع docs/broker-palmeira.pdf – بيتطبع بـ Playwright (A4 بالعرض). المحتوى من js/bkdata.js -->
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+<style>
+@page{size:297mm 210mm;margin:0}
+:root{--d:#062a25;--d2:#0b4a42;--em:#0f5c52;--g:#c9a85f;--g2:#e9cf8e;--cr:#f7f2e7;--ink:#14302b;--mut:#6b7a75}
+*{box-sizing:border-box;margin:0}
+body{font-family:Alexandria,Cairo,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:297mm;height:210mm;position:relative;overflow:hidden;page-break-after:always;background:var(--cr);padding:16mm 16mm 14mm}
+.pg.dk{background:radial-gradient(120% 90% at 85% 0%,#1d7366 0%,#0b4a42 45%,#062a25 100%);color:#fff}
+.hd{display:flex;justify-content:space-between;align-items:center;position:absolute;top:8mm;left:16mm;right:16mm}
+.hd img{height:9mm}.hd span{font-size:9pt;color:var(--mut);font-weight:600}.dk .hd span{color:rgba(255,255,255,.6)}
+.ft{position:absolute;bottom:7mm;left:16mm;right:16mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--mut)}.dk .ft{color:rgba(255,255,255,.55)}
+.kick{font-family:Cinzel,serif;letter-spacing:3px;font-size:9pt;color:var(--g)}
+h1{font-size:30pt;font-weight:900;line-height:1.25}h2{font-size:24pt;font-weight:900;line-height:1.3;margin:2mm 0 4mm}
+.gold{color:var(--g)}.dk .gold{color:var(--g2)}
+p.lead{font-size:11.5pt;line-height:1.9;color:#3d514c}.dk p.lead{color:rgba(255,255,255,.85)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10mm;align-items:start}
+.card{background:#fff;border-radius:5mm;padding:5mm;box-shadow:0 2mm 6mm rgba(0,0,0,.06)}
+.dk .card{background:rgba(255,255,255,.06);border:1px solid rgba(233,207,142,.25);box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:6mm 0}
+.stats div{background:var(--em);color:#fff;border-radius:5mm;padding:5mm;text-align:center}.stats b{display:block;font-size:24pt;color:var(--g2);direction:ltr}.stats span{font-size:10pt;font-weight:700}
+.li{display:flex;gap:4mm;align-items:flex-start;padding:2.6mm 0;border-bottom:1px dashed rgba(0,0,0,.1)}.dk .li{border-color:rgba(255,255,255,.12)}.li:last-child{border:0}
+.li i{font-style:normal;font-size:15pt;width:10mm;text-align:center;flex:0 0 auto}.li b{display:block;font-size:11.5pt}.li span{font-size:9.5pt;color:var(--mut)}.dk .li span{color:rgba(255,255,255,.7)}
+.ph{width:100%;object-fit:cover;border-radius:5mm;display:block}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.prj figure{margin:0;background:#fff;border-radius:4mm;overflow:hidden;box-shadow:0 2mm 5mm rgba(0,0,0,.06)}.prj img{width:100%;height:44mm;object-fit:cover;display:block}.prj figcaption{padding:2.5mm 3mm;font-size:8.5pt;line-height:1.5;color:var(--mut)}.prj figcaption b{display:block;color:var(--ink);font-size:10pt}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}.nums div{border-radius:5mm;padding:5mm 3mm;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(233,207,142,.3)}
+.nums b{display:block;font-size:24pt;color:var(--g2);direction:ltr;font-weight:900}.nums b small{font-size:11pt;color:#fff;margin-inline-start:1mm}.nums span{font-size:9.5pt;line-height:1.5}
+.pitch{font-size:12pt;line-height:2;background:linear-gradient(135deg,rgba(233,207,142,.18),rgba(15,92,82,.2));border:1px solid rgba(233,207,142,.35);border-radius:5mm;padding:6mm}
+.mpg{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}.mpg div{background:#fff;border-radius:4mm;padding:3.5mm;display:flex;gap:3mm;align-items:flex-start}
+.mpg em{font-style:normal;width:8mm;height:8mm;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:900;font-size:10pt;flex:0 0 auto}.mpg b{display:block;font-size:10.5pt}.mpg span{font-size:8.8pt;color:var(--mut);line-height:1.5}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm;margin-top:5mm}.strip figure{margin:0;position:relative}.strip img{width:100%;height:36mm;object-fit:cover;border-radius:4mm;display:block}.strip figcaption{position:absolute;bottom:1.5mm;right:2mm;color:#fff;font-size:8.5pt;font-weight:700;text-shadow:0 1px 3px #000}
+.ut{width:100%;border-collapse:separate;border-spacing:0 2mm;font-size:11pt}.ut td{background:#fff;padding:3.5mm 4mm}.ut td:first-child{border-radius:0 4mm 4mm 0;font-weight:800}.ut td:last-child{border-radius:4mm 0 0 4mm;text-align:left;font-weight:700;color:var(--em)}
+.sys{display:grid;grid-template-columns:repeat(5,1fr);gap:4mm}.sy{background:#fff;border-radius:5mm;padding:5mm 4mm;text-align:center;box-shadow:0 2mm 6mm rgba(0,0,0,.06)}
+.sy .yr{width:22mm;height:22mm;border-radius:6mm;margin:0 auto 3mm;display:grid;place-items:center;background:linear-gradient(135deg,#0f5c52,#062a25);color:#fff;font-size:18pt;font-weight:900;line-height:1}.sy .yr small{display:block;font-size:8pt;font-weight:600}
+.sy b{display:block;font-size:12pt}.sy .h{display:inline-block;margin:2mm 0;background:var(--g2);padding:1mm 3mm;border-radius:99px;font-size:9.5pt;font-weight:800}.sy span{display:block;font-size:9pt;color:var(--mut);line-height:1.6}
+.dd{margin-top:6mm;background:#e8f5ec;border:1px solid #9fd3b2;border-radius:5mm;padding:5mm;font-size:11pt;line-height:1.9}
+.ex{background:#fff;border-radius:5mm;padding:5mm;font-size:10pt;line-height:1.9}.ex b{color:var(--em)}
+.com{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.com div{border-radius:6mm;padding:7mm 4mm;text-align:center;background:linear-gradient(135deg,#e9cf8e,#c9a85f);color:#14302b}.com b{display:block;font-size:40pt;font-weight:900;line-height:1}.com span{font-size:11pt;font-weight:800}
+.st div{display:flex;gap:4mm;align-items:center;padding:2.5mm 0}.st em{font-style:normal;width:10mm;height:10mm;border-radius:3mm;background:var(--g2);color:#14302b;display:grid;place-items:center;font-weight:900;flex:0 0 auto}.st b{display:block;font-size:11pt}.st span{font-size:9.5pt;opacity:.75}
+.q{padding:2.4mm 0;border-bottom:1px dashed rgba(0,0,0,.1);font-size:9.6pt;line-height:1.7;color:#3d514c}.q b{display:block;color:var(--em);font-size:10.5pt}
+.cover{padding:0}.cover .bg{position:absolute;inset:0;background:url(../media/aqua.jpg) center/cover}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,42,37,.2) 0%,rgba(6,42,37,.75) 45%,rgba(6,42,37,.96) 70%)}
+.cover .in{position:absolute;z-index:2;top:0;bottom:0;right:16mm;width:150mm;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.cover .lg{display:flex;gap:7mm;align-items:center;margin-bottom:12mm}.cover .lg img{height:16mm}.cover .lg i{width:1px;height:14mm;background:rgba(233,207,142,.6)}
+.cover h1{font-size:40pt}.cover .t{display:inline-block;margin-bottom:5mm;font-size:11pt;font-weight:800;color:#14302b;background:var(--g2);padding:2mm 6mm;border-radius:99px;width:max-content}
+.cover p{font-size:13pt;line-height:1.9;opacity:.9;margin-top:5mm}
+</style>
+</head>
+<body>
+<div id="doc"></div>
+<script src="../js/bkdata.js"></script>
+<script>
+(function(){
+const B=window.BK,E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=s=>'../'+s;let n=0;
+const page=(cls,body,title)=>{n++;return '<div class="pg '+(cls||'')+'">'+(n>1?'<div class="hd"><img src="'+M(cls&&cls.includes('dk')?'media/logo_pal_white.png':'media/logo_pal_green.png')+'"><span>'+(title||'دليل البروكر – بالميرا ريزيدنس')+'</span><img src="'+M(cls&&cls.includes('dk')?'media/logo_ma_white.png':'media/logo_ma_green.png')+'"></div>':'')+body+(n>1?'<div class="ft"><span>المعمرون العرب • Palmeira Residence – New Alamein</span><span>'+n+'</span></div>':'')+'</div>'};
+const li=(i,b,s)=>'<div class="li"><i>'+i+'</i><div><b>'+E(b)+'</b>'+(s?'<span>'+E(s)+'</span>':'')+'</div></div>';
+const U=window.BKU||[];let h='';
+/* 1 الغلاف */
+h+=page('cover','<div class="bg"></div><div class="in"><div class="lg"><img src="'+M('media/logo_pal_white.png')+'"><i></i><img src="'+M('media/logo_ma_white.png')+'"></div><span class="t">🤝 دليل البروكر</span><h1>بالميرا ريزيدنس<br><span class="gold">'+E(B.tag)+'</span></h1><p>العلمين الجديدة – على محور C4 مباشرة<br>المطور • الموقع • الماستر بلان • الوحدات • أنظمة السداد • العمولة</p></div>');
+/* 2 المطور */
+const D=B.dev;
+h+=page('','<div style="margin-top:10mm" class="cols"><div><div class="kick">THE DEVELOPER</div><h2>المطور: <span class="gold">'+E(D.name)+'</span></h2><p class="lead">'+E(D.about)+'</p><div class="stats">'+D.stats.map(s=>'<div><b>'+E(s[0])+'</b><span>'+E(s[1])+'</span></div>').join('')+'</div><p class="lead" style="font-weight:800;color:var(--em)">'+E(D.slogan)+'</p></div>'+
+ '<div><div class="card"><b style="font-size:13pt">🌐 شركات المجموعة</b>'+D.group.map(g=>li(g[0],g[1],g[2])).join('')+'</div><img class="ph" style="height:52mm;margin-top:5mm" src="'+M('media/dev_entrance.jpg')+'"></div></div>');
+/* 3 سابقة الأعمال */
+const P=D.projects.filter(p=>p[2]);
+h+=page('','<div style="margin-top:8mm"><div class="kick">TRACK RECORD</div><h2>من <span class="gold">أعمالنا</span> – +15,000 وحدة في إسكندرية والساحل</h2><div class="grid4 prj">'+P.slice(0,8).map(p=>'<figure><img src="'+M(p[2])+'"><figcaption><b>'+E(p[0])+'</b>'+E(p[1])+'</figcaption></figure>').join('')+'</div><p class="lead" style="margin-top:5mm;font-size:10pt">وكمان: '+D.projects.filter(p=>!p[2]).map(p=>E(p[0])+' ('+E(p[1])+')').join(' • ')+'</p></div>');
+/* 4 بالأرقام */
+h+=page('dk','<div style="margin-top:9mm"><div class="kick">PALMEIRA IN NUMBERS</div><h2>بالميرا <span class="gold">بالأرقام</span></h2><div class="nums">'+B.nums.map(x=>'<div><b>'+(+x[0]).toLocaleString('en-US')+'<small>'+E(x[1])+'</small></b><span>'+E(x[2])+'</span></div>').join('')+'</div><div class="pitch" style="margin-top:7mm"><b class="gold">⚡ بالميرا في 30 ثانية: </b>'+E(B.pitch)+'</div></div>');
+/* 5 الموقع */
+h+=page('','<div style="margin-top:9mm" class="cols"><div><div class="kick">LOCATION</div><h2>موقع <span class="gold">ضامن</span> الاستثمار</h2><div class="card">'+B.loc.map(l=>li(l[0],l[1],l[2])).join('')+'</div></div><div><img class="ph" style="height:72mm" src="'+M('media/c_aerial.jpg')+'"><div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:4mm"><img class="ph" style="height:46mm" src="'+M('media/c_gateroad.jpg')+'"><img class="ph" style="height:46mm" src="'+M('media/c_night.jpg')+'"></div></div></div>');
+/* 6 الماستر بلان */
+h+=page('','<div style="margin-top:8mm"><div class="kick">MASTER PLAN</div><h2>الماستر بلان <span class="gold">نقطة نقطة</span></h2><div class="mpg">'+B.mp.map(p=>'<div><em>'+p.n+'</em><div><b>'+p.ic+' '+E(p.t)+'</b><span>'+E(p.d)+'</span></div></div>').join('')+'</div>'+
+ '<div class="strip">'+[['aqua.jpg','البحيرة والأكوا بارك'],['pool_wide.jpg','حمامات السباحة'],['club.jpg','النادي الخاص'],['c_bank.jpg','المجمع البنكي'],['ev.jpg','شحن العربيات الكهربا']].map(g=>'<figure><img src="'+M('media/'+g[0])+'"><figcaption>'+g[1]+'</figcaption></figure>').join('')+'</div></div>');
+/* 7 الثقة: ترخيص وإنشاءات وشاطئ وإيجارات */
+h+=page('dk','<div style="margin-top:9mm" class="cols"><div><div class="kick">PEACE OF MIND</div><h2>ليه العميل <span class="gold">يطمّن</span></h2><div class="card">'+B.extra.map(x=>li(x[0],x[1],x[2])).join('')+'</div></div>'+
+ '<div><div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm">'+['cons_1','cons_3','cons_5','cons_7'].map(c=>'<img class="ph" style="height:72mm" src="'+M('media/'+c+'.jpg')+'">').join('')+'</div><p class="lead" style="margin-top:3mm;font-size:9.5pt;text-align:center">📷 صور حقيقية من موقع المشروع</p></div></div>');
+/* 8 الوحدات */
+h+=page('','<div style="margin-top:9mm" class="cols"><div><div class="kick">UNITS</div><h2>الوحدات <span class="gold">والمساحات</span></h2><table class="ut">'+(U.length?U.map(u=>'<tr><td>'+E(u[0])+'</td><td><bdi dir="ltr">'+E(u[1])+'</bdi> م²</td></tr>').join(''):B.units.map(u=>'<tr><td>'+E(u[0])+'</td><td>'+E(u[1])+'</td></tr>').join(''))+'</table>'+
+ '<div class="card" style="margin-top:4mm;background:linear-gradient(135deg,#e9cf8e,#c9a85f);font-weight:800;font-size:12pt">✨ '+E(B.finish)+' – والمواصفات الكاملة متاحة</div><p class="lead" style="margin-top:3mm;font-size:9.5pt">المتاح والأسعار بتتغير يوميًا – اطلب المتاح النهارده من مستشار بالميرا.</p></div>'+
+ '<div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm">'+['in_living','in_kitchen','in_bed','in_bath'].map(c=>'<img class="ph" style="height:66mm" src="'+M('media/'+c+'.jpg')+'">').join('')+'</div></div>');
+/* 9 أنظمة السداد */
+h+=page('','<div style="margin-top:9mm"><div class="kick">PAYMENT PLANS</div><h2>أنظمة السداد <span class="gold">الرسمية</span></h2><div class="sys">'+B.sys.map(s=>'<div class="sy"><div class="yr">'+(s.k==='cash'?'CASH':E(s.k)+'<small>سنين</small>')+'</div><b>'+E(s.t)+'</b><span class="h">'+E(s.h)+'</span><span>'+E(s.d)+'</span></div>').join('')+'</div><div class="dd">💡 '+E(B.dd)+'<br><b>مثال:</b> وحدة سعرها 5,000,000 على 3 سنين ← بعد خصم الـ 10% = 4,500,000. لو دفع مقدم 20% (900,000) ياخد خصم 20% على الباقي (720,000) والباقي 2,880,000 على 12 قسط.</div></div>');
+/* 10 العمولة + الشغل + الأسئلة */
+h+=page('','<div style="margin-top:8mm" class="cols"><div><div class="kick">YOUR COMMISSION</div><h2>عمولتك <span class="gold">معانا</span></h2><div class="com"><div><b>'+E(B.com.main)+'</b><span>'+E(B.com.mainT)+'</span></div><div><b>'+E(B.com.spot)+'</b><span>'+E(B.com.spotT)+'</span></div></div><p class="lead" style="margin:3mm 0 5mm;font-size:10pt">'+E(B.com.note)+'</p>'+
+ '<div class="card st"><b style="font-size:12pt">🤝 إزاي نشتغل سوا</b>'+B.steps.map(s=>'<div><em>'+s[0]+'</em><span><b>'+E(s[1])+'</b><span>'+E(s[2])+'</span></span></div>').join('')+'</div></div>'+
+ '<div class="card"><b style="font-size:12pt">🙋 العميل هيسألك… وانت هترد</b>'+B.obj.map(q=>'<div class="q"><b>'+E(q[0])+'</b>'+E(q[1])+'</div>').join('')+'</div></div>');
+/* 11 الختام */
+h+=page('dk','<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20mm"><div style="display:flex;gap:8mm;align-items:center;margin-bottom:10mm"><img style="height:18mm" src="'+M('media/logo_pal_white.png')+'"><i style="width:1px;height:16mm;background:rgba(233,207,142,.6)"></i><img style="height:16mm" src="'+M('media/logo_ma_white.png')+'"></div><h1>يلا نبيع <span class="gold">بالميرا</span> سوا 🤝</h1><p class="lead" style="margin-top:6mm;font-size:13pt">كلّم مستشار بالميرا اللي معاك، أو اطلب منه لينك العرض الكامل على الواتساب<br>فيه الماستر بلان التفاعلي والوحدات المتاحة النهارده</p><p class="lead" style="margin-top:8mm;font-size:11pt;direction:ltr">📞 +20 100 233 8200 • ✉️ info@almoameron-alarab.com • 🌐 www.almoameron-alarab.com</p><p class="lead" style="font-size:10pt;opacity:.7">699 طريق الحرية – لوران، إسكندرية</p></div>');
+document.getElementById('doc').innerHTML=h;window.__ready=true})();
+</script>
+</body>
+</html>
