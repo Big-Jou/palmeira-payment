@@ -84,11 +84,12 @@ window.clientLink=async function(){const I=unitInfo();if(!I){alert('اختار �
  const sh=q('#lkSh');if(sh)sh.onclick=()=>{logIt('share');navigator.share({title:'عرض سعر '+I.u.code,text:msg().replace(URL_,'').trim(),url:URL_}).catch(()=>{})};
  await build()};
 /* 🔔 إشعار لما العميل يفتح اللينك – بيشيّك كل دقيقة والبرنامج مفتوح (ولما OneSignal يتفعّل هيوصل والبرنامج مقفول كمان) */
-function toast(r){let t=document.getElementById('lkToast');if(!t){t=document.createElement('div');t.id='lkToast';t.setAttribute('data-noi18n','');document.body.appendChild(t)}
- t.innerHTML='<i>👀</i><div><b>العميل فتح العرض دلوقتي</b><small>وحدة '+String(r.unit).replace(/[<>&"]/g,'')+(r.n>1?' – للمرة '+r.n:'')+' • كلّمه وهو لسه فاكرها</small></div><button type="button">تمام</button>';
+const E2=x=>String(x).replace(/[<>&"']/g,'');
+function toast(r){const who=String(r.who||'').replace(/[<>&"]/g,'').trim(),ttl=who?'👀 '+who+' فتح العرض دلوقتي':'👀 العميل فتح العرض دلوقتي';let t=document.getElementById('lkToast');if(!t){t=document.createElement('div');t.id='lkToast';t.setAttribute('data-noi18n','');document.body.appendChild(t)}
+ t.innerHTML='<i>👀</i><div><b>'+(who?E2(who)+' فتح العرض دلوقتي':'العميل فتح العرض دلوقتي')+'</b><small>وحدة '+String(r.unit).replace(/[<>&"]/g,'')+(r.n>1?' – للمرة '+r.n:'')+' • كلّمه وهو لسه فاكرها</small></div><button type="button">تمام</button>';
  t.querySelector('button').onclick=()=>t.classList.remove('on');requestAnimationFrame(()=>t.classList.add('on'));clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),12000);
  try{snd('ok')}catch(e){}try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}
- try{if(window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(g=>g.showNotification('👀 العميل فتح العرض دلوقتي',{body:'وحدة '+r.unit+(r.n>1?' – للمرة '+r.n:'')+' • كلّمه وهو لسه فاكرها',icon:'media/icon-192.png',badge:'media/icon-192.png',tag:'lk-'+r.id,lang:'ar',dir:'rtl'}))}catch(e){}}
+ try{if(window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(g=>g.showNotification(ttl,{body:'وحدة '+r.unit+(r.n>1?' – للمرة '+r.n:'')+' • كلّمه وهو لسه فاكرها',icon:'media/icon-192.png',badge:'media/icon-192.png',tag:'lk-'+r.id,lang:'ar',dir:'rtl'}))}catch(e){}}
 let LKB=0;async function poll(){if(LKB||!sesOk()||!apiUrl()||!LS('pp-lk-mine'))return;LKB=1;try{const k='pp-lk-since:'+em(),since=+(LS(k)||0)||Date.now()-6*36e5;
  const r=await apiCall({action:'linkSeen',token:SES.token,since});if(r&&r.ok&&Array.isArray(r.rows)){const seen=JSON.parse(LS('pp-lk-seen')||'{}');let mx=since;
   r.rows.sort((a,b)=>a.t-b.t).forEach(x=>{mx=Math.max(mx,x.t);const key=x.id+':'+x.n;if(seen[key])return;seen[key]=1;toast(x)});LS(k,String(mx));const ks=Object.keys(seen);LS('pp-lk-seen',JSON.stringify(Object.fromEntries(ks.slice(-300).map(z=>[z,1]))))}}catch(e){}LKB=0}
