@@ -60,6 +60,15 @@ h2{font-size:clamp(25px,6vw,38px);line-height:1.3;margin:6px 0 10px;font-weight:
 .num b{display:block;font-size:34px;font-weight:900;color:var(--g2);line-height:1.1;direction:ltr}
 .num b small{font-size:15px;color:#fff;opacity:.85;margin-inline-start:4px}
 .num span{display:block;font-size:13px;opacity:.8;margin-top:6px;line-height:1.5}
+/* why */
+.why{display:grid;gap:10px}@media(min-width:700px){.why{grid-template-columns:1fr 1fr}}
+.why div{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(233,207,142,.14),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:22px;padding:16px;padding-inline-start:72px;min-height:96px}
+.why i{position:absolute;inset-inline-start:14px;top:16px;font-style:normal;font-size:26px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(6,42,37,.6);border:1px solid var(--line)}
+.why b{display:block;font-size:16.5px;color:var(--g2);margin-bottom:4px}.why span{font-size:13.5px;line-height:1.8;opacity:.88}
+.rv.in .why div{animation:wUp .7s both;animation-delay:var(--d)}@keyframes wUp{from{opacity:0;transform:translateY(18px)}}
+.lg{display:grid;gap:8px}.lg div{display:flex;gap:12px;align-items:center;background:var(--cr);color:var(--ink);border-radius:18px;padding:14px}
+.lg i{font-style:normal;font-size:24px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(15,92,82,.1);flex:0 0 auto}.lg b{display:block;font-size:15px}.lg span span{font-size:12.8px;color:var(--mut);line-height:1.7}
+.lg em{font-style:normal;margin-inline-start:auto;width:28px;height:28px;border-radius:50%;background:#25a35a;color:#fff;display:grid;place-items:center;font-weight:900;flex:0 0 auto}
 /* developer */
 .devH{display:flex;align-items:center;gap:14px;margin-bottom:14px}.devH img{height:58px;background:#fff;border-radius:14px;padding:6px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
@@ -147,7 +156,7 @@ h2{font-size:clamp(25px,6vw,38px);line-height:1.3;margin:6px 0 10px;font-weight:
 <body>
 <div id="app"></div>
 <div class="cpd" id="cpd">✅ اتنسخ</div>
-<script src="js/bkdata.js?h=3b2557b8"></script>
+<script src="js/bkdata.js?h=7d3cecfb"></script>
 <script>
 (function(){'use strict';
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -156,16 +165,18 @@ try{const h=location.hash.slice(1),m=h.match(/(?:^|&)r=([\w-]+)/);if(m){const s=
 const ph=String(R.p||'').replace(/[^\d+]/g,''),wa=ph?(ph.startsWith('+')?ph.slice(1):ph.startsWith('0')?'2'+ph:ph):'',rn=String(R.n||'').slice(0,60);
 const fmt=n=>Math.round(+n||0).toLocaleString('en-US');
 const sec=(id,kick,title,sub,body)=>'<section id="'+id+'"><div class="wrap"><div class="rv"><div class="kick">'+kick+'</div><h2>'+title+'</h2>'+(sub?'<p class="sub">'+sub+'</p>':'')+'</div><div class="rv">'+body+'</div></div></section>';
-const NAV=[['pitch','بالميرا في دقيقة'],['dev','المطور'],['loc','الموقع'],['mp','الماستر بلان'],['units','الوحدات'],['sys','أنظمة السداد'],['com','عمولتك'],['faq','أسئلة العملاء']];
+const NAV=[['pitch','بالميرا في دقيقة'],['why','ليه بالميرا'],['dev','المطور'],['loc','الموقع'],['mp','الماستر بلان'],['units','الوحدات'],['sys','أنظمة السداد'],['com','عمولتك'],['legal','اطمّن قانونيًا'],['faq','أسئلة العملاء']];
 let h='';
 h+='<header class="hero"><div class="bg"></div><div class="top"><img src="media/logo_pal_white.png" alt="Palmeira"><img class="ma" src="media/logo_ma_white.png" alt="المعمرون العرب"></div>'+
- '<div class="wrap in"><span class="chipT">🤝 '+(rn?'من '+E(rn)+' – ':'')+'عرض خاص للبروكرز</span><h1>بالميرا ريزيدنس<br><span class="gold">'+E(B.tag)+'</span></h1>'+
- '<p class="lead">كل اللي محتاجه علشان تفهم المشروع وتبيعه بثقة: المطور، الموقع، الماستر بلان نقطة نقطة، الوحدات، أنظمة السداد – وعمولتك.</p>'+
- '<div class="rep"><a class="btn g" href="#pitch">ابدأ ⬇</a>'+(wa?'<a class="btn w" href="https://wa.me/'+E(wa)+'?text='+encodeURIComponent('أهلًا '+rn+'، شفت عرض بالميرا وعاوز أعرف المتاح')+'" target="_blank" rel="noopener">💬 كلّم '+E(rn.split(' ')[0]||'المستشار')+'</a>':'')+'</div></div><div class="scrl">اسحب لتحت ⌄</div></header>';
+ '<div class="wrap in"><span class="chipT">🤝 '+E(B.kit)+(rn?' • من '+E(rn):'')+'</span><h1>بالميرا ريزيدنس<br><span class="gold">'+E(B.tag)+'</span></h1>'+
+ '<p class="lead"><b class="gold">'+E(B.hype)+'</b><br>في 5 دقايق هتعرف عن بالميرا أكتر من أي حد في السوق: المطور، الموقع، الماستر بلان نقطة نقطة، الوحدات، الأنظمة – وعمولتك.</p>'+
+ '<div class="rep"><a class="btn g" href="#pitch">ابدأ ⬇</a>'+(wa?'<a class="btn w" href="https://wa.me/'+E(wa)+'?text='+encodeURIComponent('أهلًا '+rn+'، شفت عرض بالميرا وعاوز أعرف المتاح')+'" target="_blank" rel="noopener">💬 كلّم '+E(rn.split(' ')[0]||'فريق المبيعات')+'</a>':'')+'</div></div><div class="scrl">اسحب لتحت ⌄</div></header>';
 h+='<nav class="nav"><div class="wrap">'+NAV.map(n=>'<a href="#'+n[0]+'" data-s="'+n[0]+'">'+n[1]+'</a>').join('')+'</div></nav>';
 h+=sec('pitch','THE PITCH','بالميرا في <span class="gold">دقيقة</span>','الكلام اللي تقوله لعميلك – انسخه وابعته زي ما هو',
- '<div class="pitch">'+E(B.pitch).replace(/(C4|1\.7 كم|9,000 م²|7 حمامات سباحة|43 فدان|30 سنة|15,000 وحدة|10 سنين)/g,'<b>$1</b>')+'</div><div class="cpy"><button class="btn o" type="button" id="cpP">📋 انسخ الكلام</button></div>'+
+ '<div class="pitch">'+E(B.pitch).replace(/(C4|1\.7 كم|9,000 م²|7 حمامات سباحة|43 فدان|30 سنة|45,000 وحدة|10 سنين)/g,'<b>$1</b>')+'</div><div class="cpy"><button class="btn o" type="button" id="cpP">📋 انسخ الكلام</button></div>'+
  '<div class="nums" style="margin-top:18px">'+B.nums.map(n=>'<div class="num"><b data-n="'+n[0]+'">0<small>'+E(n[1])+'</small></b><span>'+E(n[2])+'</span></div>').join('')+'</div>');
+h+=sec('why','WHY PALMEIRA','ليه بالميرا <span class="gold">أسهل ديل</span> هتقفله السنة دي؟','6 أسباب تخلّي عميلك يقول «أيوه» من أول مكالمة',
+ '<div class="why">'+B.why.map((w,i)=>'<div style="--d:'+(i*80)+'ms"><i>'+w[0]+'</i><b>'+E(w[1])+'</b><span>'+E(w[2])+'</span></div>').join('')+'</div>');
 const D=B.dev;
 h+=sec('dev','THE DEVELOPER','المطور: <span class="gold">'+E(D.name)+'</span>',E(D.slogan),
  '<div class="devH"><img src="media/logo_ma.png" alt=""><div><b style="font-size:17px">'+E(D.en)+'</b><div style="font-size:13px;opacity:.75">'+E(D.slogan)+'</div></div></div><p class="sub" style="margin-bottom:6px">'+E(D.about)+'</p>'+
@@ -188,20 +199,22 @@ h+=sec('mp','MASTER PLAN','الماستر بلان <span class="gold">نقطة �
  '<div class="ex">'+B.extra.map(x=>'<div><i>'+x[0]+'</i><b>'+E(x[1])+'</b>'+E(x[2])+'</div>').join('')+'</div>'+
  '<div class="gal" style="margin-top:14px"><figure><img loading="lazy" src="media/aqua.jpg" alt=""><figcaption>البحيرة والأكوا بارك</figcaption></figure><figure><img loading="lazy" src="media/pool_wide.jpg" alt=""><figcaption>حمامات السباحة</figcaption></figure><figure><img loading="lazy" src="media/club.jpg" alt=""><figcaption>النادي الخاص</figcaption></figure><figure><img loading="lazy" src="media/c_bank.jpg" alt=""><figcaption>المجمع البنكي</figcaption></figure><figure><img loading="lazy" src="media/ev.jpg" alt=""><figcaption>شحن العربيات الكهربا</figcaption></figure></div>');
 const A=Array.isArray(R.a)?R.a:[];
-const unitsBody=(A.length?'<div class="un">'+A.map(a=>'<div><span><b>'+E(a[0])+'</b><small>'+(a[2]?'من '+E(a[2])+(a[3]&&a[3]!=a[2]?' لـ '+E(a[3]):'')+' م²':'')+'</small></span><span class="av">'+E(a[1])+' متاح'+(a[4]?'<small><br>يبدأ من '+fmt(a[4])+'</small>':'')+'</span></div>').join('')+'</div><p class="sub" style="margin:10px 0 0;font-size:12.5px">المتاح بتاريخ '+E(R.d||'')+' – بيتغير كل يوم، اسأل على الوحدة قبل ما تعرضها.</p>'
+const unitsBody=(A.length?'<div class="un">'+A.map(a=>(B.area&&B.area[a[0]]?(a=a.slice(),a[2]=B.area[a[0]],a[3]=0,a):a)).map(a=>'<div><span><b>'+E(a[0])+'</b><small>'+(a[2]?'من '+E(a[2])+(a[3]&&a[3]!=a[2]?' لـ '+E(a[3]):'')+' م²':'')+'</small></span><span class="av">'+E(a[1])+' متاح'+(a[4]?'<small><br>يبدأ من '+fmt(a[4])+'</small>':'')+'</span></div>').join('')+'</div><p class="sub" style="margin:10px 0 0;font-size:12.5px">المتاح بتاريخ '+E(R.d||'')+' – بيتغير كل يوم، اسأل على الوحدة قبل ما تعرضها.</p>'
  :'<div class="un">'+B.units.map(u=>'<div><span><b>'+E(u[0])+'</b><small>'+E(u[2])+'</small></span><span class="av" style="direction:ltr">'+E(u[1])+'</span></div>').join('')+'</div>')+
  '<div class="fin">✨ '+E(B.finish)+' <a href="'+B.links.fin+'" target="_blank" rel="noopener" style="margin-inline-start:auto;font-size:13px">المواصفات ←</a></div>';
 h+=sec('units','UNITS','الوحدات <span class="gold">المتاحة</span>','من استوديو لحد بنتهاوس – في 29 عمارة',unitsBody);
 h+=sec('sys','PAYMENT PLANS','أنظمة السداد <span class="gold">الرسمية</span>','',
  '<div class="sys">'+B.sys.map(s=>'<div class="sy"><div class="yr">'+(s.k==='cash'?'CASH':E(s.k)+'<small>سنين</small>')+'</div><div><b>'+E(s.t)+'</b><span class="h">'+E(s.h)+'</span><span>'+E(s.d)+'</span></div></div>').join('')+'</div><div class="dd">💡 '+E(B.dd)+'</div>');
 const C=B.com;
-h+=sec('com','YOUR COMMISSION','عمولتك <span class="gold">معانا</span>','',
- '<div class="com"><div style="font-size:15px;font-weight:800">بيع بالميرا = عمولة محترمة وسريعة</div><div class="row"><div><b>'+E(C.main)+'</b><span>'+E(C.mainT)+'</span></div><div><b>'+E(C.spot)+'</b><span>'+E(C.spotT)+'</span></div></div><p>'+E(C.note)+'</p></div>'+
+h+=sec('com','YOUR COMMISSION','عمولتك… <span class="gold">وده الجزء الحلو</span> 💰','',
+ '<div class="com"><div style="font-size:15px;font-weight:800">كل ديل تقفله في بالميرا = عمولة محترمة وبتتصرف بسرعة</div><div class="row"><div><b>'+E(C.main)+'</b><span>'+E(C.mainT)+'</span></div><div><b>'+E(C.spot)+'</b><span>'+E(C.spotT)+'</span></div></div><p>'+E(C.note)+'</p></div>'+
  '<h3 style="margin:22px 0 10px;font-size:17px">🤝 إزاي نشتغل سوا</h3><div class="st">'+B.steps.map(s=>'<div><em>'+s[0]+'</em><span><b>'+E(s[1])+'</b><span>'+E(s[2])+'</span></span></div>').join('')+'</div>');
+h+=sec('legal','PEACE OF MIND','اطمّن <span class="gold">قانونيًا</span> – وطمّن عميلك','كل سؤال قانوني عند البروكر… إجابته عندنا على الورق',
+ '<div class="lg">'+B.legal.map(l=>'<div><i>'+l[0]+'</i><span><b>'+E(l[1])+'</b><span>'+E(l[2])+'</span></span><em>✓</em></div>').join('')+'</div><h3 style="margin:18px 0 10px;font-size:17px">📜 رخص البناء – دوس وحمّل</h3><div class="docs">'+B.licenses.map(x=>'<a href="'+x[1]+'" target="_blank" rel="noopener">📜 رخصة '+E(x[0])+'</a>').join('')+'<a href="'+B.links.fin+'" target="_blank" rel="noopener" style="grid-column:1/-1">✨ ملحق مواصفات التشطيب</a></div>');
 h+=sec('faq','OBJECTIONS','العميل هيسألك… <span class="gold">وانت هترد</span>','',
  '<div class="faq">'+B.obj.map(o=>'<details><summary>'+E(o[0])+'</summary><p>'+E(o[1])+'</p></details>').join('')+'</div>'+
- '<h3 style="margin:22px 0 10px;font-size:17px">📎 ملفات تبعتها لعميلك</h3><div class="docs"><a href="'+B.links.lic+'" target="_blank" rel="noopener">📜 رخصة البناء</a><a href="'+B.links.fin+'" target="_blank" rel="noopener">✨ مواصفات التشطيب</a></div>'+
- '<div class="cta"><div class="av">'+E((rn||'P').trim().charAt(0))+'</div><h3>'+(rn?E(rn):'مستشار بالميرا')+'</h3><p>'+(rn?'مستشارك العقاري في بالميرا – موجود في أي وقت':'كلّم المستشار اللي بعتلك اللينك')+'</p>'+
+ 
+ '<div class="cta"><div class="av">'+E((rn||'P').trim().charAt(0))+'</div><h3>'+(rn?E(rn):'فريق مبيعات بالميرا')+'</h3><p>'+(rn?'فريق مبيعات بالميرا – كلّمني وأنا أبعتلك المتاح والبيمنت في دقايق':'كلّم اللي بعتلك اللينك')+'</p>'+
  (ph?'<div class="b2"><a class="btn w" href="https://wa.me/'+E(wa)+'" target="_blank" rel="noopener">💬 واتساب</a><a class="btn g" href="tel:'+E(ph)+'">📞 اتصل</a></div><div style="direction:ltr;margin-top:8px;color:var(--mut);font-weight:700">'+E(R.p)+'</div>':'')+'</div>');
 h+='<div class="foot"><img src="media/logo_pal_white.png" alt=""><img src="media/logo_ma_white.png" alt=""><br>Palmeira Residence – New Alamein • المعمرون العرب<br>المعلومات للتعريف بالمشروع والأسعار والأنظمة حسب المتاح وقت الحجز</div>';
 h+=(ph?'<div class="fab" id="fab"><a class="btn w" href="https://wa.me/'+E(wa)+'" target="_blank" rel="noopener">💬 واتساب '+E(rn.split(' ')[0])+'</a><a class="btn g" href="tel:'+E(ph)+'">📞 اتصل</a></div>':'');
