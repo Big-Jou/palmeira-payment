@@ -39,6 +39,9 @@ const css=document.createElement('style');css.textContent=`
 #bkSh h3{margin:0 0 4px}#bkSh p{margin:0 0 12px;font-size:13px;opacity:.8;line-height:1.7}
 #bkSh label{display:block;font-size:12px;font-weight:800;margin:8px 0 4px}#bkSh input{width:100%;box-sizing:border-box;border:1.5px solid var(--line,#e5dccb);border-radius:12px;padding:11px;font:inherit;font-size:15px;background:var(--bg,#fff);color:inherit}
 #bkSh .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#bkSh .bt button{border:0;border-radius:13px;padding:13px 8px;font:inherit;font-weight:800;cursor:pointer}
+#bkSh .lk{margin-top:10px;font-size:12px;direction:ltr;text-align:left;word-break:break-all;background:rgba(15,92,82,.07);border:1px dashed rgba(15,92,82,.35);border-radius:10px;padding:8px 10px;color:#0f5c52}
+#bkSh .bt a{display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:13px;padding:13px 8px;font-weight:800}
+#bkSh .dis{opacity:.45;pointer-events:none}#bkSh .sh{background:#17324d;color:#fff}
 #bkSh .wa{background:#25a35a;color:#fff;grid-column:1/-1;font-size:15px}#bkSh .cp{background:#0f5c52;color:#fff}#bkSh .pv{background:rgba(15,92,82,.1);color:#0f5c52}
 @media print{#bkOv,#bkSh{display:none!important}}`;
 document.head.appendChild(css);
@@ -50,19 +53,25 @@ function avail(){const out=[];try{const L=U.filter(u=>u.st==='Available'&&!(type
  TY.forEach(([t,f])=>{const a=L.filter(f);if(!a.length)return;const ar=a.map(u=>+u.ua||0),pr=a.map(u=>+u.price||0).filter(x=>x>0);out.push([t,a.length,Math.min(...ar),Math.max(...ar),pr.length?Math.min(...pr):0])})}catch(e){}return out}
 const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 function bLink(ph){const d=new Date(),R={n:rn(),p:ph||'',d:('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear(),a:avail()};
+ return location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'')+'b.html#r='+b64(JSON.stringify(R))}
 /* لينك قصير: بيتسجل على السيرفر (زي لينك العميل) → b.html?i=ID – ولو السيرفر مش متاح بيرجع اللينك الطويل */
 async function bShort(ph){const R={n:rn(),p:ph||'',d:new Date().toLocaleDateString('en-GB'),a:avail()},base=location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');
  try{if(window.lkReg&&window.lkNewId){const id=lkNewId();const ok=await lkReg(id,'عرض البروكر','بالميرا للبروكرز',b64(JSON.stringify(R)));if(ok)return base+'b.html?i='+id}}catch(e){}
  return bLink(ph)}
- return location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'')+'b.html#r='+b64(JSON.stringify(R))}
 function share(){const ph=LS(phK())||'';const o=document.createElement('div');o.id='bkSh';o.setAttribute('data-noi18n','');
- o.innerHTML='<div class="b"><h3>📤 ابعت عرض بالميرا للبروكر</h3><p>لينك فيه المطور والموقع والماستر بلان والوحدات المتاحة النهارده وأنظمة السداد والعمولة – وبيانات تواصلك علشان يكلمك.</p><label>رقمك (البروكر يكلمك منه)</label><input id="bkPh" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" value="'+E(ph)+'"><label>رقم البروكر (اختياري – علشان يفتح الشات على طول)</label><input id="bkTo" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"><div class="bt"><button type="button" class="wa">💬 ابعته واتساب</button><button type="button" class="cp">📋 انسخ الرسالة</button><button type="button" class="pv">👁️ شوفه زي البروكر</button></div></div>';
+ o.innerHTML='<div class="b"><h3>📤 ابعت عرض بالميرا للبروكر</h3><p>لينك فيه المطور والموقع والماستر بلان والوحدات المتاحة النهارده وأنظمة السداد والعمولة – وبيانات تواصلك علشان يكلمك. ولما يفتحه هيجيلك إشعار 🔔</p><label>رقمك (البروكر يكلمك منه)</label><input id="bkPh" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" value="'+E(ph)+'"><label>رقم البروكر (اختياري – علشان يفتح الشات على طول)</label><input id="bkTo" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"><div class="lk" id="bkLk">⏳ بيتعمل اللينك…</div><div class="bt"><a class="wa dis" id="bkWa" target="_blank" rel="noopener">💬 ابعته واتساب</a><button type="button" class="cp dis" id="bkCp">📋 انسخ الرسالة</button><a class="pv" id="bkPv" target="_blank" rel="noopener">👁️ شوفه زي البروكر</a>'+(navigator.share?'<button type="button" class="sh dis" id="bkSs">📤 مشاركة</button>':'')+'</div></div>';
  document.body.appendChild(o);o.onclick=e=>{if(e.target===o)o.remove()};
- let LK='',LKP=null;const getL=async()=>{const p=$('bkPh').value.trim();if(p)LS(phK(),p);if(LK&&LKP===p)return LK;LKP=p;LK=await bShort(p);return LK};setTimeout(()=>{getL().catch(()=>{})},60);$('bkPh').addEventListener('change',()=>{LK=''});
- const msg=async()=>{const p=$('bkPh').value.trim();const L=await getL();return 'أهلًا 👋\nده عرض مشروع *بالميرا ريزيدنس – العلمين الجديدة* من المعمرون العرب 🌴\nفيه كل حاجة: المطور، الموقع، الماستر بلان، الوحدات المتاحة النهارده، أنظمة السداد لحد 10 سنين، و*عمولتك '+BK.com.main+' + '+BK.com.spot+' On-Spot* 💰\n'+L};
- o.querySelector('.wa').onclick=async()=>{const to=String($('bkTo').value||'').replace(/[^\d]/g,''),n=to?(to.startsWith('0')?'2'+to:to):'';const w=window.open('','_blank');const t=await msg();if(w)w.location='https://wa.me/'+n+'?text='+encodeURIComponent(t);else location.href='https://wa.me/'+n+'?text='+encodeURIComponent(t);try{sendLog({event:'broker-link',note:n?'to '+n.slice(-4):''})}catch(e){}};
- o.querySelector('.cp').onclick=async()=>{const t=await msg();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{o.querySelector('.cp').textContent='✅ اتنسخت'}).catch(()=>{prompt('انسخ الرسالة',t)})};
- o.querySelector('.pv').onclick=()=>window.open(bLink($('bkPh').value.trim())+'&pv=1','_blank')}
+ let L='',busy=0;
+ const text=()=>'أهلًا 👋\nده عرض مشروع *بالميرا ريزيدنس – العلمين الجديدة* من المعمرون العرب 🌴\nفيه كل حاجة: المطور، الموقع، الماستر بلان، الوحدات المتاحة النهارده، أنظمة السداد لحد 10 سنين، و*عمولتك '+BK.com.main+' + '+BK.com.spot+' On-Spot* 💰\n'+L;
+ const paint=()=>{const ready=!!L;o.querySelectorAll('.bt .dis,.bt [data-r]').forEach(x=>{x.classList.toggle('dis',!ready);x.setAttribute('data-r','1')});
+  $('bkLk').textContent=L||'⏳ بيتعمل اللينك…';const to=String($('bkTo').value||'').replace(/[^\d]/g,''),n=to?(to.startsWith('0')?'2'+to:to):'';
+  if(ready)$('bkWa').href='https://wa.me/'+n+'?text='+encodeURIComponent(text());$('bkPv').href=bLink($('bkPh').value.trim())+'&pv=1'};
+ const build=async()=>{if(busy)return;busy=1;L='';paint();const p=$('bkPh').value.trim();if(p)LS(phK(),p);try{L=await bShort(p)}catch(e){L=bLink(p)}busy=0;paint()};
+ $('bkPh').addEventListener('change',build);$('bkTo').addEventListener('input',paint);
+ $('bkWa').addEventListener('click',e=>{if(!L){e.preventDefault();return}try{sendLog({event:'broker-link'})}catch(x){}});
+ $('bkCp').onclick=()=>{if(!L)return;const t=text();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('bkCp').textContent='✅ اتنسخت'}).catch(()=>{prompt('انسخ الرسالة',t)})};
+ if($('bkSs'))$('bkSs').onclick=()=>{if(!L)return;navigator.share({text:text()}).catch(()=>{})};
+ build()}
 function pdf(){const u='docs/broker-palmeira.pdf';try{sendLog({event:'broker-pdf'})}catch(e){}window.open(u,'_blank')}
 function open(){close();const B=window.BK;if(!B)return;const o=document.createElement('div');o.id='bkOv';o.setAttribute('data-noi18n','');const A=avail();
  const tot=A.reduce((s,a)=>s+a[1],0);
@@ -85,7 +94,7 @@ function open(){close();const B=window.BK;if(!B)return;const o=document.createEl
  document.body.appendChild(o);document.body.classList.add('acOpen');
  o.querySelector('.x').onclick=close;
  o.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
-  if(a==='share')share();else if(a==='pdf')pdf();else if(a==='av'){try{avOpen()}catch(e){}}else if(a==='inv'){close();try{invOpen()}catch(e){}}
+  if(a==='share')share();else if(a==='pdf')pdf();else if(a==='av'){close();try{avOpen()}catch(e){}}else if(a==='inv'){close();try{invOpen()}catch(e){}}
   else if(a==='cpp'){(navigator.clipboard?navigator.clipboard.writeText(B.pitch):Promise.reject()).then(()=>{b.textContent='✅ اتنسخ'}).catch(()=>{})}
   else if(a==='wap')window.open('https://wa.me/?text='+encodeURIComponent(B.pitch),'_blank')});
  try{sendLog({event:'broker-tab'})}catch(e){}}
