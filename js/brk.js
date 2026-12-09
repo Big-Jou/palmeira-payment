@@ -80,6 +80,7 @@ function open(){close();const B=window.BK;if(!B)return;const o=document.createEl
  '<div class="bkC"><h3>⚡ بالميرا في 30 ثانية</h3><div class="bkP">'+E(B.pitch)+'</div><div class="bkRow"><button type="button" data-a="cpp">📋 انسخ الكلام</button><button type="button" data-a="wap">💬 ابعته واتساب</button></div></div>'+
  '<div class="bkC"><h3>🏢 المتاح دلوقتي <small style="font-weight:600;font-size:12px;opacity:.7">('+tot+' وحدة)</small></h3>'+(A.length?'<table class="bkT"><tr><th>النوع</th><th>متاح</th><th>المساحة م²</th><th>يبدأ من</th></tr>'+A.map(a=>'<tr'+(/أرضي/.test(a[0])?' class="gd"':'')+'><td><b>'+E(a[0])+'</b></td><td>'+a[1]+'</td><td class="n">'+(B.area&&B.area[a[0]]?B.area[a[0]]:a[2]+(a[3]!==a[2]?' – '+a[3]:''))+'</td><td class="n">'+(a[4]?fmt(a[4]):'—')+'</td></tr>').join('')+'</table><p style="margin:10px 0 0;font-size:13px;font-weight:700;color:#2f7a3d">'+E(B.garden)+'</p>':'<p style="margin:0;opacity:.7">مفيش بيانات وحدات دلوقتي</p>')+'</div>'+
  '<div class="bkC"><h3>📊 بالأرقام</h3><div class="num">'+B.nums.map(n=>'<div><b>'+(+n[0]).toLocaleString('en-US')+'</b><span>'+E(n[1]?n[1]+' ':'')+E(n[2])+'</span></div>').join('')+'</div></div>'+
+ '<div class="bkC"><h3>🛰️ الموقع من فوق – اشرح المنطقة</h3><div id="bkAer"></div></div>'+
  '<div class="bkC"><h3>🗺️ الماستر بلان</h3><div class="bkMp" onclick="window.open(\'media/masterplan.jpg\',\'_blank\')">'+B.mp.map(p=>'<em style="left:'+p.x+'%;top:'+p.y+'%">'+p.n+'</em>').join('')+'</div><div class="bkMl">'+B.mp.map(p=>'<span><em>'+p.n+'</em>'+E(p.t)+'</span>').join('')+'</div></div>'+
  '<div class="bkC"><h3>💰 العمولة</h3><div class="com"><div><b>'+E(B.com.main)+'</b><span>'+E(B.com.mainT)+'</span></div><div><b>'+E(B.com.spot)+'</b><span>'+E(B.com.spotT)+'</span></div></div><p style="margin:10px 0 0;font-size:13px;opacity:.8">'+E(B.com.note)+'</p></div>'+
  det('🔥','ليه بالميرا أسهل ديل',B.why.map(w=>'<div class="li"><i>'+w[0]+'</i><div><b>'+E(w[1])+'</b><span>'+E(w[2])+'</span></div></div>').join(''))+
@@ -91,7 +92,7 @@ function open(){close();const B=window.BK;if(!B)return;const o=document.createEl
  det('🙋','العميل هيسأل… وانت ترد',B.obj.map(q=>'<div class="q"><b>'+E(q[0])+'</b>'+E(q[1])+'</div>').join(''))+
  det('🤝','إزاي نشتغل مع البروكر',B.steps.map(s=>'<div class="li"><i>'+s[0]+'</i><div><b>'+E(s[1])+'</b><span>'+E(s[2])+'</span></div></div>').join(''))+
  '</div>';
- document.body.appendChild(o);document.body.classList.add('acOpen');
+ document.body.appendChild(o);document.body.classList.add('acOpen');try{window.AER&&AER.mount(o.querySelector('#bkAer'))}catch(e){}
  o.querySelector('.x').onclick=close;
  o.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
   if(a==='share')share();else if(a==='pdf')pdf();else if(a==='av'){close();try{avOpen()}catch(e){}}else if(a==='inv'){close();try{invOpen()}catch(e){}}

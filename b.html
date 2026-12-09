@@ -178,6 +178,7 @@ h2{font-size:clamp(25px,6vw,38px);line-height:1.3;margin:6px 0 10px;font-weight:
 <div id="app"></div>
 <div class="cpd" id="cpd">✅ اتنسخ</div>
 <script src="js/bkdata.js?h=7c9649de"></script>
+<script src="js/aer.js?h=d531c466"></script>
 <script>
 (async function(){'use strict';
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -208,8 +209,8 @@ h+=sec('dev','THE DEVELOPER','المطور: <span class="gold">'+E(D.name)+'</sp
  '<div class="stats">'+D.stats.map(s=>'<div><b>'+E(s[0])+'</b><span>'+E(s[1])+'</span></div>').join('')+'</div>'+
  '<h3 style="margin:18px 0 10px;font-size:17px">🏗️ من أعمالنا</h3><div class="prj">'+D.projects.map(p=>'<figure>'+(p[2]?'<img loading="lazy" src="'+p[2]+'" alt="">':'<div class="ph">🏢</div>')+'<figcaption><b>'+E(p[0])+'</b>'+E(p[1])+'</figcaption></figure>').join('')+'</div>'+
  '<h3 style="margin:18px 0 10px;font-size:17px">🌐 شركات المجموعة</h3><div class="grp">'+D.group.map(g=>'<div>'+g[0]+'<b>'+E(g[1])+'</b>'+E(g[2])+'</div>').join('')+'</div>');
-h+=sec('loc','LOCATION','موقع <span class="gold">ضامن</span> الاستثمار','',
- '<div class="loc">'+B.loc.map(l=>'<div><i>'+l[0]+'</i><span><b>'+E(l[1])+'</b><span>'+E(l[2])+'</span></span></div>').join('')+'</div>'+
+h+=sec('loc','LOCATION','موقع <span class="gold">ضامن</span> الاستثمار','شوف المنطقة من فوق: الأكاديمية، المدينة التراثية، الأبراج الشاطئية والبحر – كلهم حوالينا',
+ '<div id="aerB" style="margin-bottom:14px"></div><div class="loc">'+B.loc.map(l=>'<div><i>'+l[0]+'</i><span><b>'+E(l[1])+'</b><span>'+E(l[2])+'</span></span></div>').join('')+'</div>'+
  '<div class="gal" style="margin-top:14px"><figure><img loading="lazy" src="media/c_aerial.jpg" alt=""><figcaption>بالميرا من فوق</figcaption></figure><figure><img loading="lazy" src="media/c_gateroad.jpg" alt=""><figcaption>المدخل</figcaption></figure><figure><img loading="lazy" src="media/c_night.jpg" alt=""><figcaption>بالليل</figcaption></figure></div>');
 const svg='<button class="zm" type="button" aria-label="كبّر الماستر بلان"></button>';
 h+=sec('mp','MASTER PLAN','الماستر بلان <span class="gold">نقطة نقطة</span>','الماستر بلان الحقيقي للمشروع – دوس على أي رقم وشوف إيه اللي فيه',
@@ -238,7 +239,7 @@ h+=sec('faq','OBJECTIONS','العميل هيسألك… <span class="gold">وا�
  (ph?'<div class="b2"><a class="btn w" href="https://wa.me/'+E(wa)+'" target="_blank" rel="noopener">💬 واتساب</a><a class="btn g" href="tel:'+E(ph)+'">📞 اتصل</a></div><div style="direction:ltr;margin-top:8px;color:var(--mut);font-weight:700">'+E(R.p)+'</div>':'')+'</div>');
 h+='<div class="foot"><img src="media/logo_pal_white.png" alt=""><img src="media/logo_ma_white.png" alt=""><br>Palmeira Residence – New Alamein • المعمرون العرب<br>المعلومات للتعريف بالمشروع والأسعار والأنظمة حسب المتاح وقت الحجز</div>';
 h+=(ph?'<div class="fab" id="fab"><a class="btn w" href="https://wa.me/'+E(wa)+'" target="_blank" rel="noopener">💬 واتساب '+E(rn.split(' ')[0])+'</a><a class="btn g" href="tel:'+E(ph)+'">📞 اتصل</a></div>':'');
-$('#app').innerHTML=h;
+$('#app').innerHTML=h;try{window.AER&&AER.mount(document.getElementById('aerB'))}catch(e){}
 /* reveal + counters */
 const cnt=el=>{const t=+el.dataset.n,sm=el.querySelector('small').outerHTML,dec=String(t).includes('.')?1:0,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1400),v=t*(1-Math.pow(1-k,3));el.innerHTML=(dec?v.toFixed(1):Math.round(v).toLocaleString('en-US'))+sm;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(cnt);io.unobserve(e.target)}),{threshold:.12});
