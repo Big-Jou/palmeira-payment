@@ -84,8 +84,8 @@ function account(){let o=document.getElementById('acOv');if(o)o.remove();o=docum
   '<div class="acC" style="margin-top:12px"><div class="acLv"><span>'+L[0]+' '+L[1]+'</span><div class="bar"><i style="width:'+pct+'%"></i></div><span>'+(nx?nx[0]+' '+nx[1]:'🏆')+'</span></div><small style="color:var(--mut,#6a7a75)">'+(nx?'فاضلك '+(nx[2]-xp).toLocaleString('en-US')+' نقطة توصل '+nx[1]:'وصلت لأعلى مستوى 💎')+'</small></div>')+
   '<h4>📊 شغلك في شهر '+E(mon)+'</h4><div class="acC"><div class="acG"><div><b>'+(st.plan||0)+'</b><small>بيمنت</small></div><div><b>'+(st.print||0)+'</b><small>طباعة / PDF</small></div><div><b>'+(st.ad_image||0)+'</b><small>صورة إعلانية</small></div><div><b>'+(st.avail_image||0)+'</b><small>صورة متاح</small></div><div><b>'+(st.compare||0)+'</b><small>مقارنة</small></div><div><b>'+(st.followup||0)+'</b><small>متابعة جديدة</small></div></div><small style="display:block;margin-top:8px;color:var(--mut,#6a7a75)">بيتحسب من الجهاز ده من أول النهارده.</small></div>'+
   '<h4>🕘 آخر بيمنتات عملتها</h4><div class="acC">'+(rec.length?rec.map((x,i)=>'<div class="acL"><div><b>'+E(x.unit||'')+'</b><small>'+E(x.sys||'')+(x.name?' • '+E(x.name):'')+'</small></div><button type="button" data-r="'+i+'">↩ افتح</button></div>').join(''):'<small>لسه مفيش بيمنتات على الجهاز ده.</small>')+'</div>'+
-  '<h4>⚙️ الإعدادات</h4><div class="acC"><small>الشكل</small><div class="acRow">'+[['light','☀️ فاتح'],['dark','🌙 غامق'],['fun','🎨 ملوّن']].map(t=>'<button type="button" data-t="'+t[0]+'"'+(th===t[0]?' class="on"':'')+'>'+t[1]+'</button>').join('')+'</div>'+
-  '<small>اللغة</small><div class="acRow"><button type="button" data-l="ar"'+((window.LANG||'ar')==='ar'?' class="on"':'')+'>عربي</button><button type="button" data-l="en"'+(window.LANG==='en'?' class="on"':'')+'>English</button></div>'+
+  '<h4>⚙️ الإعدادات</h4><div class="acC"><small>الشكل</small><div class="acRow">'+[['light','☀️ فاتح'],['dark','🌙 غامق']].map(t=>'<button type="button" data-t="'+t[0]+'"'+(th===t[0]?' class="on"':'')+'>'+t[1]+'</button>').join('')+'</div>'+
+  '<small>النسخة</small><div class="acRow"><button type="button" id="acUpd" data-noi18n style="background:#0f5c52;color:#fff;border-color:#0f5c52">🔄 تحديث لآخر نسخة • '+E(window.ppVerName?ppVerName():'')+'</button></div>'+
   '<div class="acRow"><button type="button" id="acSnd">'+(typeof SND!=='undefined'&&SND?'🔊 الصوت شغال':'🔇 الصوت مقفول')+'</button><button type="button" id="acGame">🕹️ مغامرة</button></div>'+
   '<div class="acRow"><button type="button" id="acFu" style="background:#7a4b00;color:#fff;border-color:#7a4b00">🔔 متابعاتي</button><button type="button" id="acKp" style="background:#0f4f45;color:#fff;border-color:#0f4f45">📊 تقرير الشغل</button><button type="button" id="acRf" style="background:#17324d;color:#fff;border-color:#17324d">🧾 طلب استرداد</button></div>'+'<div class="acRow"><button type="button" id="acTour">❓ شرح البرنامج</button><button type="button" id="acSurp">🎁 مفاجأة</button></div>'+
   '<div class="acRow"><button type="button" id="acInst" class="pwaChip" style="background:#0f5c52;color:#fff;border-color:#0f5c52">📲 ثبّت التطبيق</button>'+(noMis()?'':'<button type="button" id="acNot">🔔 التذكيرات</button>')+'</div></div>'+
@@ -105,7 +105,7 @@ function account(){let o=document.getElementById('acOv');if(o)o.remove();o=docum
  const nb=q('#acNot');if(nb)nb.onclick=()=>{o.remove();setTab('home');try{dmOpen()}catch(e){}};
  q('#acRf').onclick=()=>{try{refundOpen()}catch(e){}};
  q('#acKp').onclick=()=>{try{kpiOpen()}catch(e){}};
- {const f=q('#acFu');if(f)f.onclick=()=>{o.remove();document.body.classList.remove('acOpen');try{fuList()}catch(e){}}};
+ {const u=q('#acUpd');if(u)u.onclick=()=>{try{ppUpdate(u)}catch(e){location.reload()}}};{const f=q('#acFu');if(f)f.onclick=()=>{o.remove();document.body.classList.remove('acOpen');try{fuList()}catch(e){}}};
  q('#acOut').onclick=()=>{try{logout()}catch(e){}};
  setTab('me')}
 window.acOpen=account;

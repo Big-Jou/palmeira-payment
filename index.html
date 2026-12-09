@@ -388,7 +388,7 @@ body.m-winter{--mdEmo:"☕"}body.m-isra{--mdEmo:"✨"}body.m-ramadan{--mdEmo:"�
 <div class="w-sign"><span id="wSignTxt">مع تحيات</span> <img class="signLogo" data-logo="jora" alt="JORA"></div>
 <button class="btn" id="wGo" type="button">ابدأ</button>
 <div class="w-bar"><i></i></div>
-<div class="wlang"><button type="button" data-l="ar" onclick="setLang('ar')">عربي</button><button type="button" data-l="en" onclick="setLang('en')">EN</button></div></div></div>
+</div></div>
 <div id="lock" class="welcome hide" style="z-index:200;cursor:default"><div class="w-card">
 <div class="w-rule"></div><p class="w-msg">إنت كتير الهزار ومش هتقدر تستكمل.<br>أو اكتب «أنا آسف» وكمّل، ومتلعبش في حاجة متخصكش.</p>
 <div id="lockMain"><div style="max-width:320px;margin:0 auto"><input type="text" id="lockIn" placeholder="اكتب: أنا آسف" onkeydown="if(event.key==='Enter')lockTry()" autocomplete="off"></div>
@@ -396,7 +396,7 @@ body.m-winter{--mdEmo:"☕"}body.m-isra{--mdEmo:"✨"}body.m-ramadan{--mdEmo:"�
 <div class="hint" id="lockErr" style="text-align:center"></div>
 <div style="margin-top:22px"><button class="btn ego" id="egoBtn" type="button" onclick="egoClick()">لو الـ EGO عندك عالي ومش عاوز تعتذر، دوس هنا</button></div></div>
 <div id="egoMsg" style="display:none"><p class="w-msg" style="font-size:clamp(20px,4.5vw,28px)">طز فيك، تواضع شوية وبطل لعب، يلا بقى عيد البرنامج من جديد</p><button class="btn" type="button" onclick="location.reload()">ابدأ البرنامج من جديد</button></div></div></div>
-<div class="theme" id="themeBar"><button data-t="light" onclick="setTheme('light')">Light</button><button data-t="dark" onclick="setTheme('dark')">Dark</button><button data-t="fun" onclick="setTheme('fun')">Vibrant</button><span class="tsep"></span><button id="sndBtn" onclick="sndToggle()"></button><span class="volctl"></span><span class="tsep"></span><button data-l="ar" onclick="setLang('ar')">عربي</button><button data-l="en" onclick="setLang('en')">EN</button><button type="button" class="pwaChip" id="pwaBtn2" data-noi18n onclick="window.pwaInstall?pwaInstall():0">📲 تثبيت</button></div>
+<div class="theme" id="themeBar"><button data-t="light" onclick="setTheme('light')">Light</button><button data-t="dark" onclick="setTheme('dark')">Dark</button><span class="tsep"></span><button id="sndBtn" onclick="sndToggle()"></button><span class="volctl"></span><span class="tsep"></span><button type="button" id="updBtn" class="updBtn" data-noi18n onclick="window.ppUpdate&&ppUpdate(this)">🔄 تحديث • <span class="vName"></span></button><button type="button" class="pwaChip" id="pwaBtn2" data-noi18n onclick="window.pwaInstall?pwaInstall():0">📲 تثبيت</button></div>
 <div id="loginOv" class="welcome hide" style="z-index:180;cursor:default"><div class="w-card" style="max-width:420px;width:100%">
 <div class="w-logos"><img class="logo" data-logo="pal" alt=""><img class="logo" data-logo="mo" alt=""></div><div class="w-rule"></div>
 <p class="w-msg" style="font-size:24px;margin-bottom:14px">تسجيل الدخول</p>
@@ -603,7 +603,7 @@ body.m-winter{--mdEmo:"☕"}body.m-isra{--mdEmo:"✨"}body.m-ramadan{--mdEmo:"�
 </div>
 
 <script src="data/logos.72a66f2b.js"></script>
-<script src="js/core.js?h=83b9e7b3"></script>
+<script src="js/core.js?h=932c12ec"></script>
 <script>
 const OFFER_URL='media/offer.daad0847.html';
 function planBlob(u){const base=drawBase(u);if(!base)return Promise.reject(new Error('nodraw'));
@@ -747,7 +747,7 @@ var ALL=[
 [par('bCopyBtn'),'التالي والسابق والنسخ','«التالي» يولّد رسالة جديدة، و«السابق» يرجّعك للي فاتت، و«نسخ» ينسخها جاهزة للإرسال. وتحتها اقتراح الصورة اللي تبعتها معاها.',open('bBody','bToggle'),q('#bPanel')],
 [q('#admPanel h2'),'لوحة التحكم (للأونر)','بتظهر للأونر بس: كل بيمنت بيتعمل بيتسجل باسم الموظف، وتقدر تفلتر بالموظف وتصدّر CSV.',null,null,vis('admPanel')],
 [q('#guidePanel h2'),'إرشاد الاستخدام','الشرح المكتوب بالتفصيل لكل حاجة، تفتحه وتقراه في أي وقت.',open('guideBody','guideToggle'),q('#guidePanel')],
-[q('#themeBar'),'الشكل والصوت واللغة','اختار Light أو Dark أو Vibrant، وشغّل أو اقفل الصوت، وبدّل اللغة بين عربي وEN.',null,null,vis('themeBar')],
+[q('#themeBar'),'الشكل والصوت والتحديث','اختار Light أو Dark، وشغّل أو اقفل الصوت، ودوس «🔄 تحديث» علشان تجيب آخر نسخة – وجنبه اسم النسخة اللي عندك.',null,null,vis('themeBar')],
 [q('#surpBtn'),'وفي مفاجآت 🎁','زرار «مفاجأة» بيطلع لك حاجة حلوة.'],
 [q('#tourHelp'),'خلصنا 🎉','أي وقت تحتاج الشرح ده تاني دوس على علامة «؟». يلا نبدأ!']
 ];
@@ -1501,7 +1501,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 </script>
 <script src="js/docs.js?h=4aacf2f2"></script>
-<script src="js/shell.js?h=9d7a101b"></script>
+<script src="js/shell.js?h=429ed046"></script>
 <script>
 /* ===== PMB:pw – 👁️ إظهار الباسورد ===== */
 (function(){
@@ -1560,9 +1560,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media (max-width:520px){#verBan{grid-template-columns:auto 1fr auto;gap:10px 12px;padding:13px}#verBan .vbGo{grid-column:1/-1;grid-row:2;width:100%;padding:12px}#verBan .vbIc{width:46px;height:46px}}
 @media print{#verBan{display:none!important}}
 @media (prefers-reduced-motion:reduce){#verBan,#verBan .vbGo::after,#verBan .vbIc i{transition:none;animation:none}}
+#themeBar .updBtn{background:#0f5c52!important;color:#fff!important;font-weight:800}
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
-<script>(function(){var V="20261209-032730";if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
+<script>(function(){function vName(v){var m=String(v||"").match(/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})/);return m?"نسخة "+(+m[3])+"/"+(+m[2])+" – "+m[4]+":"+m[5]:String(v||"")}
+var V="20261209-033147";window.PP_VER=V;window.ppVerName=function(){return vName(V)};
+function paintV(){[].forEach.call(document.querySelectorAll(".vName"),function(e){e.textContent=vName(V)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paintV);else paintV();setTimeout(paintV,1500);
+/* زرار «تحديث»: بيمسح النسخة المحفوظة على الجهاز ويجيب آخر نسخة من الموقع على طول */
+window.ppUpdate=function(btn){if(btn){btn.disabled=true;btn.innerHTML="⏳ جاري التحديث…"}
+ var done=function(){try{sessionStorage.setItem("pp-upd","1")}catch(e){}var u=location.href.replace(/[?#].*$/,"");location.replace(u+"?u="+Date.now()+location.hash)};
+ var p=[];try{if(window.caches&&caches.keys)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}
+ try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}
+ var t=setTimeout(done,4000);Promise.all(p).catch(function(){}).then(function(){clearTimeout(t);done()})};
+if(!/^https?:/.test(location.protocol))return;var B=document.getElementById("verBan"),NEW=false,LAST=Date.now(),HID=0,W=null;
 ["pointerdown","keydown","input","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},true)});
 function sn(){try{return +sessionStorage.getItem("vb-snooze")||0}catch(e){return 0}}
 var TGT="";function tried(){try{return sessionStorage.getItem("pp-upd-to")===TGT}catch(e){return false}}
@@ -1581,7 +1591,7 @@ B.querySelector(".vbX").onclick=function(){B.classList.remove("on");try{sessionS
 function chk(){fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){NEW=true;TGT=t;tryApply()}}).catch(function(){})}
 setTimeout(chk,8000);setInterval(chk,120000);
 document.addEventListener("visibilitychange",function(){if(document.hidden){HID=Date.now();if(NEW)tryApply();else chk()}else{if(HID&&Date.now()-HID>60000)LAST=0;chk()}});
-try{if(sessionStorage.getItem("pp-upd")){sessionStorage.removeItem("pp-upd");var t=document.createElement("div");t.setAttribute("data-noi18n","");t.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);z-index:9999;background:linear-gradient(135deg,#0a3a32,#0f5c52);color:#fff;border:1px solid rgba(217,189,128,.6);border-radius:14px;padding:9px 16px;font:700 14px Cairo,Tahoma,sans-serif;box-shadow:0 16px 36px -14px rgba(0,0,0,.6);direction:rtl;transition:opacity .5s";t.textContent="✨ البرنامج اتحدث لآخر نسخة";document.body.appendChild(t);setTimeout(function(){t.style.opacity="0";setTimeout(function(){t.remove()},600)},3200)}}catch(e){}})();</script>
+try{if(/[?&]u=\d+/.test(location.search))history.replaceState(null,"",location.pathname+location.search.replace(/[?&]u=\d+/,"").replace(/^&/,"?")+location.hash)}catch(e){}try{if(sessionStorage.getItem("pp-upd")){sessionStorage.removeItem("pp-upd");var t=document.createElement("div");t.setAttribute("data-noi18n","");t.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);z-index:9999;background:linear-gradient(135deg,#0a3a32,#0f5c52);color:#fff;border:1px solid rgba(217,189,128,.6);border-radius:14px;padding:9px 16px;font:700 14px Cairo,Tahoma,sans-serif;box-shadow:0 16px 36px -14px rgba(0,0,0,.6);direction:rtl;transition:opacity .5s";t.textContent="✨ البرنامج اتحدث لآخر نسخة • "+vName(V);document.body.appendChild(t);setTimeout(function(){t.style.opacity="0";setTimeout(function(){t.remove()},600)},3200)}}catch(e){}})();</script>
 <style>#wnOv{position:fixed;inset:0;z-index:9000;background:rgba(6,24,20,.62);display:flex;align-items:center;justify-content:center;padding:16px;animation:wnF .3s both}@keyframes wnF{from{opacity:0}}#wnOv .wnB{background:#fffdf8;color:#14302b;border-radius:20px;max-width:520px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 30px 70px -20px rgba(0,0,0,.55);border:1px solid #d9bd80;animation:pop .45s both}#wnOv .wnH{background:linear-gradient(135deg,#0b3d35,#0f5c52);color:#fff;padding:20px 22px 16px;border-radius:20px 20px 0 0;position:relative}#wnOv .wnH:after{content:"";position:absolute;left:22px;right:22px;bottom:0;height:2px;background:#d9bd80}#wnOv .wnH b{display:block;font-size:20px}#wnOv .wnH small{color:#e9cf8e;font-weight:600}#wnOv ul{list-style:none;margin:0;padding:14px 20px 6px}#wnOv li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed #e4d7b4;font-size:14.5px;line-height:1.75}#wnOv li:last-child{border-bottom:0}#wnOv li i{flex:none;width:24px;height:24px;border-radius:50%;background:#0f5c52;color:#e9cf8e;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:3px}#wnOv .wnF{padding:8px 20px 18px;text-align:center}#wnOv .wnF button{border:0;border-radius:12px;padding:11px 28px;font:inherit;font-weight:800;background:#0f5c52;color:#fff;cursor:pointer;font-size:15px}@media print{#wnOv{display:none!important}}</style>
 <script>(function(){var WN={"id": "2026-11-28h", "date": "28/11/2026", "items": [{"who": "all", "t": "🎯 جديد: «مهام النهارده» زي دولينجو! كل يوم البرنامج بيجهزلك 3 مهام: ستوري بوحدة وتصميم مختارين ليك، رسالة تنشيط جاهزة للبروكرز، ومتابعات عملائك. كل مهمة ليها نقاط، والعداد 🔥 بيزيد كل يوم بتشتغل فيه (والجمعة مش بتكسره)."}, {"who": "all", "t": "🔔 فعّل التذكيرات من شاشة المهام علشان البرنامج يفكرك الساعة 11 الصبح و2 الضهر و7 بالليل لو فيه مهمة لسه. ولما تدوس على التذكير بتفتحلك المهمة جاهزة."}, {"who": "all", "t": "⚖️ المقارنة بقت بالضغط على الوحدات من غير كتابة كود – ومن شيت الوحدات المتاحة تقدر تدوس «قارنها بوحدات تانية»."}]},K="pp-wn-seen";try{if(localStorage.getItem(K)===WN.id)return}catch(e){return}
 function ok(w){try{if(w==="all")return true;if(w==="owner")return typeof isOwner==="function"&&isOwner();if(w==="pol")return typeof polAllowed==="function"&&polAllowed();if(w==="full")return typeof fullOK==="function"&&fullOK()}catch(e){}return false}

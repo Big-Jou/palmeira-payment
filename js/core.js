@@ -1,9 +1,9 @@
-window.LANG=(function(){try{return localStorage.getItem('pp-lang')||'ar'}catch(e){return'ar'}})();
+window.LANG='ar';try{localStorage.setItem('pp-lang','ar')}catch(e){}
 
 function curTheme(){return document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
 function paintTheme(){document.querySelectorAll('#themeBar [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===curTheme()))}
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('pp-theme',t)}catch(e){}paintTheme()}
-try{const t=localStorage.getItem('pp-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+try{let t=localStorage.getItem('pp-theme');if(t==='fun'){t='light';localStorage.setItem('pp-theme',t)}if(t)document.documentElement.dataset.theme=t}catch(e){}
 paintTheme();
 let VOL=3;try{const v=+localStorage.getItem('pp-vol');if(v>=1&&v<=5)VOL=v}catch(e){}
 const VM=[.3,.65,1,1.5,2.2],VS=[.2,.4,.6,.8,1];
