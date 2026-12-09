@@ -172,6 +172,7 @@ h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transpare
 <body>
 <div id="app"></div>
 <script src="js/bkdata.js?h=7c9649de"></script>
+<script src="js/aer.js?h=3ff0dbb0"></script>
 <div id="zoom"><img alt=""></div>
 <script>
 /* PMB:cons – صور الإنشاءات (نوفمبر 2026) */
@@ -227,6 +228,7 @@ async function main(){
  h2+='<h2>🎬 بالميرا 3D</h2><p class="mpS">جولة كاملة في المشروع – دوس تشغيل وشوف</p><div class="v3d reveal"><video controls playsinline preload="none" poster="media/v3d_poster.jpg" src="media/palmeira3d.mp4"></video></div>';
  const B=window.BK;if(B&&B.mp){
   h2+='<h2>🗺️ الماستر بلان</h2><p class="mpS">الماستر بلان الحقيقي لبالميرا – دوس على أي رقم وشوف فيه إيه</p><div class="reveal"><div class="mp" id="mpB"><button class="zm" type="button" aria-label="كبّر الماستر بلان"></button>'+B.mp.map(p=>'<button class="hs" type="button" data-i="'+(p.n-1)+'" style="left:'+p.x+'%;top:'+p.y+'%">'+p.n+'</button>').join('')+'<div class="mpNote">🔍 دوس على الخريطة تكبّرها</div></div><div class="mpCard" id="mpC"></div><div class="mpList">'+B.mp.map((p,i)=>'<button type="button" data-i="'+i+'"><em>'+p.n+'</em>'+p.ic+' '+E(p.t)+'</button>').join('')+'</div></div>';
+  h2+='<h2>🛰️ الموقع من فوق</h2><p class="mpS">دوس على أي نقطة وشوف إيه اللي حوالين المشروع</p><div id="aerP" class="reveal" style="color:#14302b"></div>';
   if(B.loc)h2+='<h2>📍 الموقع</h2><div class="pk reveal">'+B.loc.map(l=>'<div><i>'+l[0]+'</i><span><b>'+E(l[1])+'</b><span>'+E(l[2])+'</span></span></div>').join('')+'</div>';
   const X=[['📜','مرخص بالكامل من جهاز العلمين','وتقدر تطلب صور الرخص من مستشارك'],['🏗️','الإنشاءات شغالة يوميًا','للتسليم في الميعاد – وصور الموقع تحت 👇'],['🏝️','شاطئ لملاك بالميرا','جاري التعاقد على شاطئ والانتفاع بيه للملاك'],['🔑','شركة مسؤولة عن الإيجارات','انت تستثمر وهي تأجّر وتدير'],['✨','تشطيب كامل Ultra Super Lux','تستلم وحدتك جاهزة']];
   const dv=B.dev&&B.dev.stats||[];
@@ -238,6 +240,7 @@ async function main(){
  h2+='<div class="foot"><img src="media/logo_pal_green.png" alt=""><img src="media/logo_ma_green.png" alt=""><br>'+(D.dt?'عرض بتاريخ '+E(D.dt)+' · ':'')+'الأسعار والأنظمة حسب المتاح وقت الحجز ومحتاجة تأكيد من المستشار العقاري</div></main>';
  app.innerHTML=h2;show(SI);document.querySelectorAll('.sysT button').forEach(b=>b.onclick=()=>{show(+b.dataset.i);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})});
 
+ try{window.AER&&AER.mount(document.getElementById('aerP'))}catch(e){}
  if(window.BK&&$('#mpB')){const M=BK.mp,mpSel=i=>{const p=M[i];document.querySelectorAll('.hs,.mpList button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));$('#mpC').innerHTML='<i>'+p.ic+'</i><div><b>'+p.n+'. '+E(p.t)+'</b><span>'+E(p.d)+'</span></div>'};
   let auto=setInterval(()=>{const on=document.querySelector('.hs.on');mpSel(((on?+on.dataset.i:0)+1)%M.length)},3500),stop=()=>clearInterval(auto);
   document.querySelectorAll('.hs,.mpList button').forEach(b=>b.onclick=e=>{e.stopPropagation();stop();mpSel(+b.dataset.i)});
