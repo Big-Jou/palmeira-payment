@@ -22,7 +22,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;l
   /* لو فيه نسخة محفوظة بتفتح فورًا، والنسخة الجديدة بتتحمل في الخلفية وتتحفظ كاملة، وبعدين الصفحة تتحدث لوحدها في ثانية */
   if(old){e.waitUntil(refresh(false));return old}
   try{const res=await fetch(path,{cache:'no-cache',credentials:'same-origin'});if(res&&res.ok)c.put(self.registration.scope,res.clone()).catch(()=>{});return res}catch(x){return Response.error()}})());return}
- if(path.startsWith(self.registration.scope+'media/')||path.startsWith(self.registration.scope+'renders/')||path.startsWith(self.registration.scope+'data/')||path.startsWith(self.registration.scope+'js/')){e.respondWith((async()=>{const c=await caches.open(IMG),hit=await c.match(r);const net=fetch(r).then(res=>{if(res&&res.ok)c.put(r,res.clone()).catch(()=>{});return res}).catch(()=>hit||Response.error());return hit||net})())}
+ if(!/\.mp4$/i.test(path)&&(path.startsWith(self.registration.scope+'media/')||path.startsWith(self.registration.scope+'renders/')||path.startsWith(self.registration.scope+'data/')||path.startsWith(self.registration.scope+'js/'))){e.respondWith((async()=>{const c=await caches.open(IMG),hit=await c.match(r);const net=fetch(r).then(res=>{if(res&&res.ok)c.put(r,res.clone()).catch(()=>{});return res}).catch(()=>hit||Response.error());return hit||net})())}
 });
 
 /* 🎯 تذكيرات المهام اليومية: الضغط على الإشعار بيفتح المهمة، وتذكير في الخلفية (Periodic Sync على أندرويد) و Push لو اتفعّل سيرفر */

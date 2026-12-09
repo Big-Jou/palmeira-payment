@@ -14,7 +14,7 @@ const PTS=[
 const WHY=['🎓 طلب إيجار طول السنة','🛣️ على C4 مباشرة','🌊 1.7 كم من البحر','🏛️ قدام المدينة التراثية','📈 منطقة بتكبر وسعرها بيعلى'];
 const CSS=`
 .aer{--ag:#e9cf8e;font-family:inherit}
-.aer .aW{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1200/708;background:#0d4a41 url(media/aerial.jpg) center/cover;box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
+.aer .aW{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1200/708;background:#0d4a41 url(media/aerial2.jpg) center/cover;box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
 .aer svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .aer svg path{fill:none;stroke:#ffd76a;stroke-width:3.5;vector-effect:non-scaling-stroke;stroke-dasharray:9 7;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(0,0,0,.9));animation:aD 1s linear infinite}
 @keyframes aD{to{stroke-dashoffset:-32}}
@@ -22,6 +22,7 @@ const CSS=`
 @media(min-width:640px){.aer .ap{width:38px;height:38px;font-size:18px}}
 .aer .ap:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--ag);animation:aP 2s infinite}
 @keyframes aP{to{transform:scale(1.8);opacity:0}}
+.aer .aMe{position:absolute;transform:translate(-50%,0);margin-top:22px;z-index:2;background:#e53935;color:#fff;font-size:11.5px;font-weight:900;padding:2px 9px;border-radius:99px;box-shadow:0 3px 8px rgba(0,0,0,.5);pointer-events:none;white-space:nowrap}
 .aer .ap.me{background:#e53935;border-color:#fff;width:34px;height:34px}.aer .ap.me:after{border-color:#ff5a52}
 .aer .ap.on{background:#fff;transform:translate(-50%,-50%) scale(1.25);z-index:3}
 .aer .aT{position:absolute;bottom:8px;left:8px;z-index:2;background:rgba(6,42,37,.82);color:#fff;font-size:12px;font-weight:800;padding:5px 11px;border-radius:99px;pointer-events:none}
@@ -38,7 +39,7 @@ function css(){if(document.getElementById('aerCss'))return;const s=document.crea
 function mount(el){if(!el)return;css();
  el.classList.add('aer');
  el.innerHTML='<div class="aW"><div class="aT">👆 دوس على أي نقطة</div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d=""/></svg>'+
-  PTS.map((p,i)=>'<button type="button" class="ap'+(p.me?' me':'')+'" data-i="'+i+'" style="left:'+p.x+'%;top:'+p.y+'%" aria-label="'+p.t+'">'+p.ic+'</button>').join('')+'</div>'+
+  PTS.map((p,i)=>'<button type="button" class="ap'+(p.me?' me':'')+'" data-i="'+i+'" style="left:'+p.x+'%;top:'+p.y+'%" aria-label="'+p.t+'">'+p.ic+'</button>').join('')+'<span class="aMe" style="left:'+P.x+'%;top:'+P.y+'%">بالميرا</span></div>'+
   '<div class="aC"></div><div class="aL">'+PTS.map((p,i)=>'<button type="button" data-i="'+i+'">'+p.ic+' '+p.t.split(' للعلوم')[0]+'</button>').join('')+'</div>'+
   '<div class="aY">'+WHY.map(w=>'<span>'+w+'</span>').join('')+'</div>';
  const path=el.querySelector('path'),card=el.querySelector('.aC');

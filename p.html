@@ -136,6 +136,9 @@ h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transpare
 #whoG .we{min-height:18px;font-size:12.5px;color:#b3261e;font-weight:700;text-align:right;margin-top:5px}
 #whoG button{width:100%;border:0;border-radius:14px;padding:14px;margin-top:6px;font:inherit;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--em2),var(--em));cursor:pointer;box-shadow:0 12px 24px -12px rgba(11,74,66,.9)}
 #whoG small{display:block;margin-top:12px;font-size:11.5px;color:var(--mut)}
+/* 3d video */
+.v3d{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 18px 36px -22px rgba(6,40,35,.8)}
+.v3d video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
 /* PMB:mp – اعرف المشروع */
 .mpS{font-size:13.5px;color:var(--mut);margin:-4px 0 10px}
 .mp{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1600/969;background:#0d4a41 url(media/masterplan.jpg) center/cover;box-shadow:0 18px 36px -22px rgba(6,40,35,.8)}
@@ -221,6 +224,7 @@ async function main(){
  if(img)h2+='<h2>📐 رسمة الوحدة</h2><div class="plan reveal"><img src="'+img+'" alt="رسمة الوحدة" id="planImg"><p class="hint">اضغط على الرسمة تكبّرها</p></div>';
  h2+='<h2 id="plH">💳 '+(D.s.length>1?'أنظمة السداد':'خطة السداد')+'</h2>'+(D.s.length>1?'<p class="hint" style="margin:-4px 0 8px">اختار النظام اللي يناسبك 👇</p><div class="sysT">'+D.s.map((x,i)=>'<button type="button" data-i="'+i+'">'+E(x.nm||('نظام '+(i+1)))+'</button>').join('')+'</div><div id="kp2"></div>':'')+'<div id="calc"></div><div class="paperWrap reveal" id="pw"></div>';
 /* PMB:mp – الماستر بلان والمشروع (من bkdata، من غير أي حاجة بروكر) */
+ h2+='<h2>🎬 بالميرا 3D</h2><p class="mpS">جولة كاملة في المشروع – دوس تشغيل وشوف</p><div class="v3d reveal"><video controls playsinline preload="none" poster="media/v3d_poster.jpg" src="media/palmeira3d.mp4"></video></div>';
  const B=window.BK;if(B&&B.mp){
   h2+='<h2>🗺️ الماستر بلان</h2><p class="mpS">الماستر بلان الحقيقي لبالميرا – دوس على أي رقم وشوف فيه إيه</p><div class="reveal"><div class="mp" id="mpB"><button class="zm" type="button" aria-label="كبّر الماستر بلان"></button>'+B.mp.map(p=>'<button class="hs" type="button" data-i="'+(p.n-1)+'" style="left:'+p.x+'%;top:'+p.y+'%">'+p.n+'</button>').join('')+'<div class="mpNote">🔍 دوس على الخريطة تكبّرها</div></div><div class="mpCard" id="mpC"></div><div class="mpList">'+B.mp.map((p,i)=>'<button type="button" data-i="'+i+'"><em>'+p.n+'</em>'+p.ic+' '+E(p.t)+'</button>').join('')+'</div></div>';
   if(B.loc)h2+='<h2>📍 الموقع</h2><div class="pk reveal">'+B.loc.map(l=>'<div><i>'+l[0]+'</i><span><b>'+E(l[1])+'</b><span>'+E(l[2])+'</span></span></div>').join('')+'</div>';

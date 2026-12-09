@@ -92,6 +92,9 @@ h2{font-size:clamp(25px,6vw,38px);line-height:1.3;margin:6px 0 10px;font-weight:
 .prj img{width:100%;height:190px;object-fit:cover}
 .prj .ph{height:190px;display:grid;place-items:center;font-size:44px;background:linear-gradient(135deg,#0f5c52,#062a25)}
 .prj figcaption{padding:10px 12px;font-size:12.5px;line-height:1.6}.prj figcaption b{display:block;font-size:14px;color:var(--g2)}
+/* 3d video */
+.v3d{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 40px -24px #000;background:#000;aspect-ratio:16/9}
+.v3d video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
 /* location */
 .loc{display:grid;gap:10px}
 .loc div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:14px}
@@ -178,7 +181,7 @@ h2{font-size:clamp(25px,6vw,38px);line-height:1.3;margin:6px 0 10px;font-weight:
 <div id="app"></div>
 <div class="cpd" id="cpd">✅ اتنسخ</div>
 <script src="js/bkdata.js?h=7c9649de"></script>
-<script src="js/aer.js?h=d531c466"></script>
+<script src="js/aer.js?h=c994f681"></script>
 <script>
 (async function(){'use strict';
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -191,7 +194,7 @@ try{const h=location.hash.slice(1),m=h.match(/(?:^|&)r=([\w-]+)/);if(m){const s=
 const ph=String(R.p||'').replace(/[^\d+]/g,''),wa=ph?(ph.startsWith('+')?ph.slice(1):ph.startsWith('0')?'2'+ph:ph):'',rn=String(R.n||'').slice(0,60);
 const fmt=n=>Math.round(+n||0).toLocaleString('en-US');
 const sec=(id,kick,title,sub,body)=>'<section id="'+id+'"><div class="wrap"><div class="rv"><div class="kick">'+kick+'</div><h2>'+title+'</h2>'+(sub?'<p class="sub">'+sub+'</p>':'')+'</div><div class="rv">'+body+'</div></div></section>';
-const NAV=[['pitch','بالميرا في دقيقة'],['why','ليه بالميرا'],['dev','المطور'],['loc','الموقع'],['mp','الماستر بلان'],['units','الوحدات'],['sys','أنظمة السداد'],['com','عمولتك'],['legal','اطمّن قانونيًا'],['faq','أسئلة العملاء']];
+const NAV=[['pitch','بالميرا في دقيقة'],['v3d','فيديو 3D'],['why','ليه بالميرا'],['dev','المطور'],['loc','الموقع'],['mp','الماستر بلان'],['units','الوحدات'],['sys','أنظمة السداد'],['com','عمولتك'],['legal','اطمّن قانونيًا'],['faq','أسئلة العملاء']];
 let h='';
 h+='<header class="hero"><div class="bg"></div><div class="top"><img src="media/logo_pal_white.png" alt="Palmeira"><img class="ma" src="media/logo_ma_white.png" alt="المعمرون العرب"></div>'+
  '<div class="wrap in"><span class="chipT">🤝 '+E(B.kit)+(rn?' • من '+E(rn):'')+'</span><h1>بالميرا ريزيدنس<br><span class="gold">'+E(B.tag)+'</span></h1>'+
@@ -201,6 +204,8 @@ h+='<nav class="nav"><div class="wrap">'+NAV.map(n=>'<a href="#'+n[0]+'" data-s=
 h+=sec('pitch','THE PITCH','بالميرا في <span class="gold">دقيقة</span>','الكلام اللي تقوله لعميلك – انسخه وابعته زي ما هو',
  '<div class="pitch">'+E(B.pitch).replace(/(C4|1\.7 كم|9,000 م²|7 حمامات سباحة|43 فدان|30 سنة|45,000 وحدة|10 سنين)/g,'<b>$1</b>')+'</div><div class="cpy"><button class="btn o" type="button" id="cpP">📋 انسخ الكلام</button></div>'+
  '<div class="nums" style="margin-top:18px">'+B.nums.map(n=>'<div class="num"><b data-n="'+n[0]+'">0<small>'+E(n[1])+'</small></b><span>'+E(n[2])+'</span></div>').join('')+'</div>');
+h+=sec('v3d','3D TOUR','شوف بالميرا <span class="gold">3D</span>','جولة كاملة في المشروع: البوابة، العماير، الحمامات، البحيرة والنادي – دقيقة ونص',
+ '<div class="v3d"><video controls playsinline preload="none" poster="media/v3d_poster.jpg" src="media/palmeira3d.mp4"></video></div>');
 h+=sec('why','WHY PALMEIRA','ليه بالميرا <span class="gold">أسهل ديل</span> هتقفله السنة دي؟','6 أسباب تخلّي عميلك يقول «أيوه» من أول مكالمة',
  '<div class="why">'+B.why.map((w,i)=>'<div style="--d:'+(i*80)+'ms"><i>'+w[0]+'</i><b>'+E(w[1])+'</b><span>'+E(w[2])+'</span></div>').join('')+'</div>');
 const D=B.dev;
