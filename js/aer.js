@@ -14,7 +14,7 @@ const PTS=[
 const WHY=['🎓 طلب إيجار طول السنة','🛣️ على C4 مباشرة','🌊 1.7 كم من البحر','🏛️ قريبة من المدينة التراثية','📈 منطقة بتكبر وسعرها بيعلى'];
 const CSS=`
 .aer{--ag:#e9cf8e;font-family:inherit}
-.aer .aW{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1600/1000;background:#0d4a41 url(media/aerial5.jpg) center/cover;box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
+.aer .aW{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1600/1000;background:#0d4a41 url(media/aerial6.jpg) center/cover;box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
 .aer svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .aer svg path{fill:none;stroke:#ffd76a;stroke-width:3.5;vector-effect:non-scaling-stroke;stroke-dasharray:9 7;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(0,0,0,.9));animation:aD 1s linear infinite}
 @keyframes aD{to{stroke-dashoffset:-32}}
