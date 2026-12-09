@@ -1,20 +1,20 @@
 /* AER – «بالميرا من فوق»: صورة الموقع من بعيد ونقط تفاعلية بتشرح المنطقة حوالين المشروع
    AER.mount(el) – بيرسم الكارت جوه العنصر. نفس الكود بيشتغل في عرض البروكر (b.html) وتاب البروكر. */
 (function(){
-const P={x:21,y:59.6};// مكان بالميرا على الصورة (جنب الأرض علشان الماستر بلان يفضل باين)
+const P={x:45.5,y:51};// مكان بالميرا على الصورة
 const PTS=[
- {ic:'📍',t:'بالميرا ريزيدنس',s:'إحنا هنا – تحت الإنشاء',d:'ده الماستر بلان الحقيقي متحطوط على أرض المشروع في صورة الأقمار الصناعية: على محور C4 مباشرة، في قلب العلمين الجديدة، وكل اللي حوالينا مناطق شغالة ومسكونة.',x:21,y:59.6,me:1},
- {ic:'🛣️',t:'محور C4',s:'واجهة المشروع',d:'المشروع واجهته على محور C4 – الطريق الرئيسي اللي بيوصّلك للمدينة التراثية والكورنيش والساحل على طول من غير لف.',x:48.7,y:67.3},
- {ic:'🎓',t:'الأكاديمية العربية للعلوم والتكنولوجيا',s:'على نفس المحور – جنبنا',d:'الأكاديمية العربية ومستشفى الأكاديمية على نفس محور C4 جنب المشروع – آلاف الطلبة والأساتذة طول السنة = طلب إيجار ثابت مش موسمي.',x:61.3,y:89.6},
- {ic:'🏛️',t:'المدينة التراثية',s:'على نفس المحور',d:'من أكتر مناطق العلمين الجديدة حيوية – مطاعم وكافيهات ومحلات وحركة ناس طول اليوم، وتوصلها من C4 على طول.',x:60,y:28.5},
- {ic:'🏘️',t:'الحي اللاتيني',s:'جيرة سكنية جاهزة',d:'منطقة سكنية مبنية ومسكونة شمال المشروع – يعني المكان عامر مش صحرا، وسعر المتر حوالينا بيعلى.',x:19,y:30.6},
- {ic:'🏙️',t:'الأبراج الشاطئية',s:'على البحر في الناحية دي ↗',d:'واجهة العلمين الجديدة على البحر – الأبراج الأيقونية اللي الناس بتيجي تشوفها، شرق الكورنيش.',x:95,y:6},
- {ic:'🌊',t:'البحر والكورنيش',s:'1.7 كم بس',d:'كورنيش العلمين على بُعد 1.7 كم بس من المشروع – البحر جنبك من غير ما تدفع سعر الصف الأول.',x:30.9,y:5.1}
+ {ic:'📍',t:'بالميرا ريزيدنس',s:'إحنا هنا – الماستر بلان الحقيقي',d:'الجزء اللي عليه الإطار الدهبي ده بالميرا: الماستر بلان الحقيقي على أرض المشروع، على محور C4 مباشرة في قلب العلمين الجديدة – وكل اللي حوالينا مناطق شغالة ومسكونة.',x:45.5,y:51,me:1},
+ {ic:'🛣️',t:'محور C4',s:'واجهة المشروع',d:'المشروع واجهته على محور C4 – الطريق الرئيسي اللي بيوصّلك للمدينة التراثية والكورنيش والساحل على طول من غير لف.',x:56.6,y:72},
+ {ic:'🎓',t:'الأكاديمية العربية للعلوم والتكنولوجيا',s:'على نفس المحور – جنبنا',d:'الأكاديمية العربية ومستشفى الأكاديمية على نفس محور C4 جنب المشروع – آلاف الطلبة والأساتذة طول السنة = طلب إيجار ثابت مش موسمي.',x:71.9,y:93},
+ {ic:'🏛️',t:'المدينة التراثية',s:'على نفس المحور',d:'من أكتر مناطق العلمين الجديدة حيوية – مطاعم وكافيهات ومحلات وحركة ناس طول اليوم، وتوصلها من C4 على طول.',x:50,y:36.5},
+ {ic:'🏘️',t:'الحي اللاتيني',s:'جيرة سكنية جاهزة',d:'منطقة سكنية مبنية ومسكونة جنبنا – يعني المكان عامر مش صحرا، وسعر المتر حوالينا بيعلى.',x:26.3,y:38},
+ {ic:'🏙️',t:'الأبراج الشاطئية',s:'أيقونة العلمين',d:'واجهة العلمين الجديدة على البحر – الأبراج الأيقونية اللي الناس بتيجي تشوفها.',x:49.4,y:4.5},
+ {ic:'🌊',t:'البحر والكورنيش',s:'1.7 كم بس',d:'كورنيش العلمين على بُعد 1.7 كم بس من المشروع – البحر جنبك من غير ما تدفع سعر الصف الأول.',x:12.5,y:8}
 ];
 const WHY=['🎓 طلب إيجار طول السنة','🛣️ على C4 مباشرة','🌊 1.7 كم من البحر','🏛️ قريبة من المدينة التراثية','📈 منطقة بتكبر وسعرها بيعلى'];
 const CSS=`
 .aer{--ag:#e9cf8e;font-family:inherit}
-.aer .aW{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1180/1040;background:#0d4a41 url(media/aerial3.jpg) center/cover;box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
+.aer .aW{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1600/1000;background:#0d4a41 url(media/aerial4.jpg) center/cover;box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
 .aer svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .aer svg path{fill:none;stroke:#ffd76a;stroke-width:3.5;vector-effect:non-scaling-stroke;stroke-dasharray:9 7;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(0,0,0,.9));animation:aD 1s linear infinite}
 @keyframes aD{to{stroke-dashoffset:-32}}
@@ -23,7 +23,7 @@ const CSS=`
 .aer .ap:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--ag);animation:aP 2s infinite}
 @keyframes aP{to{transform:scale(1.8);opacity:0}}
 .aer .aCr{position:absolute;bottom:4px;right:6px;z-index:2;font-size:9px;color:rgba(255,255,255,.85);text-shadow:0 1px 2px #000;pointer-events:none;direction:ltr}
-.aer .aMe{position:absolute;transform:translate(-50%,0);margin-top:22px;z-index:2;background:#e53935;color:#fff;font-size:11.5px;font-weight:900;padding:2px 9px;border-radius:99px;box-shadow:0 3px 8px rgba(0,0,0,.5);pointer-events:none;white-space:nowrap}
+.aer .aMe{position:absolute;transform:translate(-50%,-100%);margin-top:-20px;z-index:2;background:#e53935;color:#fff;font-size:11.5px;font-weight:900;padding:2px 9px;border-radius:99px;box-shadow:0 3px 8px rgba(0,0,0,.5);pointer-events:none;white-space:nowrap}
 .aer .ap.me{background:#e53935;border-color:#fff;width:34px;height:34px}.aer .ap.me:after{border-color:#ff5a52}
 .aer .ap.me.on{background:#e53935}
 .aer .ap.on{background:#fff;transform:translate(-50%,-50%) scale(1.25);z-index:3}
@@ -41,7 +41,7 @@ function css(){if(document.getElementById('aerCss'))return;const s=document.crea
 function mount(el){if(!el)return;css();
  el.classList.add('aer');
  el.innerHTML='<div class="aW"><div class="aT">👆 دوس على أي نقطة</div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d=""/></svg>'+
-  PTS.map((p,i)=>'<button type="button" class="ap'+(p.me?' me':'')+'" data-i="'+i+'" style="left:'+p.x+'%;top:'+p.y+'%" aria-label="'+p.t+'">'+p.ic+'</button>').join('')+'<span class="aCr">Imagery ©Google</span><span class="aMe" style="left:'+P.x+'%;top:'+P.y+'%">بالميرا</span></div>'+
+  PTS.map((p,i)=>'<button type="button" class="ap'+(p.me?' me':'')+'" data-i="'+i+'" style="left:'+p.x+'%;top:'+p.y+'%" aria-label="'+p.t+'">'+p.ic+'</button>').join('')+'<span class="aMe" style="left:'+P.x+'%;top:'+P.y+'%">بالميرا</span></div>'+
   '<div class="aC"></div><div class="aL">'+PTS.map((p,i)=>'<button type="button" data-i="'+i+'">'+p.ic+' '+p.t.split(' للعلوم')[0]+'</button>').join('')+'</div>'+
   '<div class="aY">'+WHY.map(w=>'<span>'+w+'</span>').join('')+'</div>';
  const path=el.querySelector('path'),card=el.querySelector('.aC');
