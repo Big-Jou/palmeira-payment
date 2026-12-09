@@ -1,9 +1,9 @@
 /* AER – «بالميرا من فوق»: صورة الموقع من بعيد ونقط تفاعلية بتشرح المنطقة حوالين المشروع
    AER.mount(el) – بيرسم الكارت جوه العنصر. نفس الكود بيشتغل في عرض البروكر (b.html) وتاب البروكر. */
 (function(){
-const P={x:45.5,y:51};// مكان بالميرا على الصورة
+const P={x:40,y:53};// مكان بالميرا على الصورة
 const PTS=[
- {ic:'📍',t:'بالميرا ريزيدنس',s:'إحنا هنا – الماستر بلان الحقيقي',d:'الجزء اللي عليه الإطار الدهبي ده بالميرا: الماستر بلان الحقيقي على أرض المشروع، على محور C4 مباشرة في قلب العلمين الجديدة – وكل اللي حوالينا مناطق شغالة ومسكونة.',x:45.5,y:51,me:1},
+ {ic:'📍',t:'بالميرا ريزيدنس',s:'إحنا هنا – الماستر بلان الحقيقي',d:'الجزء اللي عليه الإطار الدهبي ده بالميرا: الماستر بلان الحقيقي على أرض المشروع، على محور C4 مباشرة في قلب العلمين الجديدة – وكل اللي حوالينا مناطق شغالة ومسكونة.',x:40,y:53,me:1},
  {ic:'🛣️',t:'محور C4',s:'واجهة المشروع',d:'المشروع واجهته على محور C4 – الطريق الرئيسي اللي بيوصّلك للمدينة التراثية والكورنيش والساحل على طول من غير لف.',x:56.6,y:72},
  {ic:'🎓',t:'الأكاديمية العربية للعلوم والتكنولوجيا',s:'على نفس المحور – جنبنا',d:'الأكاديمية العربية ومستشفى الأكاديمية على نفس محور C4 جنب المشروع – آلاف الطلبة والأساتذة طول السنة = طلب إيجار ثابت مش موسمي.',x:71.9,y:93},
  {ic:'🏛️',t:'المدينة التراثية',s:'على نفس المحور',d:'من أكتر مناطق العلمين الجديدة حيوية – مطاعم وكافيهات ومحلات وحركة ناس طول اليوم، وتوصلها من C4 على طول.',x:50,y:36.5},
@@ -14,7 +14,7 @@ const PTS=[
 const WHY=['🎓 طلب إيجار طول السنة','🛣️ على C4 مباشرة','🌊 1.7 كم من البحر','🏛️ قريبة من المدينة التراثية','📈 منطقة بتكبر وسعرها بيعلى'];
 const CSS=`
 .aer{--ag:#e9cf8e;font-family:inherit}
-.aer .aW{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1600/1000;background:#0d4a41 url(media/aerial4.jpg) center/cover;box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
+.aer .aW{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1600/1000;background:#0d4a41 url(media/aerial5.jpg) center/cover;box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
 .aer svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .aer svg path{fill:none;stroke:#ffd76a;stroke-width:3.5;vector-effect:non-scaling-stroke;stroke-dasharray:9 7;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(0,0,0,.9));animation:aD 1s linear infinite}
 @keyframes aD{to{stroke-dashoffset:-32}}
