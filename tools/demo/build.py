@@ -98,7 +98,7 @@ REP = [
     (r"const API_BAKED='[^']*'", "const API_BAKED=''"), (r"LIVE_ID='[^']*'", "LIVE_ID='demo'"),
     (r"https://script\.google\.com/macros/s/[A-Za-z0-9_\-]+/exec", ""),
     (r"Palmeira Residence Alamein", "Demo Residence"), (r"PALMEIRA RESIDENCE", "DEMO RESIDENCE"),
-    (r"PALMEIRA", "DEMO"), (r"Palmeira", "Demo Residence"), (r"Palmiera", "Demo Residence"), (r"palmeira", "demo"),
+    (r"Palmeira Residence", "Demo Residence"), (r"PALMEIRA", "DEMO"), (r"Palmeira", "Demo Residence"), (r"Palmiera", "Demo Residence"), (r"palmeira", "demo"),
     (r"بالميرا ريزيدنس", "ديمو ريزيدنس"), (r"بالميرة", "ديمو ريزيدنس"), (r"بالميرا", "ديمو ريزيدنس"),
     (r"المعمرون العرب", "ديمو للتطوير العقاري"), (r"المعمرون", "ديمو"),
     (r"AL[-\s]?MOAMERON AL[-\s]?ARAB(?: S\.A\.E)?", "DEMO DEVELOPMENTS"), (r"ALMOAMERON ALARAB GROUP", "DEMO DEVELOPMENTS"),
@@ -129,6 +129,8 @@ def patch(fn, a, b, count=1):
     s = s.replace(a, b, count)
     open(p, 'w', encoding='utf-8').write(s)
 
+patch('index.html', '<h1>Payment Plan</h1>', '<h1>Proposal</h1>')
+patch('index.html', '<title>Demo Residence – Payment Plan', '<title>Proposal – Demo Residence')
 patch('js/core.js', "if(SES)delete SES.vf", "if(SES&&!window.DEMO)delete SES.vf")
 patch('js/jai.js', "function aiPost(body){", "function aiPost(body){if(window.DEMO)return demoAI(body);")
 patch('js/jai.js', "const ready=()=>{", "const ready=()=>{if(window.DEMO)return true;")
