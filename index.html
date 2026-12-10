@@ -474,14 +474,14 @@ body.m-winter{--mdEmo:"☕"}body.m-isra{--mdEmo:"✨"}body.m-ramadan{--mdEmo:"�
 </div>
 <div id="spFH" class="hint" style="display:none;margin-top:10px;font-weight:700"></div><div id="spYauto" class="hint" style="display:none;margin-top:10px;font-weight:700"></div>
 <div class="hint" style="margin-top:8px">"تلقائي": البرنامج بيحسب دفعة آخر كل سنة بحيث النسبة المدفوعة بعد المدة تساوي النظام العادي – يعني تعرف العميل هيفضل عليه كام آخر السنة بعد ما يدفع الكوارتر اللي اختاره.</div>
-<div class="bdKeep" style="margin-top:16px;padding-top:12px;border-top:1px dashed var(--line,#ccc)"><input type="hidden" id="spMPct" value=""><div id="mOwn" hidden><div class="grid" style="margin-bottom:8px"><div><label>مقايسات (%) – أونر بس</label><input type="number" id="spMQ" min="0" max="20" step="0.5" placeholder="6"></div><div><label>صيانة (%) – أونر بس</label><input type="number" id="spMS" min="0" max="20" step="0.5" placeholder="4"></div><div style="align-self:end"><button type="button" class="btn gold" id="spMPctR" style="padding:9px 16px">رجّع النسب الأساسية</button></div></div></div><label style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink)"><input type="checkbox" id="spMOn" style="width:20px;height:20px"> تقسيط المقايسات والصيانة (اختياري)</label>
+<div class="bdKeep" style="margin-top:16px;padding-top:12px;border-top:1px dashed var(--line,#ccc)"><div class="grid" style="margin-bottom:12px"><div><label>نسبة المقايسات والصيانة (%)</label><input type="number" id="spMPct" min="0" max="30" step="0.5" value="10" placeholder="10"></div><div style="align-self:end"><button type="button" class="btn gold" id="spMPctR" style="padding:9px 16px">رجّعها 10%</button></div></div><label style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink)"><input type="checkbox" id="spMOn" style="width:20px;height:20px"> تقسيط المقايسات والصيانة (اختياري)</label>
 <div class="grid" style="margin-top:10px">
 <div><label>عدد الأقساط</label><select id="spMN"><option value="2">قسطين</option><option value="3">3 أقساط</option></select></div>
 <div><label>تاريخ القسط 1</label><input type="date" id="spMD1"></div>
 <div><label>تاريخ القسط 2</label><input type="date" id="spMD2"></div>
 <div id="spMD3w" style="display:none"><label>تاريخ القسط 3</label><input type="date" id="spMD3"></div>
 </div>
-<div class="hint" style="margin-top:8px">المقايسات والصيانة = <b id="spMPctT">10%</b> من إجمالي سعر الوحدة – نسب ثابتة: 10% = مقايسات 6% + صيانة 4%، و 8% = مقايسات 5% + صيانة 3%، وبتتقسم أقساط متساوية. مينفعش تاريخ أي قسط يعدي 3 سنين من تاريخ التعاقد، ولو العميل عايز يعمل كده بيتحمل المسؤولية.</div></div>
+<div class="hint" style="margin-top:8px">المقايسات والصيانة = <b id="spMPctT">10%</b> من إجمالي سعر الوحدة، وبتتقسم أقساط متساوية. مينفعش تاريخ أي قسط يعدي 3 سنين من تاريخ التعاقد، ولو العميل عايز يعمل كده بيتحمل المسؤولية.</div></div>
 </div></div>
 </section>
 
@@ -603,7 +603,7 @@ body.m-winter{--mdEmo:"☕"}body.m-isra{--mdEmo:"✨"}body.m-ramadan{--mdEmo:"�
 </div>
 
 <script src="data/logos.72a66f2b.js"></script>
-<script src="js/core.js?h=335930ff"></script>
+<script src="js/core.js?h=932c12ec"></script>
 <script>
 const OFFER_URL='media/offer.daad0847.html';
 function planBlob(u){const base=drawBase(u);if(!base)return Promise.reject(new Error('nodraw'));
@@ -1564,7 +1564,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
 <script>(function(){function vName(v){var m=String(v||"").match(/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})/);return m?"نسخة "+(+m[3])+"/"+(+m[2])+" – "+m[4]+":"+m[5]:String(v||"")}
-var V="20261210-095917";window.PP_VER=V;window.ppVerName=function(){return vName(V)};
+var V="20261210-100014";window.PP_VER=V;window.ppVerName=function(){return vName(V)};
 function paintV(){[].forEach.call(document.querySelectorAll(".vName"),function(e){e.textContent=vName(V)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paintV);else paintV();setTimeout(paintV,1500);
 /* زرار «تحديث»: بيمسح النسخة المحفوظة على الجهاز ويجيب آخر نسخة من الموقع على طول */
 window.ppUpdate=function(btn){if(btn){btn.disabled=true;btn.innerHTML="⏳ جاري التحديث…"}
@@ -1745,7 +1745,7 @@ OneSignalDeferred.push(async function(OS){
 <script src="js/wiz.js?h=7f98a9c9"></script>
 <script src="js/jai.js?h=5ab66595"></script>
 <script src="js/xlg.js?h=a692d32d"></script>
-<script src="js/bkdata.js?h=e85e8153"></script>
+<script src="js/bkdata.js?h=7c9649de"></script>
 <script src="js/aer.js?h=3ff0dbb0"></script>
 <script src="js/brk.js?h=9937754d"></script>
 </body>
