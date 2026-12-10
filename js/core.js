@@ -42,6 +42,7 @@ const U=DATA.map(a=>({code:a[0],st:a[1],type:a[2],spec:a[3],bld:a[4],fl:a[5],ua:
 const BY={};U.forEach(u=>BY[u.code.toUpperCase()]=u);
 const SYS={
  1:{c:'c3',e:'👑',n:1,dp:'manual',cnt:4,sd:.10,own:true,t:'سنة'},
+ 2:{c:'c3',e:'👑',n:2,dp:'manual',cnt:8,sd:.10,own:true,t:'سنتين'},
  3:{c:'c3',e:'⚡',n:3,dp:'manual',cnt:12,sd:.10,t:'3 سنين'},
  4:{c:'c5',e:'',n:4,dp:'manual',cnt:16,t:'4 سنين',sp:true},
  5:{c:'c5',e:'',n:5,dp:'manual',cnt:20,t:'5 سنين'},
@@ -617,7 +618,7 @@ ${swap?rName+rCode:rCode+rName}
  <div class="scroll${PG.multi?' mpwrap':''}">${PG.html}</div>${DRAWON&&!I.au?drawBlock(I.u):''}`;
  P.classList.toggle('multi',PG.multi);$('plan').classList.toggle('multi',PG.multi);
  try{setTimeout(tafqUpd,0)}catch(e){}
- try{if(!(S.appr&&!approved)&&typeof recQueue==='function')recQueue({unit:curUnitLabel(),sel,sys:S.cash?'كاش':S.adm?auY(AU.extra)+' سنين إداري':S.n==1?'سنة':S.n+' سنين'+(S.semi?' نصف سنوي':'')+(nxOK(S)&&NX?' ('+(NX>0?'+':'')+NX+' كوارتر)':'')+(spAct()||S.psp?' • اسبشيل':'')+(bdK(sel)?(polOn()?' • بالك ديل الشرطة':' • بالك ديل'):'')+(S.ha?' • جمعية الإسكان':''),name:$('name').value.trim(),amt:fmt(S.cash?r.rows[0]:(r.rows.find((x,i)=>i!==1||!(sel==10||sel==8||sel==9))||r.rows[0]))})}catch(e){}
+ try{if(!(S.appr&&!approved)&&typeof recQueue==='function')recQueue({unit:curUnitLabel(),sel,sys:S.cash?'كاش':S.adm?auY(AU.extra)+' سنين إداري':S.n==1?'سنة':S.n==2?'سنتين':S.n+' سنين'+(S.semi?' نصف سنوي':'')+(nxOK(S)&&NX?' ('+(NX>0?'+':'')+NX+' كوارتر)':'')+(spAct()||S.psp?' • اسبشيل':'')+(bdK(sel)?(polOn()?' • بالك ديل الشرطة':' • بالك ديل'):'')+(S.ha?' • جمعية الإسكان':''),name:$('name').value.trim(),amt:fmt(S.cash?r.rows[0]:(r.rows.find((x,i)=>i!==1||!(sel==10||sel==8||sel==9))||r.rows[0]))})}catch(e){}
 }
 function pick(k){if(SYS[k]&&SYS[k].own&&!isOwner())return;sel=k;approved=isOwner();discAppr=null;if(!firstTouched&&$('contract').value)$('first').value=iso(addM(pd($('contract').value),bdK(k)&&k!='6'&&!(polOn()&&k=='5')&&bdMon(k)?1:(SYS[k].step||3)));render();if(bdK(k)&&k!='6'&&k!='cash'&&!window.BDNOASK){setTimeout(()=>bdQ(k),80);return}if(!(AU.on?unitInfo():BY[$('code').value.trim().toUpperCase()])){needUnit();return}setTimeout(()=>$('plan').scrollIntoView({behavior:'smooth',block:'start'}),60)}
 $('contract').addEventListener('input',()=>{if(!firstTouched&&$('contract').value)$('first').value=iso(addM(pd($('contract').value),(sel&&SYS[sel]&&SYS[sel].step)||3));render()});
