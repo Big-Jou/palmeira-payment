@@ -22,7 +22,8 @@
   "06/06/2029 | 11th Installment | 8.33% | 748,200 EGP",
   "06/09/2029 | 12th Installment | 8.33% | 748,200 EGP",
   "Total |  | 100% | 8,978,400 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 997,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 598,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 399,040 EGP"
  ],
  "A-37-04-02|5|normal|d0": [
   "Unit price | 9,976,000 EGP | Area | 172 | P/M | 58,000 EGP",
@@ -54,7 +55,8 @@
   "06/06/2031 | 19th Installment | 5% | 498,800 EGP",
   "06/09/2031 | 20th Installment | 5% | 498,800 EGP",
   "Total |  | 100% | 9,976,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 997,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 598,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 399,040 EGP"
  ],
  "A-37-04-02|8|normal|d0": [
   "Unit price | 9,976,000 EGP | Area | 172 | P/M | 58,000 EGP",
@@ -102,7 +104,8 @@
   "06/03/2035 | 33rd Installment | 2.65% | 264,600 EGP",
   "ما قبل الأستلام | Delivery Batch | 5% | 498,800 EGP",
   "Total |  | 100% | 9,976,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 997,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 598,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 399,040 EGP"
  ],
  "A-37-04-02|10|normal|d0": [
   "Unit price | 9,976,000 EGP | Area | 172 | P/M | 58,000 EGP",
@@ -158,7 +161,8 @@
   "06/03/2037 | 41st Installment | 1.86% | 185,100 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 997,600 EGP",
   "Total |  | 100% | 9,976,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 997,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 598,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 399,040 EGP"
  ],
  "A-37-04-02|cash|normal|d0": [
   "Unit price | 9,976,000 EGP | Area | 172 | P/M | 58,000 EGP",
@@ -171,7 +175,8 @@
   "Date | Descraption | Percentage | Amount",
   "06/12/2026 | Cash Payment | 100% | 9,976,000 EGP",
   "Total |  | 100% | 9,976,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 997,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 598,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 399,040 EGP"
  ],
  "A-37-04-02|10|normal|d5": [
   "Unit price | 9,976,000 EGP | Area | 172 | P/M | 58,000 EGP",
@@ -228,7 +233,8 @@
   "06/03/2037 | 41st Installment | 1.87% | 177,600 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 947,700 EGP",
   "Total |  | 100% | 9,477,200 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 997,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 598,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 399,040 EGP"
  ],
  "A-37-04-02|3|2MDY|d0": [
   "Unit price | 9,976,000 EGP | Area | 172 | P/M | 58,000 EGP",
@@ -253,7 +259,8 @@
   "06/06/2029 | 11th Installment | 8.33% | 748,200 EGP",
   "06/09/2029 | 12th Installment | 8.33% | 748,200 EGP",
   "Total |  | 100% | 8,978,400 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 997,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 598,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 399,040 EGP"
  ],
  "A-37-04-02|5|2MDY|d0": [
   "Unit price | 9,976,000 EGP | Area | 172 | P/M | 58,000 EGP",
@@ -285,7 +292,8 @@
   "06/06/2031 | 19th Installment | 5% | 498,800 EGP",
   "06/09/2031 | 20th Installment | 5% | 498,800 EGP",
   "Total |  | 100% | 9,976,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 997,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 598,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 399,040 EGP"
  ],
  "A-37-04-02|8|2MDY|d0": [
   "Unit price | 9,976,000 EGP | Area | 172 | P/M | 58,000 EGP",
@@ -333,7 +341,8 @@
   "06/03/2035 | 33rd Installment | 2.65% | 264,600 EGP",
   "ما قبل الأستلام | Delivery Batch | 5% | 498,800 EGP",
   "Total |  | 100% | 9,976,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 997,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 598,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 399,040 EGP"
  ],
  "A-37-04-02|10|2MDY|d0": [
   "Unit price | 9,976,000 EGP | Area | 172 | P/M | 58,000 EGP",
@@ -389,7 +398,8 @@
   "06/03/2037 | 41st Installment | 1.86% | 185,100 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 997,600 EGP",
   "Total |  | 100% | 9,976,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 997,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 598,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 399,040 EGP"
  ],
  "A-37-04-02|cash|2MDY|d0": [
   "Unit price | 9,976,000 EGP | Area | 172 | P/M | 58,000 EGP",
@@ -402,7 +412,8 @@
   "Date | Descraption | Percentage | Amount",
   "06/12/2026 | Cash Payment | 100% | 9,976,000 EGP",
   "Total |  | 100% | 9,976,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 997,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 598,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 399,040 EGP"
  ],
  "A-37-04-02|10|2MDY|d5": [
   "Unit price | 9,976,000 EGP | Area | 172 | P/M | 58,000 EGP",
@@ -459,7 +470,8 @@
   "06/03/2037 | 41st Installment | 1.87% | 177,600 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 947,700 EGP",
   "Total |  | 100% | 9,477,200 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 997,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 598,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 399,040 EGP"
  ],
  "A-37-00-01|3|normal|d0": [
   "Unit price | 9,576,000 EGP | Area | 168 | P/M | 57,000 EGP",
@@ -484,7 +496,8 @@
   "06/06/2029 | 11th Installment | 8.33% | 954,500 EGP",
   "06/09/2029 | 12th Installment | 8.33% | 953,900 EGP",
   "Total |  | 100% | 11,453,400 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,272,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 763,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 509,040 EGP"
  ],
  "A-37-00-01|5|normal|d0": [
   "Unit price | 9,576,000 EGP | Area | 168 | P/M | 57,000 EGP",
@@ -516,7 +529,8 @@
   "06/06/2031 | 19th Installment | 5% | 636,300 EGP",
   "06/09/2031 | 20th Installment | 5% | 636,300 EGP",
   "Total |  | 100% | 12,726,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,272,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 763,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 509,040 EGP"
  ],
  "A-37-00-01|8|normal|d0": [
   "Unit price | 9,576,000 EGP | Area | 168 | P/M | 57,000 EGP",
@@ -564,7 +578,8 @@
   "06/03/2035 | 33rd Installment | 2.66% | 339,100 EGP",
   "ما قبل الأستلام | Delivery Batch | 5% | 636,300 EGP",
   "Total |  | 100% | 12,726,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,272,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 763,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 509,040 EGP"
  ],
  "A-37-00-01|10|normal|d0": [
   "Unit price | 9,576,000 EGP | Area | 168 | P/M | 57,000 EGP",
@@ -620,7 +635,8 @@
   "06/03/2037 | 41st Installment | 1.88% | 239,100 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 1,272,600 EGP",
   "Total |  | 100% | 12,726,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,272,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 763,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 509,040 EGP"
  ],
  "A-37-00-01|cash|normal|d0": [
   "Unit price | 9,576,000 EGP | Area | 168 | P/M | 57,000 EGP",
@@ -633,7 +649,8 @@
   "Date | Descraption | Percentage | Amount",
   "06/12/2026 | Cash Payment | 100% | 12,726,000 EGP",
   "Total |  | 100% | 12,726,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,272,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 763,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 509,040 EGP"
  ],
  "A-37-00-01|10|normal|d5": [
   "Unit price | 9,576,000 EGP | Area | 168 | P/M | 57,000 EGP",
@@ -690,7 +707,8 @@
   "06/03/2037 | 41st Installment | 1.87% | 225,900 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 1,209,000 EGP",
   "Total |  | 100% | 12,089,700 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,272,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 763,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 509,040 EGP"
  ],
  "A-37-00-01|3|2MDY|d0": [
   "Unit price | 9,576,000 EGP | Area | 168 | P/M | 57,000 EGP",
@@ -715,7 +733,8 @@
   "06/06/2029 | 11th Installment | 8.33% | 954,500 EGP",
   "06/09/2029 | 12th Installment | 8.33% | 953,900 EGP",
   "Total |  | 100% | 11,453,400 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,272,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 763,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 509,040 EGP"
  ],
  "A-37-00-01|5|2MDY|d0": [
   "Unit price | 9,576,000 EGP | Area | 168 | P/M | 57,000 EGP",
@@ -747,7 +766,8 @@
   "06/06/2031 | 19th Installment | 5% | 636,300 EGP",
   "06/09/2031 | 20th Installment | 5% | 636,300 EGP",
   "Total |  | 100% | 12,726,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,272,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 763,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 509,040 EGP"
  ],
  "A-37-00-01|8|2MDY|d0": [
   "Unit price | 9,576,000 EGP | Area | 168 | P/M | 57,000 EGP",
@@ -795,7 +815,8 @@
   "06/03/2035 | 33rd Installment | 2.66% | 339,100 EGP",
   "ما قبل الأستلام | Delivery Batch | 5% | 636,300 EGP",
   "Total |  | 100% | 12,726,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,272,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 763,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 509,040 EGP"
  ],
  "A-37-00-01|10|2MDY|d0": [
   "Unit price | 9,576,000 EGP | Area | 168 | P/M | 57,000 EGP",
@@ -851,7 +872,8 @@
   "06/03/2037 | 41st Installment | 1.88% | 239,100 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 1,272,600 EGP",
   "Total |  | 100% | 12,726,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,272,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 763,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 509,040 EGP"
  ],
  "A-37-00-01|cash|2MDY|d0": [
   "Unit price | 9,576,000 EGP | Area | 168 | P/M | 57,000 EGP",
@@ -864,7 +886,8 @@
   "Date | Descraption | Percentage | Amount",
   "06/12/2026 | Cash Payment | 100% | 12,726,000 EGP",
   "Total |  | 100% | 12,726,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,272,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 763,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 509,040 EGP"
  ],
  "A-37-00-01|10|2MDY|d5": [
   "Unit price | 9,576,000 EGP | Area | 168 | P/M | 57,000 EGP",
@@ -921,7 +944,8 @@
   "06/03/2037 | 41st Installment | 1.87% | 225,900 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 1,209,000 EGP",
   "Total |  | 100% | 12,089,700 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,272,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 763,560 EGP",
+  "2029 | Maintenance – صيانة | 4% | 509,040 EGP"
  ],
  "A-37-09-01|3|normal|d0": [
   "Unit price | 10,476,000 EGP | Area | 216 | P/M | 48,500 EGP",
@@ -946,7 +970,8 @@
   "06/06/2029 | 11th Installment | 8.33% | 848,700 EGP",
   "06/09/2029 | 12th Installment | 8.33% | 848,700 EGP",
   "Total |  | 100% | 10,184,400 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,131,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 678,960 EGP",
+  "2029 | Maintenance – صيانة | 4% | 452,640 EGP"
  ],
  "A-37-09-01|5|normal|d0": [
   "Unit price | 10,476,000 EGP | Area | 216 | P/M | 48,500 EGP",
@@ -978,7 +1003,8 @@
   "06/06/2031 | 19th Installment | 5% | 565,800 EGP",
   "06/09/2031 | 20th Installment | 5% | 565,800 EGP",
   "Total |  | 100% | 11,316,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,131,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 678,960 EGP",
+  "2029 | Maintenance – صيانة | 4% | 452,640 EGP"
  ],
  "A-37-09-01|8|normal|d0": [
   "Unit price | 10,476,000 EGP | Area | 216 | P/M | 48,500 EGP",
@@ -1026,7 +1052,8 @@
   "06/03/2035 | 33rd Installment | 2.65% | 300,000 EGP",
   "ما قبل الأستلام | Delivery Batch | 5% | 565,800 EGP",
   "Total |  | 100% | 11,316,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,131,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 678,960 EGP",
+  "2029 | Maintenance – صيانة | 4% | 452,640 EGP"
  ],
  "A-37-09-01|10|normal|d0": [
   "Unit price | 10,476,000 EGP | Area | 216 | P/M | 48,500 EGP",
@@ -1082,7 +1109,8 @@
   "06/03/2037 | 41st Installment | 1.87% | 211,200 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 1,131,600 EGP",
   "Total |  | 100% | 11,316,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,131,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 678,960 EGP",
+  "2029 | Maintenance – صيانة | 4% | 452,640 EGP"
  ],
  "A-37-09-01|cash|normal|d0": [
   "Unit price | 10,476,000 EGP | Area | 216 | P/M | 48,500 EGP",
@@ -1095,7 +1123,8 @@
   "Date | Descraption | Percentage | Amount",
   "06/12/2026 | Cash Payment | 100% | 11,316,000 EGP",
   "Total |  | 100% | 11,316,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,131,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 678,960 EGP",
+  "2029 | Maintenance – صيانة | 4% | 452,640 EGP"
  ],
  "A-37-09-01|10|normal|d5": [
   "Unit price | 10,476,000 EGP | Area | 216 | P/M | 48,500 EGP",
@@ -1152,7 +1181,8 @@
   "06/03/2037 | 41st Installment | 1.86% | 200,300 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 1,075,000 EGP",
   "Total |  | 100% | 10,750,200 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,131,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 678,960 EGP",
+  "2029 | Maintenance – صيانة | 4% | 452,640 EGP"
  ],
  "A-37-09-01|3|2MDY|d0": [
   "Unit price | 10,476,000 EGP | Area | 216 | P/M | 48,500 EGP",
@@ -1177,7 +1207,8 @@
   "06/06/2029 | 11th Installment | 8.33% | 848,700 EGP",
   "06/09/2029 | 12th Installment | 8.33% | 848,700 EGP",
   "Total |  | 100% | 10,184,400 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,131,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 678,960 EGP",
+  "2029 | Maintenance – صيانة | 4% | 452,640 EGP"
  ],
  "A-37-09-01|5|2MDY|d0": [
   "Unit price | 10,476,000 EGP | Area | 216 | P/M | 48,500 EGP",
@@ -1209,7 +1240,8 @@
   "06/06/2031 | 19th Installment | 5% | 565,800 EGP",
   "06/09/2031 | 20th Installment | 5% | 565,800 EGP",
   "Total |  | 100% | 11,316,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,131,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 678,960 EGP",
+  "2029 | Maintenance – صيانة | 4% | 452,640 EGP"
  ],
  "A-37-09-01|8|2MDY|d0": [
   "Unit price | 10,476,000 EGP | Area | 216 | P/M | 48,500 EGP",
@@ -1257,7 +1289,8 @@
   "06/03/2035 | 33rd Installment | 2.65% | 300,000 EGP",
   "ما قبل الأستلام | Delivery Batch | 5% | 565,800 EGP",
   "Total |  | 100% | 11,316,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,131,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 678,960 EGP",
+  "2029 | Maintenance – صيانة | 4% | 452,640 EGP"
  ],
  "A-37-09-01|10|2MDY|d0": [
   "Unit price | 10,476,000 EGP | Area | 216 | P/M | 48,500 EGP",
@@ -1313,7 +1346,8 @@
   "06/03/2037 | 41st Installment | 1.87% | 211,200 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 1,131,600 EGP",
   "Total |  | 100% | 11,316,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,131,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 678,960 EGP",
+  "2029 | Maintenance – صيانة | 4% | 452,640 EGP"
  ],
  "A-37-09-01|cash|2MDY|d0": [
   "Unit price | 10,476,000 EGP | Area | 216 | P/M | 48,500 EGP",
@@ -1326,7 +1360,8 @@
   "Date | Descraption | Percentage | Amount",
   "06/12/2026 | Cash Payment | 100% | 11,316,000 EGP",
   "Total |  | 100% | 11,316,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,131,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 678,960 EGP",
+  "2029 | Maintenance – صيانة | 4% | 452,640 EGP"
  ],
  "A-37-09-01|10|2MDY|d5": [
   "Unit price | 10,476,000 EGP | Area | 216 | P/M | 48,500 EGP",
@@ -1383,7 +1418,8 @@
   "06/03/2037 | 41st Installment | 1.86% | 200,300 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 1,075,000 EGP",
   "Total |  | 100% | 10,750,200 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 1,131,600 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 678,960 EGP",
+  "2029 | Maintenance – صيانة | 4% | 452,640 EGP"
  ],
  "A-42-01-04|3|normal|d0": [
   "Unit price | 4,704,000 EGP | Area | 96 | P/M | 49,000 EGP",
@@ -1408,7 +1444,8 @@
   "06/06/2029 | 11th Installment | 8.33% | 352,800 EGP",
   "06/09/2029 | 12th Installment | 8.33% | 352,800 EGP",
   "Total |  | 100% | 4,233,600 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 470,400 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 282,240 EGP",
+  "2029 | Maintenance – صيانة | 4% | 188,160 EGP"
  ],
  "A-42-01-04|5|normal|d0": [
   "Unit price | 4,704,000 EGP | Area | 96 | P/M | 49,000 EGP",
@@ -1440,7 +1477,8 @@
   "06/06/2031 | 19th Installment | 5% | 235,200 EGP",
   "06/09/2031 | 20th Installment | 5% | 235,200 EGP",
   "Total |  | 100% | 4,704,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 470,400 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 282,240 EGP",
+  "2029 | Maintenance – صيانة | 4% | 188,160 EGP"
  ],
  "A-42-01-04|8|normal|d0": [
   "Unit price | 4,704,000 EGP | Area | 96 | P/M | 49,000 EGP",
@@ -1488,7 +1526,8 @@
   "06/03/2035 | 33rd Installment | 2.62% | 123,400 EGP",
   "ما قبل الأستلام | Delivery Batch | 5% | 235,200 EGP",
   "Total |  | 100% | 4,704,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 470,400 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 282,240 EGP",
+  "2029 | Maintenance – صيانة | 4% | 188,160 EGP"
  ],
  "A-42-01-04|10|normal|d0": [
   "Unit price | 4,704,000 EGP | Area | 96 | P/M | 49,000 EGP",
@@ -1544,7 +1583,8 @@
   "06/03/2037 | 41st Installment | 1.88% | 88,200 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 470,400 EGP",
   "Total |  | 100% | 4,704,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 470,400 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 282,240 EGP",
+  "2029 | Maintenance – صيانة | 4% | 188,160 EGP"
  ],
  "A-42-01-04|cash|normal|d0": [
   "Unit price | 4,704,000 EGP | Area | 96 | P/M | 49,000 EGP",
@@ -1557,7 +1597,8 @@
   "Date | Descraption | Percentage | Amount",
   "06/12/2026 | Cash Payment | 100% | 4,704,000 EGP",
   "Total |  | 100% | 4,704,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 470,400 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 282,240 EGP",
+  "2029 | Maintenance – صيانة | 4% | 188,160 EGP"
  ],
  "A-42-01-04|10|normal|d5": [
   "Unit price | 4,704,000 EGP | Area | 96 | P/M | 49,000 EGP",
@@ -1614,7 +1655,8 @@
   "06/03/2037 | 41st Installment | 1.87% | 83,400 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 446,900 EGP",
   "Total |  | 100% | 4,468,800 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 470,400 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 282,240 EGP",
+  "2029 | Maintenance – صيانة | 4% | 188,160 EGP"
  ],
  "A-42-01-04|3|2MDY|d0": [
   "Unit price | 4,704,000 EGP | Area | 96 | P/M | 49,000 EGP",
@@ -1639,7 +1681,8 @@
   "06/06/2029 | 11th Installment | 8.33% | 352,800 EGP",
   "06/09/2029 | 12th Installment | 8.33% | 352,800 EGP",
   "Total |  | 100% | 4,233,600 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 470,400 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 282,240 EGP",
+  "2029 | Maintenance – صيانة | 4% | 188,160 EGP"
  ],
  "A-42-01-04|5|2MDY|d0": [
   "Unit price | 4,704,000 EGP | Area | 96 | P/M | 49,000 EGP",
@@ -1671,7 +1714,8 @@
   "06/06/2031 | 19th Installment | 5% | 235,200 EGP",
   "06/09/2031 | 20th Installment | 5% | 235,200 EGP",
   "Total |  | 100% | 4,704,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 470,400 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 282,240 EGP",
+  "2029 | Maintenance – صيانة | 4% | 188,160 EGP"
  ],
  "A-42-01-04|8|2MDY|d0": [
   "Unit price | 4,704,000 EGP | Area | 96 | P/M | 49,000 EGP",
@@ -1719,7 +1763,8 @@
   "06/03/2035 | 33rd Installment | 2.62% | 123,400 EGP",
   "ما قبل الأستلام | Delivery Batch | 5% | 235,200 EGP",
   "Total |  | 100% | 4,704,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 470,400 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 282,240 EGP",
+  "2029 | Maintenance – صيانة | 4% | 188,160 EGP"
  ],
  "A-42-01-04|10|2MDY|d0": [
   "Unit price | 4,704,000 EGP | Area | 96 | P/M | 49,000 EGP",
@@ -1775,7 +1820,8 @@
   "06/03/2037 | 41st Installment | 1.88% | 88,200 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 470,400 EGP",
   "Total |  | 100% | 4,704,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 470,400 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 282,240 EGP",
+  "2029 | Maintenance – صيانة | 4% | 188,160 EGP"
  ],
  "A-42-01-04|cash|2MDY|d0": [
   "Unit price | 4,704,000 EGP | Area | 96 | P/M | 49,000 EGP",
@@ -1788,7 +1834,8 @@
   "Date | Descraption | Percentage | Amount",
   "06/12/2026 | Cash Payment | 100% | 4,704,000 EGP",
   "Total |  | 100% | 4,704,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 470,400 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 282,240 EGP",
+  "2029 | Maintenance – صيانة | 4% | 188,160 EGP"
  ],
  "A-42-01-04|10|2MDY|d5": [
   "Unit price | 4,704,000 EGP | Area | 96 | P/M | 49,000 EGP",
@@ -1845,7 +1892,8 @@
   "06/03/2037 | 41st Installment | 1.87% | 83,400 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 446,900 EGP",
   "Total |  | 100% | 4,468,800 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 470,400 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 282,240 EGP",
+  "2029 | Maintenance – صيانة | 4% | 188,160 EGP"
  ],
  "A-42-00-03|3|normal|d0": [
   "Unit price | 5,407,750 EGP | Area | 111.5 | P/M | 48,500 EGP",
@@ -1870,7 +1918,8 @@
   "06/06/2029 | 11th Installment | 8.33% | 512,500 EGP",
   "06/09/2029 | 12th Installment | 8.33% | 511,975 EGP",
   "Total |  | 100% | 6,149,475 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 683,275 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 409,965 EGP",
+  "2029 | Maintenance – صيانة | 4% | 273,310 EGP"
  ],
  "A-42-00-03|5|normal|d0": [
   "Unit price | 5,407,750 EGP | Area | 111.5 | P/M | 48,500 EGP",
@@ -1902,7 +1951,8 @@
   "06/06/2031 | 19th Installment | 5% | 341,600 EGP",
   "06/09/2031 | 20th Installment | 5.01% | 342,350 EGP",
   "Total |  | 100% | 6,832,750 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 683,275 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 409,965 EGP",
+  "2029 | Maintenance – صيانة | 4% | 273,310 EGP"
  ],
  "A-42-00-03|8|normal|d0": [
   "Unit price | 5,407,750 EGP | Area | 111.5 | P/M | 48,500 EGP",
@@ -1950,7 +2000,8 @@
   "06/03/2035 | 33rd Installment | 2.66% | 181,450 EGP",
   "ما قبل الأستلام | Delivery Batch | 5% | 341,600 EGP",
   "Total |  | 100% | 6,832,750 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 683,275 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 409,965 EGP",
+  "2029 | Maintenance – صيانة | 4% | 273,310 EGP"
  ],
  "A-42-00-03|10|normal|d0": [
   "Unit price | 5,407,750 EGP | Area | 111.5 | P/M | 48,500 EGP",
@@ -2006,7 +2057,8 @@
   "06/03/2037 | 41st Installment | 1.88% | 128,650 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 683,300 EGP",
   "Total |  | 100% | 6,832,750 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 683,275 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 409,965 EGP",
+  "2029 | Maintenance – صيانة | 4% | 273,310 EGP"
  ],
  "A-42-00-03|cash|normal|d0": [
   "Unit price | 5,407,750 EGP | Area | 111.5 | P/M | 48,500 EGP",
@@ -2019,7 +2071,8 @@
   "Date | Descraption | Percentage | Amount",
   "06/12/2026 | Cash Payment | 100% | 6,832,750 EGP",
   "Total |  | 100% | 6,832,750 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 683,275 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 409,965 EGP",
+  "2029 | Maintenance – صيانة | 4% | 273,310 EGP"
  ],
  "A-42-00-03|10|normal|d5": [
   "Unit price | 5,407,750 EGP | Area | 111.5 | P/M | 48,500 EGP",
@@ -2076,7 +2129,8 @@
   "06/03/2037 | 41st Installment | 1.88% | 122,013 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 649,100 EGP",
   "Total |  | 100% | 6,491,113 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 683,275 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 409,965 EGP",
+  "2029 | Maintenance – صيانة | 4% | 273,310 EGP"
  ],
  "A-42-00-03|3|2MDY|d0": [
   "Unit price | 5,407,750 EGP | Area | 111.5 | P/M | 48,500 EGP",
@@ -2101,7 +2155,8 @@
   "06/06/2029 | 11th Installment | 8.33% | 512,500 EGP",
   "06/09/2029 | 12th Installment | 8.33% | 511,975 EGP",
   "Total |  | 100% | 6,149,475 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 683,275 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 409,965 EGP",
+  "2029 | Maintenance – صيانة | 4% | 273,310 EGP"
  ],
  "A-42-00-03|5|2MDY|d0": [
   "Unit price | 5,407,750 EGP | Area | 111.5 | P/M | 48,500 EGP",
@@ -2133,7 +2188,8 @@
   "06/06/2031 | 19th Installment | 5% | 341,600 EGP",
   "06/09/2031 | 20th Installment | 5.01% | 342,350 EGP",
   "Total |  | 100% | 6,832,750 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 683,275 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 409,965 EGP",
+  "2029 | Maintenance – صيانة | 4% | 273,310 EGP"
  ],
  "A-42-00-03|8|2MDY|d0": [
   "Unit price | 5,407,750 EGP | Area | 111.5 | P/M | 48,500 EGP",
@@ -2181,7 +2237,8 @@
   "06/03/2035 | 33rd Installment | 2.66% | 181,450 EGP",
   "ما قبل الأستلام | Delivery Batch | 5% | 341,600 EGP",
   "Total |  | 100% | 6,832,750 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 683,275 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 409,965 EGP",
+  "2029 | Maintenance – صيانة | 4% | 273,310 EGP"
  ],
  "A-42-00-03|10|2MDY|d0": [
   "Unit price | 5,407,750 EGP | Area | 111.5 | P/M | 48,500 EGP",
@@ -2237,7 +2294,8 @@
   "06/03/2037 | 41st Installment | 1.88% | 128,650 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 683,300 EGP",
   "Total |  | 100% | 6,832,750 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 683,275 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 409,965 EGP",
+  "2029 | Maintenance – صيانة | 4% | 273,310 EGP"
  ],
  "A-42-00-03|cash|2MDY|d0": [
   "Unit price | 5,407,750 EGP | Area | 111.5 | P/M | 48,500 EGP",
@@ -2250,7 +2308,8 @@
   "Date | Descraption | Percentage | Amount",
   "06/12/2026 | Cash Payment | 100% | 6,832,750 EGP",
   "Total |  | 100% | 6,832,750 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 683,275 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 409,965 EGP",
+  "2029 | Maintenance – صيانة | 4% | 273,310 EGP"
  ],
  "A-42-00-03|10|2MDY|d5": [
   "Unit price | 5,407,750 EGP | Area | 111.5 | P/M | 48,500 EGP",
@@ -2307,7 +2366,8 @@
   "06/03/2037 | 41st Installment | 1.88% | 122,013 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 649,100 EGP",
   "Total |  | 100% | 6,491,113 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 683,275 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 409,965 EGP",
+  "2029 | Maintenance – صيانة | 4% | 273,310 EGP"
  ],
  "B-20-04-S8|3|normal|d0": [
   "Unit price | 2,160,000 EGP | Area | 36 | P/M | 60,000 EGP",
@@ -2332,7 +2392,8 @@
   "06/06/2029 | 11th Installment | 8.33% | 162,000 EGP",
   "06/09/2029 | 12th Installment | 8.33% | 162,000 EGP",
   "Total |  | 100% | 1,944,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 216,000 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 129,600 EGP",
+  "2029 | Maintenance – صيانة | 4% | 86,400 EGP"
  ],
  "B-20-04-S8|5|normal|d0": [
   "Unit price | 2,160,000 EGP | Area | 36 | P/M | 60,000 EGP",
@@ -2364,7 +2425,8 @@
   "06/06/2031 | 19th Installment | 5% | 108,000 EGP",
   "06/09/2031 | 20th Installment | 5% | 108,000 EGP",
   "Total |  | 100% | 2,160,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 216,000 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 129,600 EGP",
+  "2029 | Maintenance – صيانة | 4% | 86,400 EGP"
  ],
  "B-20-04-S8|8|normal|d0": [
   "Unit price | 2,160,000 EGP | Area | 36 | P/M | 60,000 EGP",
@@ -2412,7 +2474,8 @@
   "06/03/2035 | 33rd Installment | 2.62% | 56,600 EGP",
   "ما قبل الأستلام | Delivery Batch | 5% | 108,000 EGP",
   "Total |  | 100% | 2,160,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 216,000 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 129,600 EGP",
+  "2029 | Maintenance – صيانة | 4% | 86,400 EGP"
  ],
  "B-20-04-S8|10|normal|d0": [
   "Unit price | 2,160,000 EGP | Area | 36 | P/M | 60,000 EGP",
@@ -2468,7 +2531,8 @@
   "06/03/2037 | 41st Installment | 1.88% | 40,500 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 216,000 EGP",
   "Total |  | 100% | 2,160,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 216,000 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 129,600 EGP",
+  "2029 | Maintenance – صيانة | 4% | 86,400 EGP"
  ],
  "B-20-04-S8|cash|normal|d0": [
   "Unit price | 2,160,000 EGP | Area | 36 | P/M | 60,000 EGP",
@@ -2481,7 +2545,8 @@
   "Date | Descraption | Percentage | Amount",
   "06/12/2026 | Cash Payment | 100% | 2,160,000 EGP",
   "Total |  | 100% | 2,160,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 216,000 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 129,600 EGP",
+  "2029 | Maintenance – صيانة | 4% | 86,400 EGP"
  ],
  "B-20-04-S8|10|normal|d5": [
   "Unit price | 2,160,000 EGP | Area | 36 | P/M | 60,000 EGP",
@@ -2538,7 +2603,8 @@
   "06/03/2037 | 41st Installment | 1.83% | 37,500 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 205,200 EGP",
   "Total |  | 100% | 2,052,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 216,000 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 129,600 EGP",
+  "2029 | Maintenance – صيانة | 4% | 86,400 EGP"
  ],
  "B-20-04-S8|3|2MDY|d0": [
   "Unit price | 2,160,000 EGP | Area | 36 | P/M | 60,000 EGP",
@@ -2563,7 +2629,8 @@
   "06/06/2029 | 11th Installment | 8.33% | 162,000 EGP",
   "06/09/2029 | 12th Installment | 8.33% | 162,000 EGP",
   "Total |  | 100% | 1,944,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 216,000 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 129,600 EGP",
+  "2029 | Maintenance – صيانة | 4% | 86,400 EGP"
  ],
  "B-20-04-S8|5|2MDY|d0": [
   "Unit price | 2,160,000 EGP | Area | 36 | P/M | 60,000 EGP",
@@ -2595,7 +2662,8 @@
   "06/06/2031 | 19th Installment | 5% | 108,000 EGP",
   "06/09/2031 | 20th Installment | 5% | 108,000 EGP",
   "Total |  | 100% | 2,160,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 216,000 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 129,600 EGP",
+  "2029 | Maintenance – صيانة | 4% | 86,400 EGP"
  ],
  "B-20-04-S8|8|2MDY|d0": [
   "Unit price | 2,160,000 EGP | Area | 36 | P/M | 60,000 EGP",
@@ -2643,7 +2711,8 @@
   "06/03/2035 | 33rd Installment | 2.62% | 56,600 EGP",
   "ما قبل الأستلام | Delivery Batch | 5% | 108,000 EGP",
   "Total |  | 100% | 2,160,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 216,000 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 129,600 EGP",
+  "2029 | Maintenance – صيانة | 4% | 86,400 EGP"
  ],
  "B-20-04-S8|10|2MDY|d0": [
   "Unit price | 2,160,000 EGP | Area | 36 | P/M | 60,000 EGP",
@@ -2699,7 +2768,8 @@
   "06/03/2037 | 41st Installment | 1.88% | 40,500 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 216,000 EGP",
   "Total |  | 100% | 2,160,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 216,000 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 129,600 EGP",
+  "2029 | Maintenance – صيانة | 4% | 86,400 EGP"
  ],
  "B-20-04-S8|cash|2MDY|d0": [
   "Unit price | 2,160,000 EGP | Area | 36 | P/M | 60,000 EGP",
@@ -2712,7 +2782,8 @@
   "Date | Descraption | Percentage | Amount",
   "06/12/2026 | Cash Payment | 100% | 2,160,000 EGP",
   "Total |  | 100% | 2,160,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 216,000 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 129,600 EGP",
+  "2029 | Maintenance – صيانة | 4% | 86,400 EGP"
  ],
  "B-20-04-S8|10|2MDY|d5": [
   "Unit price | 2,160,000 EGP | Area | 36 | P/M | 60,000 EGP",
@@ -2769,7 +2840,8 @@
   "06/03/2037 | 41st Installment | 1.83% | 37,500 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 205,200 EGP",
   "Total |  | 100% | 2,052,000 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 216,000 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 129,600 EGP",
+  "2029 | Maintenance – صيانة | 4% | 86,400 EGP"
  ],
  "A-39-02-06|3|normal|d0": [
   "Unit price | 5,962,500 EGP | Area | 112.5 | P/M | 53,000 EGP",
@@ -2794,7 +2866,8 @@
   "06/06/2029 | 11th Installment | 8.33% | 447,200 EGP",
   "06/09/2029 | 12th Installment | 8.33% | 447,050 EGP",
   "Total |  | 100% | 5,366,250 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 596,250 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 357,750 EGP",
+  "2029 | Maintenance – صيانة | 4% | 238,500 EGP"
  ],
  "A-39-02-06|5|normal|d0": [
   "Unit price | 5,962,500 EGP | Area | 112.5 | P/M | 53,000 EGP",
@@ -2826,7 +2899,8 @@
   "06/06/2031 | 19th Installment | 5% | 298,100 EGP",
   "06/09/2031 | 20th Installment | 5.01% | 298,600 EGP",
   "Total |  | 100% | 5,962,500 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 596,250 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 357,750 EGP",
+  "2029 | Maintenance – صيانة | 4% | 238,500 EGP"
  ],
  "A-39-02-06|8|normal|d0": [
   "Unit price | 5,962,500 EGP | Area | 112.5 | P/M | 53,000 EGP",
@@ -2874,7 +2948,8 @@
   "06/03/2035 | 33rd Installment | 2.65% | 157,800 EGP",
   "ما قبل الأستلام | Delivery Batch | 5% | 298,100 EGP",
   "Total |  | 100% | 5,962,500 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 596,250 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 357,750 EGP",
+  "2029 | Maintenance – صيانة | 4% | 238,500 EGP"
  ],
  "A-39-02-06|10|normal|d0": [
   "Unit price | 5,962,500 EGP | Area | 112.5 | P/M | 53,000 EGP",
@@ -2930,7 +3005,8 @@
   "06/03/2037 | 41st Installment | 1.87% | 111,600 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 596,300 EGP",
   "Total |  | 100% | 5,962,500 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 596,250 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 357,750 EGP",
+  "2029 | Maintenance – صيانة | 4% | 238,500 EGP"
  ],
  "A-39-02-06|cash|normal|d0": [
   "Unit price | 5,962,500 EGP | Area | 112.5 | P/M | 53,000 EGP",
@@ -2943,7 +3019,8 @@
   "Date | Descraption | Percentage | Amount",
   "06/12/2026 | Cash Payment | 100% | 5,962,500 EGP",
   "Total |  | 100% | 5,962,500 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 596,250 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 357,750 EGP",
+  "2029 | Maintenance – صيانة | 4% | 238,500 EGP"
  ],
  "A-39-02-06|10|normal|d5": [
   "Unit price | 5,962,500 EGP | Area | 112.5 | P/M | 53,000 EGP",
@@ -3000,7 +3077,8 @@
   "06/03/2037 | 41st Installment | 1.88% | 106,575 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 566,400 EGP",
   "Total |  | 100% | 5,664,375 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 596,250 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 357,750 EGP",
+  "2029 | Maintenance – صيانة | 4% | 238,500 EGP"
  ],
  "A-39-02-06|3|2MDY|d0": [
   "Unit price | 5,962,500 EGP | Area | 112.5 | P/M | 53,000 EGP",
@@ -3025,7 +3103,8 @@
   "06/06/2029 | 11th Installment | 8.33% | 447,200 EGP",
   "06/09/2029 | 12th Installment | 8.33% | 447,050 EGP",
   "Total |  | 100% | 5,366,250 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 596,250 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 357,750 EGP",
+  "2029 | Maintenance – صيانة | 4% | 238,500 EGP"
  ],
  "A-39-02-06|5|2MDY|d0": [
   "Unit price | 5,962,500 EGP | Area | 112.5 | P/M | 53,000 EGP",
@@ -3057,7 +3136,8 @@
   "06/06/2031 | 19th Installment | 5% | 298,100 EGP",
   "06/09/2031 | 20th Installment | 5.01% | 298,600 EGP",
   "Total |  | 100% | 5,962,500 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 596,250 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 357,750 EGP",
+  "2029 | Maintenance – صيانة | 4% | 238,500 EGP"
  ],
  "A-39-02-06|8|2MDY|d0": [
   "Unit price | 5,962,500 EGP | Area | 112.5 | P/M | 53,000 EGP",
@@ -3105,7 +3185,8 @@
   "06/03/2035 | 33rd Installment | 2.65% | 157,800 EGP",
   "ما قبل الأستلام | Delivery Batch | 5% | 298,100 EGP",
   "Total |  | 100% | 5,962,500 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 596,250 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 357,750 EGP",
+  "2029 | Maintenance – صيانة | 4% | 238,500 EGP"
  ],
  "A-39-02-06|10|2MDY|d0": [
   "Unit price | 5,962,500 EGP | Area | 112.5 | P/M | 53,000 EGP",
@@ -3161,7 +3242,8 @@
   "06/03/2037 | 41st Installment | 1.87% | 111,600 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 596,300 EGP",
   "Total |  | 100% | 5,962,500 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 596,250 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 357,750 EGP",
+  "2029 | Maintenance – صيانة | 4% | 238,500 EGP"
  ],
  "A-39-02-06|cash|2MDY|d0": [
   "Unit price | 5,962,500 EGP | Area | 112.5 | P/M | 53,000 EGP",
@@ -3174,7 +3256,8 @@
   "Date | Descraption | Percentage | Amount",
   "06/12/2026 | Cash Payment | 100% | 5,962,500 EGP",
   "Total |  | 100% | 5,962,500 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 596,250 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 357,750 EGP",
+  "2029 | Maintenance – صيانة | 4% | 238,500 EGP"
  ],
  "A-39-02-06|10|2MDY|d5": [
   "Unit price | 5,962,500 EGP | Area | 112.5 | P/M | 53,000 EGP",
@@ -3231,6 +3314,7 @@
   "06/03/2037 | 41st Installment | 1.88% | 106,575 EGP",
   "ما قبل الأستلام | Delivery Batch | 10% | 566,400 EGP",
   "Total |  | 100% | 5,664,375 EGP",
-  "2029 | Maintenace – مقايسات وصيانة | 10% | 596,250 EGP"
+  "2029 | Utility Meters – مقايسات | 6% | 357,750 EGP",
+  "2029 | Maintenance – صيانة | 4% | 238,500 EGP"
  ]
 }
