@@ -35,7 +35,7 @@ const BT=[
  (d,N,ph)=>'أهلاً يا جماعة 👋\nلو عندكم عميل بيدور على '+d.kind+' في العلمين الجديدة، عندي '+d.kind+' '+d.area+' م² في بالميرا ريزيدنس – '+d.fl+(d.view?' – '+d.view:'')+'.\n\nأنظمة السداد:\n✅ 5% مقدم – 8 سنين\n✅ 10% مقدم – 10 سنين\n\nكلموني وأبعتلكم المسقط والسعر'+ph,
  (d,N,ph)=>'📣 تحديث المتاح – بالميرا ريزيدنس\n'+N+' وحدة متاحة النهارده في العلمين الجديدة.\n\nأبرزهم: '+d.kind+' '+d.area+' م² – عمارة '+d.bld+'\n\nمحتاج صورة المتاح بالأسعار ونظام السداد؟ ابعتلي وأبعتهالك فورًا 📲'+ph,
  (d,N,ph)=>hi()+' يا شركاء النجاح 🤝\nبالميرا ريزيدنس – العلمين الجديدة\n'+d.kind+' '+d.area+' م²'+(d.ex?' + '+d.ex[0]+' '+d.ex[1]+' م²':'')+' – '+d.fl+'\n\nتقسيط لحد 10 سنين ومقدم يبدأ من 5%.\nلو عندك عميل جاد كلمني ونرتب زيارة للموقع'+ph];
-function brokerText(s){const day=plan(s),d=desc(day.unit),N=pool().length,ph=rphone(),nm=rname();const sig=ph?'\n\n📞 '+(nm?nm+' – ':'')+ph:'\n\n📞 16339';
+function brokerText(s){const day=plan(s),d=desc(day.unit),N=pool().length,ph=rphone(),nm=rname();const sig=ph?'\n\n📞 '+(nm?nm+' – ':'')+ph:((typeof hotOn==='function'&&hotOn()?'16339':'')?'\n\n📞 16339':'');
  if(!d)return hi()+' يا شباب 🌴\nبالميرا ريزيدنس – العلمين الجديدة\nفيه وحدات متاحة بأنظمة سداد لحد 10 سنين ومقدم يبدأ من 5%.\nابعتلي وأبعتلك المتاح بالأسعار 📲'+sig;
  return BT[(day.bt+(day.bv||0))%BT.length](d,N,sig)}
 
