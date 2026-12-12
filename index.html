@@ -445,6 +445,7 @@ body.m-winter{--mdEmo:"☕"}body.m-isra{--mdEmo:"✨"}body.m-ramadan{--mdEmo:"�
 <div><label>تاريخ التعاقد</label><input type="date" id="contract"></div>
 <div><label>تاريخ أول قسط</label><input type="date" id="first"></div>
 <div><label>Launch Discount %</label><input type="number" id="disc" min="0" max="100" step="0.1" value="0"></div>
+<div id="sdOvW" hidden><label id="sdOvL">خصم النظام % – للأونر بس</label><input type="number" id="sdOv" min="0" max="50" step="0.5" placeholder="سيبها فاضية = الأساسي" inputmode="decimal"></div>
 <div><label>أو السعر بعد الخصم (اختياري)</label><input type="number" id="netT" min="0" step="1000" placeholder="اكتب السعر والخصم يتحسب لوحده" inputmode="numeric"></div>
 <div id="dpBox" style="display:none"><label id="dpLbl">دفعة المقدم (جنيه)</label><input type="number" id="dp" min="0" step="1000" value="0"><label id="ddW" style="display:none;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--ink);cursor:pointer"><input type="checkbox" id="ddChk" checked onchange="render()" style="width:20px;height:20px;margin:0"> المقدم ياخد خصم بنفس نسبته على المتبقي</label></div>
 </div>
@@ -603,7 +604,7 @@ body.m-winter{--mdEmo:"☕"}body.m-isra{--mdEmo:"✨"}body.m-ramadan{--mdEmo:"�
 </div>
 
 <script src="data/logos.72a66f2b.js"></script>
-<script src="js/core.js?h=fa2bfb36"></script>
+<script src="js/core.js?h=ec9c1122"></script>
 <script>
 const OFFER_URL='media/offer.daad0847.html';
 function planBlob(u){const base=drawBase(u);if(!base)return Promise.reject(new Error('nodraw'));
@@ -1564,7 +1565,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
 <script>(function(){function vName(v){var m=String(v||"").match(/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})/);return m?"نسخة "+(+m[3])+"/"+(+m[2])+" – "+m[4]+":"+m[5]:String(v||"")}
-var V="20261211-191141";window.PP_VER=V;window.ppVerName=function(){return vName(V)};
+var V="20261212-094349";window.PP_VER=V;window.ppVerName=function(){return vName(V)};
 function paintV(){[].forEach.call(document.querySelectorAll(".vName"),function(e){e.textContent=vName(V)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paintV);else paintV();setTimeout(paintV,1500);
 /* زرار «تحديث»: بيمسح النسخة المحفوظة على الجهاز ويجيب آخر نسخة من الموقع على طول */
 window.ppUpdate=function(btn){if(btn){btn.disabled=true;btn.innerHTML="⏳ جاري التحديث…"}
