@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>كروت بالميرا – Wallet</title>
+<link rel="icon" href="../media/icon-192.png">
+<link rel="apple-touch-icon" href="../media/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--em:#0b4a42;--em2:#0f5c52;--gold:#c9a85f;--gold2:#e7cf96;--bg:#071d1a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,#0f3b35 0,var(--bg) 70%);color:#fff;font-family:Cairo,Tahoma,sans-serif;min-height:100vh;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 40px}
+.wrap{max-width:440px;margin:0 auto}
+.tabs{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(231,207,150,.2);border-radius:16px;padding:4px;margin:6px 0 18px}
+.tabs button{flex:1;border:0;background:none;color:#cfd9d6;font:700 15px Cairo,sans-serif;padding:10px;border-radius:12px}
+.tabs button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#14302b}
+.card{border-radius:22px;padding:22px 20px 24px;background:linear-gradient(160deg,#0f5c52 0%,#0b4a42 45%,#06332d 100%);border:1px solid rgba(231,207,150,.35);box-shadow:0 20px 50px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:-40% -30% auto auto;width:300px;height:300px;background:radial-gradient(circle,rgba(231,207,150,.18),transparent 65%)}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.hd img{height:46px}
+.tag{text-align:left;direction:ltr}
+.tag small{display:block;font:600 11px Cinzel,serif;letter-spacing:2px;color:var(--gold2);opacity:.85}
+.tag b{font:600 20px Cinzel,serif;color:#fff;letter-spacing:1px}
+.big{text-align:center;margin:26px 0 8px;position:relative}
+.big img{width:62%;max-width:230px}
+.f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 22px;position:relative}
+.f div{text-align:center}.f small{display:block;font:700 10.5px Cairo;color:var(--gold2);letter-spacing:.5px}
+.f span{font-size:12.5px;line-height:1.4;display:block}
+.qr{background:#fff;border-radius:16px;padding:12px;width:62%;max-width:230px;margin:0 auto;display:block;position:relative}
+.qr img{width:100%;display:block}
+.cap{text-align:center;color:#cfd9d6;font-size:12.5px;margin-top:10px;position:relative}
+.how{margin-top:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px}
+.how h3{margin:0 0 8px;color:var(--gold2);font-size:16px}
+.how ol{margin:0;padding-inline-start:20px;line-height:1.9;font-size:14px;color:#e4ecea}
+.dl{display:flex;gap:8px;margin-top:14px}
+.dl a{flex:1;text-align:center;text-decoration:none;font:700 14px Cairo;padding:11px;border-radius:12px;background:rgba(231,207,150,.15);color:var(--gold2);border:1px solid rgba(231,207,150,.35)}
+.hid{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="tabs"><button class="on" data-k="client">👤 كارت العميل</button><button data-k="broker">🤝 كارت البروكر</button></div>
+
+ <div class="card" id="client">
+  <div class="hd"><img src="../media/logo_pal_white.png" alt="Palmeira"><div class="tag"><small>MEMBER</small><b>CLIENT</b></div></div>
+  <div class="f">
+   <div><small>PROJECT</small><span>Palmeira Residence</span></div>
+   <div><small>LOCATION</small><span>New Alamein</span></div>
+   <div><small>SCAN</small><span>كل تفاصيل المشروع</span></div>
+  </div>
+  <div class="qr"><img src="qr_client.png" alt="QR العميل"></div>
+  <div class="cap">اعمل اسكان وشوف بالميرا كاملة</div>
+ </div>
+
+ <div class="card hid" id="broker">
+  <div class="hd"><img src="../media/logo_pal_white.png" alt="Palmeira"><div class="tag"><small>PARTNER</small><b>BROKER</b></div></div>
+  <div class="f">
+   <div><small>PROJECT</small><span>Palmeira Residence</span></div>
+   <div><small>DEVELOPER</small><span>المعمرون العرب</span></div>
+   <div><small>SCAN</small><span>دليل البروكر والعمولة</span></div>
+  </div>
+  <div class="qr"><img src="qr_broker.png" alt="QR البروكر"></div>
+  <div class="cap">اعمل اسكان وشوف كل حاجة تخص البروكر</div>
+ </div>
+
+ <div class="how">
+  <h3>📲 تضيفه على Apple Wallet إزاي</h3>
+  <ol>
+   <li>خد سكرين شوت للكارت ده (أو نزّل الـ QR من تحت).</li>
+   <li>افتح <b>Wallet</b> ← دوس <b>+</b> ← <b>Create a Pass</b>.</li>
+   <li>اختار الصورة من الألبوم، والموبايل هيقرا الـ QR لوحده.</li>
+   <li>اختار قالب <b>Membership</b>، خلي اللون أخضر غامق، واكتب الاسم <b>Palmeira – Client</b> أو <b>Palmeira – Broker</b>، وحط اللوجو.</li>
+   <li>كرر نفس الخطوات للكارت التاني.</li>
+  </ol>
+  <div class="dl"><a href="qr_client.png" download>⬇️ العميل</a><a href="qr_broker.png" download>⬇️ البروكر</a><a href="../media/logo_pal_green.png" download>⬇️ اللوجو</a></div>
+ </div>
+</div>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['client','broker'].forEach(k=>document.getElementById(k).classList.toggle('hid',k!==b.dataset.k))});
+</script>
+</body>
+</html>
