@@ -79,14 +79,19 @@ function body(c,pro){const b={
  sharingProhibited:false,colorPreset:'green'};
  if(pro){b.color='#0b4a42';b.logoURL=BASE+'media/logo_pal_white.png';b.stripURL=BASE+'wallet/strip.png'}else b.logoText='PALMEIRA';
  return b}
+async function call(ep,key,b){const r=await fetch(API+ep,{method:'POST',mode:'cors',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify(b)});return r}
+function b2u(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:'application/vnd.apple.pkpass'}))}
 async function make(key,k){let last='';
  for(const pro of [true,false]){
-  const r=await fetch(API+'/api/passes',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify(body(CARDS[k],pro))});
-  const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}
-  if(r.ok&&j){if(j.shareUrl)return{url:j.shareUrl,pro};if(j.applePass){const bin=atob(j.applePass),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return{url:URL.createObjectURL(new Blob([u],{type:'application/vnd.apple.pkpass'})),pro,blob:1}}}
-  if(r.status===401)throw new Error('المفتاح غلط – اتأكد إنك نسخته كامل');
-  if(r.status===429)throw new Error('خلصت الحد الشهري للمفتاح ده');
-  last='HTTP '+r.status+' '+(t||'').slice(0,160)}
+  for(const ep of ['/api/pkpass','/api/passes']){
+   let r;try{r=await call(ep,key,body(CARDS[k],pro))}catch(e){last=ep+' → '+(e&&e.name||'')+': '+(e&&e.message||e);continue}
+   if(r.status===401)throw new Error('المفتاح غلط – اتأكد إنك نسخته كامل');
+   if(r.status===429)throw new Error('خلصت الحد الشهري للمفتاح ده');
+   if(!r.ok){last=ep+' → HTTP '+r.status+' '+((await r.text())||'').slice(0,160);continue}
+   if(ep==='/api/pkpass'){const pu=r.headers.get('X-Pass-Url'),blob=await r.blob();
+    if(pu)return{url:pu,pro};return{url:URL.createObjectURL(new Blob([blob],{type:'application/vnd.apple.pkpass'})),pro,blob:1}}
+   const j=await r.json().catch(()=>null);if(j&&j.shareUrl)return{url:j.shareUrl,pro};if(j&&j.applePass)return{url:b2u(j.applePass),pro,blob:1};
+   last=ep+' → رد غير متوقع'}}
  throw new Error(last)}
 function show(res){$('#out').classList.remove('hid');const L=[];
  for(const k of ['client','broker']){const x=res[k];if(!x)continue;$('#a_'+k).href=x.url;if(!x.blob)L.push((k==='client'?'Client: ':'Broker: ')+x.url)}
@@ -99,7 +104,7 @@ $('#go').onclick=async()=>{const key=$('#k').value.trim();st.className='st';
  try{const res={};res.client=await make(key,'client');res.broker=await make(key,'broker');
   const saved={};for(const k in res)if(!res[k].blob)saved[k]=res[k];LS.s('ww-passes',JSON.stringify(saved));
   show(res);st.textContent='✅ جاهزين! دوس Add to Wallet على كل كارت'+(res.client.pro?'':'\n(طلعوا باللون الأخضر الجاهز من غير اللوجو)')}
- catch(e){st.className='st er';st.textContent='❌ '+(e&&e.message&&!/Failed to fetch|Load failed/.test(e.message)?e.message:'مش قادرين نوصل للخدمة – جرّب تاني أو ابعتلي سكرين شوت')}
+ catch(e){st.className='st er';st.textContent='❌ '+(e&&e.message||e)+'\n(ابعتلي سكرين شوت للرسالة دي)'}
  $('#go').disabled=false};
 $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText($('#links').textContent);$('#cp').textContent='✅ اتنسخت'}catch(e){}};
 })();
