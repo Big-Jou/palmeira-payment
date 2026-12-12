@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ضيف كروت بالميرا للـ Wallet</title>
+<link rel="icon" href="../media/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--em:#0b4a42;--gold:#c9a85f;--gold2:#e7cf96;--bg:#071d1a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,#0f3b35 0,var(--bg) 70%);color:#fff;font-family:Cairo,Tahoma,sans-serif;min-height:100vh;padding:calc(env(safe-area-inset-top,0px) + 22px) 16px 40px}
+.wrap{max-width:440px;margin:0 auto}
+.top{text-align:center;margin-bottom:18px}.top img{height:54px}
+h1{font-size:21px;margin:10px 0 4px;text-align:center}
+.sub{color:#cfd9d6;font-size:13.5px;text-align:center;margin:0 0 18px}
+.box{background:rgba(255,255,255,.06);border:1px solid rgba(231,207,150,.25);border-radius:18px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:700;color:var(--gold2);font-size:14px;margin-bottom:6px}
+input{width:100%;direction:ltr;text-align:left;font:600 15px ui-monospace,Menlo,monospace;padding:12px;border-radius:12px;border:1px solid rgba(231,207,150,.35);background:#06231f;color:#fff}
+.go{width:100%;margin-top:12px;border:0;border-radius:14px;padding:14px;font:800 16px Cairo,sans-serif;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#14302b}
+.go:disabled{opacity:.6}
+.st{font-size:13.5px;color:#cfd9d6;margin-top:10px;white-space:pre-line}
+.st.er{color:#ffb4a8}
+.card{display:flex;align-items:center;gap:12px;background:linear-gradient(160deg,#0f5c52,#0b4a42 50%,#06332d);border:1px solid rgba(231,207,150,.35);border-radius:18px;padding:14px;margin-bottom:12px}
+.card .t{flex:1}.card b{display:block;font-size:16px}.card small{color:#cfd9d6;font-size:12.5px}
+.add{display:inline-flex;align-items:center;gap:8px;background:#000;color:#fff;text-decoration:none;border-radius:12px;padding:10px 14px;font:700 14px -apple-system,Cairo,sans-serif;border:1px solid #555;white-space:nowrap}
+.add svg{width:20px;height:20px}
+.hid{display:none}
+.lnk{font-size:11.5px;direction:ltr;text-align:left;word-break:break-all;color:#9fb3ae;margin-top:4px}
+.cp{border:0;background:rgba(231,207,150,.15);color:var(--gold2);font:700 13px Cairo;border-radius:10px;padding:8px 12px;margin-top:8px;width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><img src="../media/logo_pal_white.png" alt="Palmeira"></div>
+ <h1>ضيف كروت بالميرا على Apple Wallet</h1>
+ <p class="sub">حط المفتاح مرة واحدة ودوس الزرار – الكارتين هيطلعولك جاهزين بزرار Add</p>
+
+ <div class="box" id="keyBox">
+  <label for="k">مفتاح WalletWallet</label>
+  <input id="k" placeholder="ww_live_..." autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button class="go" id="go">✨ اعمل الكارتين</button>
+  <div class="st" id="st"></div>
+ </div>
+
+ <div id="out" class="hid">
+  <div class="card"><div class="t"><b>👤 كارت العميل</b><small>الاسكان بيفتح تفاصيل المشروع</small></div><a class="add" id="a_client" href="#"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 10h18" stroke="#fff" stroke-width="2"/></svg>Add to Wallet</a></div>
+  <div class="card"><div class="t"><b>🤝 كارت البروكر</b><small>الاسكان بيفتح دليل البروكر</small></div><a class="add" id="a_broker" href="#"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 10h18" stroke="#fff" stroke-width="2"/></svg>Add to Wallet</a></div>
+  <div class="box"><label>لينكات الكروت (ابعتهملي أثبّتهم في صفحة الكروت)</label><div class="lnk" id="links"></div><button class="cp" id="cp">📋 انسخ اللينكات</button></div>
+ </div>
+</div>
+<script>
+(function(){
+const API='https://api.walletwallet.dev',BASE='https://big-jou.github.io/palmeira-payment/';
+const $=s=>document.querySelector(s),st=$('#st');
+const LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const CARDS={
+ client:{kind:'CLIENT',url:BASE+'c.html',s:['PALMEIRA','كل تفاصيل المشروع'],alt:'اعمل اسكان وشوف بالميرا كاملة'},
+ broker:{kind:'BROKER',url:BASE+'b.html',s:['DEVELOPER','المعمرون العرب'],alt:'اعمل اسكان وشوف دليل البروكر'}
+};
+function body(c,pro){const b={
+ barcodeValue:c.url,barcodeFormat:'QR',barcodeAltText:c.alt,
+ organizationName:'Palmeira Residence',description:'Palmeira Residence – '+c.kind,
+ headerFields:[{label:'MEMBER',value:c.kind}],
+ primaryFields:[{label:'NEW ALAMEIN',value:'Palmeira Residence'}],
+ secondaryFields:[{label:c.s[0],value:c.s[1]}],
+ backFields:[{label:'اللينك',value:c.url},{label:'للحجز والاستفسار',value:'01000923809'}],
+ sharingProhibited:false,colorPreset:'green'};
+ if(pro){b.color='#0b4a42';b.logoURL=BASE+'media/logo_pal_white.png';b.stripURL=BASE+'wallet/strip.png'}else b.logoText='PALMEIRA';
+ return b}
+async function make(key,k){let last='';
+ for(const pro of [true,false]){
+  const r=await fetch(API+'/api/passes',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify(body(CARDS[k],pro))});
+  const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}
+  if(r.ok&&j){if(j.shareUrl)return{url:j.shareUrl,pro};if(j.applePass){const bin=atob(j.applePass),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return{url:URL.createObjectURL(new Blob([u],{type:'application/vnd.apple.pkpass'})),pro,blob:1}}}
+  if(r.status===401)throw new Error('المفتاح غلط – اتأكد إنك نسخته كامل');
+  if(r.status===429)throw new Error('خلصت الحد الشهري للمفتاح ده');
+  last='HTTP '+r.status+' '+(t||'').slice(0,160)}
+ throw new Error(last)}
+function show(res){$('#out').classList.remove('hid');const L=[];
+ for(const k of ['client','broker']){const x=res[k];if(!x)continue;$('#a_'+k).href=x.url;if(!x.blob)L.push((k==='client'?'Client: ':'Broker: ')+x.url)}
+ $('#links').textContent=L.join('\n');$('#cp').classList.toggle('hid',!L.length)}
+$('#k').value=LS.g('ww-key')||'';
+try{const old=JSON.parse(LS.g('ww-passes')||'null');if(old)show(old)}catch(e){}
+$('#go').onclick=async()=>{const key=$('#k').value.trim();st.className='st';
+ if(!/^ww_/.test(key)){st.className='st er';st.textContent='الصق المفتاح اللي بيبدأ بـ ww_';return}
+ LS.s('ww-key',key);$('#go').disabled=true;st.textContent='⏳ بنعمل الكارتين…';
+ try{const res={};res.client=await make(key,'client');res.broker=await make(key,'broker');
+  const saved={};for(const k in res)if(!res[k].blob)saved[k]=res[k];LS.s('ww-passes',JSON.stringify(saved));
+  show(res);st.textContent='✅ جاهزين! دوس Add to Wallet على كل كارت'+(res.client.pro?'':'\n(طلعوا باللون الأخضر الجاهز من غير اللوجو)')}
+ catch(e){st.className='st er';st.textContent='❌ '+(e&&e.message&&!/Failed to fetch|Load failed/.test(e.message)?e.message:'مش قادرين نوصل للخدمة – جرّب تاني أو ابعتلي سكرين شوت')}
+ $('#go').disabled=false};
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText($('#links').textContent);$('#cp').textContent='✅ اتنسخت'}catch(e){}};
+})();
+</script>
+</body>
+</html>
