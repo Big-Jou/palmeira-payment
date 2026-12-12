@@ -213,7 +213,7 @@ async function load(){const qs=new URLSearchParams(location.search),id=(qs.get('
  if(!h)throw new Error('empty');return decode(h)}
 async function main(){
  try{D=await load()}catch(e){fail(e&&e.message==='old'?'المتصفح ده قديم شوية ومش قادر يفتح العرض – افتحه من Chrome أو حدّث الموبايل':e&&e.message==='empty'?'اللينك ده ناقص – اطلبه تاني من المندوب':e&&e.message==='gone'?'العرض ده مش موجود – اطلب لينك جديد من المندوب':'مش قادرين نفتح العرض دلوقتي – اتأكد من النت وجرّب تاني');return}
- const nm=D.n?String(D.n).trim():'',R=D.r||{},ph=digits(R.p),wa=ph?(ph.startsWith('+')?ph.slice(1):(ph.startsWith('0')?'2'+ph:ph)):'',img=safeImg(D.d);
+ const nm=D.n?String(D.n).trim():'',R=D.r||{},ph=digits(R.p),wa=ph.length>=8?(ph.startsWith('+')?ph.slice(1):(ph.startsWith('0')?'2'+ph:ph)):'',img=safeImg(D.d);
  document.title='عرض سعر '+(D.c||'')+' – Palmeira';
  if(!Array.isArray(D.s))D.s=[{nm:'',k:D.k||{},p:D.p||[]}];SI=Math.min(Math.max(+D.si||0,0),D.s.length-1);
  let h2='';
@@ -236,7 +236,7 @@ async function main(){
  h2+='<h2>✨ الحياة في بالميرا</h2><div class="gal reveal">'+GAL.map(g=>'<figure><img loading="lazy" src="media/'+g[0]+'" alt=""><figcaption>'+g[1]+'</figcaption></figure>').join('')+'</div>';
  h2+='<h2>🏗️ آخر تطورات الإنشاءات <span class="cnB">نوفمبر 2026</span></h2><p class="cnS">صور حقيقية من موقع المشروع – اسحب يمين وشمال، ودوس على أي صورة تكبّرها</p><div class="cns reveal">'+CONS.map((g,i)=>'<figure data-i="'+i+'"><img loading="lazy" src="media/'+g[0]+'" alt="'+g[1]+'"><figcaption>'+g[1]+'</figcaption></figure>').join('')+'</div><div class="cnD">'+CONS.map((g,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>';
  if(R.n||ph){h2+='<h2>🤝 مستشارك العقاري</h2><div class="rep reveal"><div class="av">'+E(String(R.n||'P').trim().charAt(0))+'</div><div style="flex:1;min-width:0"><small>متابع معاك</small><b>'+E(R.n||'')+'</b>'+(ph?'<div style="direction:ltr;text-align:right;font-size:13px;color:var(--mut)">'+E(R.p)+'</div>':'')+'</div></div>';
-  if(ph)h2+='<div class="acts"><a class="wa" href="https://wa.me/'+E(wa)+'?text='+encodeURIComponent('أهلًا '+(R.n||'')+'، بخصوص عرض السعر للوحدة '+(D.c||'')+(D.ref?' (Ref. '+D.ref+')':''))+'" target="_blank" rel="noopener">💬 واتساب</a><a class="call" href="tel:'+E(ph)+'">📞 اتصل</a></div>'}
+  if(ph)h2+='<div class="acts">'+(wa?'<a class="wa" href="https://wa.me/'+E(wa)+'?text='+encodeURIComponent('أهلًا '+(R.n||'')+'، بخصوص عرض السعر للوحدة '+(D.c||'')+(D.ref?' (Ref. '+D.ref+')':''))+'" target="_blank" rel="noopener">💬 واتساب</a>':'')+'<a class="call" href="tel:'+E(ph)+'">📞 اتصل</a></div>'}
  h2+='<div class="foot"><img src="media/logo_pal_green.png" alt=""><img src="media/logo_ma_green.png" alt=""><br>'+(D.dt?'عرض بتاريخ '+E(D.dt)+' · ':'')+'الأسعار والأنظمة حسب المتاح وقت الحجز ومحتاجة تأكيد من المستشار العقاري</div></main>';
  app.innerHTML=h2;show(SI);document.querySelectorAll('.sysT button').forEach(b=>b.onclick=()=>{show(+b.dataset.i);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})});
 

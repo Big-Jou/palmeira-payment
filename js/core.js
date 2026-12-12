@@ -494,6 +494,7 @@ function dpGet(){const f=$('spDp');if(!AU.on&&SP.ok&&SP.on&&f&&f.value!=='')retu
 /* المقايسات والصيانة: 10% = مقايسات 6% + صيانة 4% • 8% = مقايسات 4% + صيانة 4% – التعديل للأونر بس */
 function mDef(){return(typeof bdOn==='function'&&bdOn()&&!polOn())?{q:4,s:4}:{q:6,s:4}}
 function mSplit(){const d=mDef();if(!(typeof isOwner==='function'&&isOwner()))return d;const g=id=>{const e=$(id);if(!e||e.value==='')return null;const v=parseFloat(e.value);return isFinite(v)&&v>=0&&v<=20?v:null};const q=g('spMQ'),t=g('spMS');return{q:q==null?d.q:q,s:t==null?d.s:t,own:q!=null||t!=null}}
+function mOld(){try{return typeof isOwner==='function'&&isOwner()&&$('spMOld')&&$('spMOld').checked}catch(e){return false}}
 function mPctGet(){const m=mSplit();return m.q+m.s}
 const pctTxt=v=>(Math.round(v*100)/100)+'%';
 function maintPlan(c0,maint){if(!SP.ok)return null;const on=$('spMOn');if(!on||!on.checked)return null;const n=+$('spMN').value===3?3:2,ds=[1,2,3].slice(0,n).map(i=>$('spMD'+i).value);if(ds.some(v=>!v))return{wait:true};const per=r100(maint/n),rows=ds.map((v,i)=>({d:pd(v),a:i==n-1?maint-per*(n-1):per})).sort((a,b)=>a.d-b.d),lim=addM(c0,36);return{rows,lim,bad:rows.filter(x=>x.d>lim||x.d<c0)}}
@@ -590,6 +591,7 @@ function render0(){
  const mp=maintPlan(c0,maint),msig=(mp&&mp.rows)?mp.rows.map(x=>iso(x.d)).join('|'):'',mBlock=!!(mp&&mp.bad&&mp.bad.length&&mAppr!==msig);
  if(mBlock)ALN=['mnt:'+msig,'warnDisc'];
  if(mp&&mp.rows)mp.rows.forEach((x,i)=>body+=`<tr><td>${fd(x.d)}</td><td>Meters &amp; Maintenance ${i+1}/${mp.rows.length} – <span dir="rtl">مقايسات ${pctTxt(mSplit().q)} + صيانة ${pctTxt(mSplit().s)} (قسط ${i+1})</span></td><td class="num">${pc(x.a/I.gross)}</td><td class="num">${fmt(x.a)}</td></tr>`);
+ else if(mOld())body+=`<tr><td>2029</td><td>Maintenance – <span dir="rtl">مقايسات وصيانة</span></td><td class="num">${pctTxt(mPct)}</td><td class="num">${fmt(maint)}</td></tr>`;
  else{const ms=mSplit(),mq=mPct?Math.round(maint*ms.q/mPct):0;body+=`<tr><td>2029</td><td>Utility Meters – <span dir="rtl">مقايسات</span></td><td class="num">${pctTxt(ms.q)}</td><td class="num">${fmt(mq)}</td></tr><tr><td>2029</td><td>Maintenance – <span dir="rtl">صيانة</span></td><td class="num">${pctTxt(ms.s)}</td><td class="num">${fmt(maint-mq)}</td></tr>`}
  const nm=$('name').value.trim()||'—';
  const rCode=I.au?`<tr><td class="k">Unit</td><td colspan="5">${AUTY[I.u.type][1]} – ${AUFL[I.u.fl][1]}</td></tr>`:`<tr><td class="k">Apartment code</td><td colspan="5">${I.u.code}</td></tr>`,rName=`<tr><td class="k ar">الأسم</td><td colspan="5" class="ar">${nm.replace(/</g,'&lt;')}</td></tr>`,swap=CT.on&&(S.n==8||S.n==9);
@@ -623,6 +625,9 @@ ${swap?rName+rCode:rCode+rName}
  try{setTimeout(tafqUpd,0)}catch(e){}
  try{if(!(S.appr&&!approved)&&typeof recQueue==='function')recQueue({unit:curUnitLabel(),sel,sys:S.cash?'كاش':S.adm?auY(AU.extra)+' سنين إداري':S.n==1?'سنة':S.n==2?'سنتين':S.n+' سنين'+(S.semi?' نصف سنوي':'')+(nxOK(S)&&NX?' ('+(NX>0?'+':'')+NX+' كوارتر)':'')+(spAct()||S.psp?' • اسبشيل':'')+(bdK(sel)?(polOn()?' • بالك ديل الشرطة':' • بالك ديل'):'')+(S.ha?' • جمعية الإسكان':''),name:$('name').value.trim(),amt:fmt(S.cash?r.rows[0]:(r.rows.find((x,i)=>i!==1||!(sel==10||sel==8||sel==9))||r.rows[0]))})}catch(e){}
 }
+/* اللينكات اللي الأونر بيعملها: بتطلع باسم فريق المبيعات والخط الساخن إلا لو وافق يظهر اسمه ورقمه */
+function repPub(n,p){try{if(typeof isOwner==='function'&&isOwner()&&localStorage.getItem('pp-own-ident')!=='1')return {n:'فريق مبيعات بالميرا',p:'16339'}}catch(e){}return {n:n,p:p}}
+function ownIdentBox(){try{if(!(typeof isOwner==='function'&&isOwner()))return ''}catch(e){return ''}const on=localStorage.getItem('pp-own-ident')==='1';return '<label style="display:flex;gap:8px;align-items:center;margin:8px 0;font-size:13.5px;font-weight:700;cursor:pointer"><input type="checkbox" data-oi '+(on?'checked':'')+' onchange="try{localStorage.setItem(\'pp-own-ident\',this.checked?\'1\':\'0\')}catch(e){}"> اظهر اسمي ورقمي في اللينك (لو مش متعلّمة: فريق مبيعات بالميرا • الخط الساخن 16339)</label>'}
 function pick(k){if(SYS[k]&&SYS[k].own&&!isOwner())return;if(String(sel)!==String(k)){const e=$('sdOv');if(e)e.value=''}sel=k;approved=isOwner();discAppr=null;if(!firstTouched&&$('contract').value)$('first').value=iso(addM(pd($('contract').value),bdK(k)&&k!='6'&&!(polOn()&&k=='5')&&bdMon(k)?1:(SYS[k].step||3)));render();if(bdK(k)&&k!='6'&&k!='cash'&&!window.BDNOASK){setTimeout(()=>bdQ(k),80);return}if(!(AU.on?unitInfo():BY[$('code').value.trim().toUpperCase()])){needUnit();return}setTimeout(()=>$('plan').scrollIntoView({behavior:'smooth',block:'start'}),60)}
 $('contract').addEventListener('input',()=>{if(!firstTouched&&$('contract').value)$('first').value=iso(addM(pd($('contract').value),(sel&&SYS[sel]&&SYS[sel].step)||3));render()});
 $('first').addEventListener('input',()=>{firstTouched=true;render()});
@@ -711,7 +716,7 @@ function tafqUpd(){const box=$('tafqP');if(!box)return;const s=(typeof CT!=='und
   x.value='';c.textContent='0 / 1000';b.disabled=true;const o=$('fbOk');o.hidden=false;o.textContent=navigator.onLine===false?'✅ اتسجل – هيتبعت أول ما النت يرجع. شكرًا!':'✅ وصل! شكرًا على '+fbType+'ك – الإدارة هتشوفه.';try{snd('ok')}catch(e){}setTimeout(()=>{o.hidden=true},7000)}}
 
 /* ===== آخر 5 بيمنت + ابدأ من جديد ===== */
-const RECF=['code','name','contract','first','disc','netT','m5Sel','dp','ddChk','auType','auFloor','auArea','auPm','auExtra','spOn','spDp','spFreq','spQ','spStart','spYm','spY','spYd','spYrs','spKeep','spExtra','spMPct','spMQ','spMS','sdOv','spMOn','spMN','spMD1','spMD2','spMD3'];
+const RECF=['code','name','contract','first','disc','netT','m5Sel','dp','ddChk','auType','auFloor','auArea','auPm','auExtra','spOn','spDp','spFreq','spQ','spStart','spYm','spY','spYd','spYrs','spKeep','spExtra','spMPct','spMQ','spMS','sdOv','spMOld','spMOn','spMN','spMD1','spMD2','spMD3'];
 const recKey=()=>'pp-recent:'+((typeof SES!=='undefined'&&SES&&SES.email)||'guest');
 const recGet=()=>{try{const a=JSON.parse(localStorage.getItem(recKey())||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
 const recPut=a=>{try{localStorage.setItem(recKey(),JSON.stringify(a.slice(0,5)))}catch(e){}};
@@ -747,7 +752,7 @@ $('recBtn').onclick=()=>{const L=$('recList');L.hidden=!L.hidden;$('recBtn').set
 {let arm=0;const b=$('newBtn');b.onclick=()=>{if(!arm){arm=setTimeout(()=>{arm=0;b.classList.remove('arm');b.textContent='🔄 ابدأ بيمنت جديد'},3000);b.classList.add('arm');b.textContent='⚠️ متأكد؟ اضغط تاني لمسح كل البيانات';return}clearTimeout(arm);arm=0;b.classList.remove('arm');b.textContent='🔄 ابدأ بيمنت جديد';recReset()}}
 window.addEventListener("load",()=>{recCapDef();recDraw()});
 $('spMPctR').addEventListener('click',()=>{['spMQ','spMS'].forEach(i=>$(i).value='');render()});
-['spDp','spYd','spYm','spMOn','spMN','spMD1','spMD2','spMD3','spMQ','spMS','sdOv'].forEach(i=>{$(i).addEventListener('input',render);$(i).addEventListener('change',render)});
+['spDp','spYd','spYm','spMOn','spMN','spMD1','spMD2','spMD3','spMQ','spMS','sdOv','spMOld'].forEach(i=>{$(i).addEventListener('input',render);$(i).addEventListener('change',render)});
 const PLIM=1054;
 function mpPack(wrap){const ps=[...wrap.querySelectorAll('.paper.one,.paper.mp')];if(!ps.length)return;const p0=ps[0];
  const logos=(p0.querySelector('.plogos')||{outerHTML:''}).outerHTML,h=p0.querySelector('h3').cloneNode(true);h.querySelectorAll('small.cont').forEach(x=>x.remove());const ttl=h.innerHTML.trim();

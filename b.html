@@ -191,7 +191,7 @@ const dec=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeUR
 const qid=(new URLSearchParams(location.search).get('i')||'').replace(/[^\w-]/g,'');
 if(qid){$('#app').innerHTML='<div style="min-height:100vh;display:grid;place-items:center;color:#e9cf8e;font-weight:700">⏳ بنجهّز عرض بالميرا…</div>';try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'linkGet',id:qid,pv:new URLSearchParams(location.search).get('pv')==='1'?1:0})}).then(x=>x.json());if(r&&r.ok&&r.data)R=dec(r.data)||{}}catch(e){}}
 try{const h=location.hash.slice(1),m=h.match(/(?:^|&)r=([\w-]+)/);if(m){const s=m[1].replace(/-/g,'+').replace(/_/g,'/');R=JSON.parse(decodeURIComponent(escape(atob(s+'==='.slice((s.length+3)%4)))))||{}}}catch(e){R={}}
-const ph=String(R.p||'').replace(/[^\d+]/g,''),wa=ph?(ph.startsWith('+')?ph.slice(1):ph.startsWith('0')?'2'+ph:ph):'',rn=String(R.n||'').slice(0,60);
+const ph=String(R.p||'').replace(/[^\d+]/g,''),wa=ph.length>=8?(ph.startsWith('+')?ph.slice(1):ph.startsWith('0')?'2'+ph:ph):'',rn=String(R.n||'').slice(0,60);
 const fmt=n=>Math.round(+n||0).toLocaleString('en-US');
 const sec=(id,kick,title,sub,body)=>'<section id="'+id+'"><div class="wrap"><div class="rv"><div class="kick">'+kick+'</div><h2>'+title+'</h2>'+(sub?'<p class="sub">'+sub+'</p>':'')+'</div><div class="rv">'+body+'</div></div></section>';
 const NAV=[['pitch','بالميرا في دقيقة'],['v3d','فيديو 3D'],['why','ليه بالميرا'],['dev','المطور'],['loc','الموقع'],['mp','الماستر بلان'],['units','الوحدات'],['sys','أنظمة السداد'],['com','عمولتك'],['legal','اطمّن قانونيًا'],['faq','أسئلة العملاء']];
@@ -241,9 +241,9 @@ h+=sec('faq','OBJECTIONS','العميل هيسألك… <span class="gold">وا�
  '<div class="faq">'+B.obj.map(o=>'<details><summary>'+E(o[0])+'</summary><p>'+E(o[1])+'</p></details>').join('')+'</div>'+
  
  '<div class="cta"><div class="av">'+E((rn||'P').trim().charAt(0))+'</div><h3>'+(rn?E(rn):'فريق مبيعات بالميرا')+'</h3><p>'+(rn?'فريق مبيعات بالميرا – كلّمني وأنا أبعتلك المتاح والبيمنت في دقايق':'كلّم اللي بعتلك اللينك')+'</p>'+
- (ph?'<div class="b2"><a class="btn w" href="https://wa.me/'+E(wa)+'" target="_blank" rel="noopener">💬 واتساب</a><a class="btn g" href="tel:'+E(ph)+'">📞 اتصل</a></div><div style="direction:ltr;margin-top:8px;color:var(--mut);font-weight:700">'+E(R.p)+'</div>':'')+'</div>');
+ (ph?'<div class="b2">'+(wa?'<a class="btn w" href="https://wa.me/'+E(wa)+'" target="_blank" rel="noopener">💬 واتساب</a>':'')+'<a class="btn g" href="tel:'+E(ph)+'">📞 اتصل</a></div><div style="direction:ltr;margin-top:8px;color:var(--mut);font-weight:700">'+E(R.p)+'</div>':'')+'</div>');
 h+='<div class="foot"><img src="media/logo_pal_white.png" alt=""><img src="media/logo_ma_white.png" alt=""><br>Palmeira Residence – New Alamein • المعمرون العرب<br>المعلومات للتعريف بالمشروع والأسعار والأنظمة حسب المتاح وقت الحجز</div>';
-h+=(ph?'<div class="fab" id="fab"><a class="btn w" href="https://wa.me/'+E(wa)+'" target="_blank" rel="noopener">💬 واتساب '+E(rn.split(' ')[0])+'</a><a class="btn g" href="tel:'+E(ph)+'">📞 اتصل</a></div>':'');
+h+=(ph?'<div class="fab" id="fab">'+(wa?'<a class="btn w" href="https://wa.me/'+E(wa)+'" target="_blank" rel="noopener">💬 واتساب '+E(rn.split(' ')[0])+'</a>':'')+'<a class="btn g" href="tel:'+E(ph)+'">📞 اتصل</a></div>':'');
 $('#app').innerHTML=h;try{window.AER&&AER.mount(document.getElementById('aerB'))}catch(e){}
 /* reveal + counters */
 const cnt=el=>{const t=+el.dataset.n,sm=el.querySelector('small').outerHTML,dec=String(t).includes('.')?1:0,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1400),v=t*(1-Math.pow(1-k,3));el.innerHTML=(dec?v.toFixed(1):Math.round(v).toLocaleString('en-US'))+sm;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};

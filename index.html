@@ -475,7 +475,7 @@ body.m-winter{--mdEmo:"☕"}body.m-isra{--mdEmo:"✨"}body.m-ramadan{--mdEmo:"�
 </div>
 <div id="spFH" class="hint" style="display:none;margin-top:10px;font-weight:700"></div><div id="spYauto" class="hint" style="display:none;margin-top:10px;font-weight:700"></div>
 <div class="hint" style="margin-top:8px">"تلقائي": البرنامج بيحسب دفعة آخر كل سنة بحيث النسبة المدفوعة بعد المدة تساوي النظام العادي – يعني تعرف العميل هيفضل عليه كام آخر السنة بعد ما يدفع الكوارتر اللي اختاره.</div>
-<div class="bdKeep" style="margin-top:16px;padding-top:12px;border-top:1px dashed var(--line,#ccc)"><input type="hidden" id="spMPct" value=""><div id="mOwn" hidden><div class="grid" style="margin-bottom:8px"><div><label>مقايسات (%) – أونر بس</label><input type="number" id="spMQ" min="0" max="20" step="0.5" placeholder="6"></div><div><label>صيانة (%) – أونر بس</label><input type="number" id="spMS" min="0" max="20" step="0.5" placeholder="4"></div><div style="align-self:end"><button type="button" class="btn gold" id="spMPctR" style="padding:9px 16px">رجّع النسب الأساسية</button></div></div></div><label style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink)"><input type="checkbox" id="spMOn" style="width:20px;height:20px"> تقسيط المقايسات والصيانة (اختياري)</label>
+<div class="bdKeep" style="margin-top:16px;padding-top:12px;border-top:1px dashed var(--line,#ccc)"><input type="hidden" id="spMPct" value=""><div id="mOwn" hidden><label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);margin-bottom:8px;cursor:pointer"><input type="checkbox" id="spMOld" style="width:18px;height:18px"> الوضع القديم – المقايسات والصيانة في سطر واحد (أونر بس)</label><div class="grid" style="margin-bottom:8px"><div><label>مقايسات (%) – أونر بس</label><input type="number" id="spMQ" min="0" max="20" step="0.5" placeholder="6"></div><div><label>صيانة (%) – أونر بس</label><input type="number" id="spMS" min="0" max="20" step="0.5" placeholder="4"></div><div style="align-self:end"><button type="button" class="btn gold" id="spMPctR" style="padding:9px 16px">رجّع النسب الأساسية</button></div></div></div><label style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink)"><input type="checkbox" id="spMOn" style="width:20px;height:20px"> تقسيط المقايسات والصيانة (اختياري)</label>
 <div class="grid" style="margin-top:10px">
 <div><label>عدد الأقساط</label><select id="spMN"><option value="2">قسطين</option><option value="3">3 أقساط</option></select></div>
 <div><label>تاريخ القسط 1</label><input type="date" id="spMD1"></div>
@@ -604,7 +604,7 @@ body.m-winter{--mdEmo:"☕"}body.m-isra{--mdEmo:"✨"}body.m-ramadan{--mdEmo:"�
 </div>
 
 <script src="data/logos.72a66f2b.js"></script>
-<script src="js/core.js?h=ec9c1122"></script>
+<script src="js/core.js?h=6ee4ade6"></script>
 <script>
 const OFFER_URL='media/offer.daad0847.html';
 function planBlob(u){const base=drawBase(u);if(!base)return Promise.reject(new Error('nodraw'));
@@ -1565,7 +1565,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
 <script>(function(){function vName(v){var m=String(v||"").match(/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})/);return m?"نسخة "+(+m[3])+"/"+(+m[2])+" – "+m[4]+":"+m[5]:String(v||"")}
-var V="20261212-094349";window.PP_VER=V;window.ppVerName=function(){return vName(V)};
+var V="20261212-104138";window.PP_VER=V;window.ppVerName=function(){return vName(V)};
 function paintV(){[].forEach.call(document.querySelectorAll(".vName"),function(e){e.textContent=vName(V)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paintV);else paintV();setTimeout(paintV,1500);
 /* زرار «تحديث»: بيمسح النسخة المحفوظة على الجهاز ويجيب آخر نسخة من الموقع على طول */
 window.ppUpdate=function(btn){if(btn){btn.disabled=true;btn.innerHTML="⏳ جاري التحديث…"}
@@ -1623,7 +1623,7 @@ function guide(){var and=/android/i.test(navigator.userAgent),iosAny=/iphone|ipa
 window.pwaInstall=function(){if(ev){ev.prompt();ev.userChoice.then(function(){ev=null;bar.classList.remove('on')});return}guide()};
 document.getElementById('pwaGo').onclick=window.pwaInstall;
 })();</script>
-<script src="js/lnk.js?h=21fb5800"></script>
+<script src="js/lnk.js?h=f2c52615"></script>
 <style id="tbV2">
 /* شريط التنقل – شكل جديد: عايم، أيقونات خطية موحّدة، والتاب المختار في كبسولة */
 @media (max-width:760px){
@@ -1748,6 +1748,6 @@ OneSignalDeferred.push(async function(OS){
 <script src="js/xlg.js?h=a692d32d"></script>
 <script src="js/bkdata.js?h=8b828ef2"></script>
 <script src="js/aer.js?h=3ff0dbb0"></script>
-<script src="js/brk.js?h=9937754d"></script>
+<script src="js/brk.js?h=db44e876"></script>
 </body>
 </html>

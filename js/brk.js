@@ -52,14 +52,14 @@ const TY=[['استوديو',u=>/studio/i.test(u.type)||/studio/i.test(u.spec)],[
 function avail(){const out=[];try{const L=U.filter(u=>u.st==='Available'&&!(typeof isHA==='function'&&isHA(u))&&!(typeof isBulk==='function'&&isBulk(u)));
  TY.forEach(([t,f])=>{const a=L.filter(f);if(!a.length)return;const ar=a.map(u=>+u.ua||0),pr=a.map(u=>+u.price||0).filter(x=>x>0);out.push([t,a.length,Math.min(...ar),Math.max(...ar),pr.length?Math.min(...pr):0])})}catch(e){}return out}
 const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-function bLink(ph){const d=new Date(),R={n:rn(),p:ph||'',d:('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear(),a:avail()};
+function bLink(ph){const d=new Date(),R={...(typeof repPub==='function'?repPub(rn(),ph||''):{n:rn(),p:ph||''}),d:('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear(),a:avail()};
  return location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'')+'b.html#r='+b64(JSON.stringify(R))}
 /* لينك قصير: بيتسجل على السيرفر (زي لينك العميل) → b.html?i=ID – ولو السيرفر مش متاح بيرجع اللينك الطويل */
-async function bShort(ph){const R={n:rn(),p:ph||'',d:new Date().toLocaleDateString('en-GB'),a:avail()},base=location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');
+async function bShort(ph){const R={...(typeof repPub==='function'?repPub(rn(),ph||''):{n:rn(),p:ph||''}),d:new Date().toLocaleDateString('en-GB'),a:avail()},base=location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');
  try{if(window.lkReg&&window.lkNewId){const id=lkNewId();const ok=await lkReg(id,'عرض البروكر','بالميرا للبروكرز',b64(JSON.stringify(R)));if(ok)return base+'b.html?i='+id}}catch(e){}
  return bLink(ph)}
 function share(){const ph=LS(phK())||'';const o=document.createElement('div');o.id='bkSh';o.setAttribute('data-noi18n','');
- o.innerHTML='<div class="b"><h3>📤 ابعت عرض بالميرا للبروكر</h3><p>لينك فيه المطور والموقع والماستر بلان والوحدات المتاحة النهارده وأنظمة السداد والعمولة – وبيانات تواصلك علشان يكلمك. ولما يفتحه هيجيلك إشعار 🔔</p><label>رقمك (البروكر يكلمك منه)</label><input id="bkPh" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" value="'+E(ph)+'"><label>رقم البروكر (اختياري – علشان يفتح الشات على طول)</label><input id="bkTo" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"><div class="lk" id="bkLk">⏳ بيتعمل اللينك…</div><div class="bt"><a class="wa dis" id="bkWa" target="_blank" rel="noopener">💬 ابعته واتساب</a><button type="button" class="cp dis" id="bkCp">📋 انسخ الرسالة</button><a class="pv" id="bkPv" target="_blank" rel="noopener">👁️ شوفه زي البروكر</a>'+(navigator.share?'<button type="button" class="sh dis" id="bkSs">📤 مشاركة</button>':'')+'</div></div>';
+ o.innerHTML='<div class="b"><h3>📤 ابعت عرض بالميرا للبروكر</h3><p>لينك فيه المطور والموقع والماستر بلان والوحدات المتاحة النهارده وأنظمة السداد والعمولة – وبيانات تواصلك علشان يكلمك. ولما يفتحه هيجيلك إشعار 🔔</p><label>رقمك (البروكر يكلمك منه)</label><input id="bkPh" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" value="'+E(ph)+'">'+(typeof ownIdentBox==='function'?ownIdentBox():'')+'<label>رقم البروكر (اختياري – علشان يفتح الشات على طول)</label><input id="bkTo" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"><div class="lk" id="bkLk">⏳ بيتعمل اللينك…</div><div class="bt"><a class="wa dis" id="bkWa" target="_blank" rel="noopener">💬 ابعته واتساب</a><button type="button" class="cp dis" id="bkCp">📋 انسخ الرسالة</button><a class="pv" id="bkPv" target="_blank" rel="noopener">👁️ شوفه زي البروكر</a>'+(navigator.share?'<button type="button" class="sh dis" id="bkSs">📤 مشاركة</button>':'')+'</div></div>';
  document.body.appendChild(o);o.onclick=e=>{if(e.target===o)o.remove()};
  let L='',busy=0;
  const text=()=>'أهلًا 👋\nده عرض مشروع *بالميرا ريزيدنس – العلمين الجديدة* من المعمرون العرب 🌴\nفيه كل حاجة: المطور، الموقع، الماستر بلان، الوحدات المتاحة النهارده، أنظمة السداد لحد 10 سنين، و*عمولتك '+BK.com.main+' + '+BK.com.spot+' On-Spot* 💰\n'+L;
@@ -67,7 +67,7 @@ function share(){const ph=LS(phK())||'';const o=document.createElement('div');o.
   $('bkLk').textContent=L||'⏳ بيتعمل اللينك…';const to=String($('bkTo').value||'').replace(/[^\d]/g,''),n=to?(to.startsWith('0')?'2'+to:to):'';
   if(ready)$('bkWa').href='https://wa.me/'+n+'?text='+encodeURIComponent(text());$('bkPv').href=bLink($('bkPh').value.trim())+'&pv=1'};
  const build=async()=>{if(busy)return;busy=1;L='';paint();const p=$('bkPh').value.trim();if(p)LS(phK(),p);try{L=await bShort(p)}catch(e){L=bLink(p)}busy=0;paint()};
- $('bkPh').addEventListener('change',build);$('bkTo').addEventListener('input',paint);
+ $('bkPh').addEventListener('change',build);{const oi=o.querySelector('[data-oi]');if(oi)oi.addEventListener('change',()=>setTimeout(build,0))}$('bkTo').addEventListener('input',paint);
  $('bkWa').addEventListener('click',e=>{if(!L){e.preventDefault();return}try{sendLog({event:'broker-link'})}catch(x){}});
  $('bkCp').onclick=()=>{if(!L)return;const t=text();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('bkCp').textContent='✅ اتنسخت'}).catch(()=>{prompt('انسخ الرسالة',t)})};
  if($('bkSs'))$('bkSs').onclick=()=>{if(!L)return;navigator.share({text:text()}).catch(()=>{})};
