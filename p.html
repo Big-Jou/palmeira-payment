@@ -141,7 +141,7 @@ h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transpare
 .v3d video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
 /* PMB:mp – اعرف المشروع */
 .mpS{font-size:13.5px;color:var(--mut);margin:-4px 0 10px}
-.mp{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1600/969;background:#0d4a41 url(media/masterplan.jpg) center/cover;box-shadow:0 18px 36px -22px rgba(6,40,35,.8)}
+.mp{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1600/969;background:#0d4a41 url(media/mp_clean.jpg) center/cover;box-shadow:0 18px 36px -22px rgba(6,40,35,.8)}
 .mp .zm{position:absolute;inset:0;border:0;background:transparent;cursor:zoom-in}
 .hs{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--gold2);color:#14302b;font:900 12.5px Cairo,sans-serif;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.55);display:grid;place-items:center;z-index:2;padding:0}
 @media(min-width:640px){.hs{width:36px;height:36px;font-size:14px}}
@@ -156,7 +156,7 @@ h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transpare
 .mpList button em{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--em);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;flex:0 0 auto}
 .mpList button.on{border-color:var(--gold);background:#fbf3df}
 #mpZ{position:fixed;inset:0;z-index:150;background:rgba(3,20,17,.96);overflow:auto;-webkit-overflow-scrolling:touch}
-#mpZ .in{position:relative;width:max(1600px,100vw);aspect-ratio:1600/969;background:url(media/masterplan.jpg) center/100% 100% no-repeat}
+#mpZ .in{position:relative;width:max(1600px,100vw);aspect-ratio:1600/969;background:url(media/mp_clean.jpg) center/100% 100% no-repeat}
 #mpZ .pin{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:6px;background:#fff;color:#14302b;border-radius:99px;padding:5px 12px 5px 6px;font:800 14px Cairo,sans-serif;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.5)}
 #mpZ .pin em{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--gold2);display:grid;place-items:center}
 #mpZ .x{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;z-index:2;border:0;border-radius:12px;background:var(--gold2);color:#14302b;font:800 14px Cairo,sans-serif;padding:9px 14px}
@@ -172,6 +172,7 @@ h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transpare
 <body>
 <div id="app"></div>
 <script src="js/bkdata.js?h=8b828ef2"></script>
+<script src="js/upk.js?h=923631a7"></script>
 <script src="js/aer.js?h=3ff0dbb0"></script>
 <div id="zoom"><img alt=""></div>
 <script>
@@ -228,6 +229,7 @@ async function main(){
  h2+='<h2>🎬 بالميرا 3D</h2><p class="mpS">جولة كاملة في المشروع – دوس تشغيل وشوف</p><div class="v3d reveal"><video controls playsinline preload="none" poster="media/v3d_poster.jpg" src="media/palmeira3d.mp4"></video></div>';
  const B=window.BK;if(B&&B.mp){
   h2+='<h2>🗺️ الماستر بلان</h2><p class="mpS">الماستر بلان الحقيقي لبالميرا – دوس على أي رقم وشوف فيه إيه</p><div class="reveal"><div class="mp" id="mpB"><button class="zm" type="button" aria-label="كبّر الماستر بلان"></button>'+B.mp.map(p=>'<button class="hs" type="button" data-i="'+(p.n-1)+'" style="left:'+p.x+'%;top:'+p.y+'%">'+p.n+'</button>').join('')+'<div class="mpNote">🔍 دوس على الخريطة تكبّرها</div></div><div class="mpCard" id="mpC"></div><div class="mpList">'+B.mp.map((p,i)=>'<button type="button" data-i="'+i+'"><em>'+p.n+'</em>'+p.ic+' '+E(p.t)+'</button>').join('')+'</div></div>';
+  window.__upkO={ctx:'client',price:false,sales:String(R.n||''),client:nm};h2+='<h2>🗺️ اختار وحدتك بنفسك</h2><p class="mpS">لو عايز تشوف وحدات تانية – اختار العمارة والدور والوحدة اللي تعجبك واطلب حجزها</p><div class="reveal" style="background:linear-gradient(135deg,#0f5c52,#0b3d35);border:1.5px solid #c9a85f;border-radius:20px;padding:18px;text-align:center;color:#fff;margin:6px 0 18px"><div style="font-size:34px">🗺️</div><div style="font-size:15px;font-weight:700;color:#d8efe6;margin:4px 0 12px">كل الوحدات المتاحة على الماستر بلان – لايف وبالألوان: 🟢 متاح • 🟡 محجوز • 🔴 مباع</div><button type="button" onclick="window.UPK&&UPK.open(window.__upkO||{})" style="border:0;border-radius:14px;padding:13px 26px;background:#c9a85f;color:#1b1406;font:900 17px Cairo,sans-serif;cursor:pointer">اختار وحدتك بنفسك ←</button></div>';
   h2+='<h2>🛰️ الموقع من فوق</h2><p class="mpS">دوس على أي نقطة وشوف إيه اللي حوالين المشروع</p><div id="aerP" class="reveal" style="color:#14302b"></div>';
   if(B.loc)h2+='<h2>📍 الموقع</h2><div class="pk reveal">'+B.loc.map(l=>'<div><i>'+l[0]+'</i><span><b>'+E(l[1])+'</b><span>'+E(l[2])+'</span></span></div>').join('')+'</div>';
   const X=[['📜','مرخص بالكامل من جهاز العلمين','وتقدر تطلب صور الرخص من مستشارك'],['🏗️','الإنشاءات شغالة يوميًا','للتسليم في الميعاد – وصور الموقع تحت 👇'],['🏝️','شاطئ لملاك بالميرا','جاري التعاقد على شاطئ والانتفاع بيه للملاك'],['🔑','شركة مسؤولة عن الإيجارات','انت تستثمر وهي تأجّر وتدير'],['✨','تشطيب كامل Ultra Super Lux','تستلم وحدتك جاهزة']];

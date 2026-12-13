@@ -101,7 +101,7 @@ h2{font-size:clamp(25px,6vw,38px);line-height:1.3;margin:6px 0 10px;font-weight:
 .loc i{font-style:normal;font-size:26px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(233,207,142,.14);flex:0 0 auto}
 .loc b{display:block;font-size:15.5px}.loc span{font-size:13px;opacity:.75}
 /* masterplan */
-.mp{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1600/969;background:#0d4a41 url(media/masterplan.jpg) center/cover;box-shadow:0 20px 40px -24px #000}
+.mp{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1600/969;background:#0d4a41 url(media/mp_clean.jpg) center/cover;box-shadow:0 20px 40px -24px #000}
 .mp .zm{position:absolute;inset:0;border:0;background:transparent;cursor:zoom-in}
 .hs{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--g2);color:#14302b;font:900 13px Alexandria,sans-serif;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.55);display:grid;place-items:center;z-index:2;padding:0}
 @media(min-width:700px){.hs{width:40px;height:40px;font-size:15px}}
@@ -110,7 +110,7 @@ h2{font-size:clamp(25px,6vw,38px);line-height:1.3;margin:6px 0 10px;font-weight:
 .hs.on{background:#fff;transform:translate(-50%,-50%) scale(1.25);z-index:3}
 .mpNote{position:absolute;bottom:6px;left:8px;font-size:10.5px;background:rgba(6,42,37,.75);padding:3px 9px;border-radius:99px;z-index:2;pointer-events:none}
 #mpZ{position:fixed;inset:0;z-index:120;background:rgba(3,20,17,.96);overflow:auto;-webkit-overflow-scrolling:touch}
-#mpZ .in{position:relative;width:max(1600px,100vw);aspect-ratio:1600/969;background:url(media/masterplan.jpg) center/100% 100% no-repeat}
+#mpZ .in{position:relative;width:max(1600px,100vw);aspect-ratio:1600/969;background:url(media/mp_clean.jpg) center/100% 100% no-repeat}
 #mpZ .pin{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:6px;background:#fff;color:#14302b;border-radius:99px;padding:5px 12px 5px 6px;font:800 14px Alexandria,sans-serif;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.5)}
 #mpZ .pin em{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--g2);display:grid;place-items:center}
 #mpZ .pin:after{content:"";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#fff;border-bottom:0}
@@ -181,6 +181,7 @@ h2{font-size:clamp(25px,6vw,38px);line-height:1.3;margin:6px 0 10px;font-weight:
 <div id="app"></div>
 <div class="cpd" id="cpd">✅ اتنسخ</div>
 <script src="js/bkdata.js?h=8b828ef2"></script>
+<script src="js/upk.js?h=923631a7"></script>
 <script src="js/aer.js?h=3ff0dbb0"></script>
 <script>
 (async function(){'use strict';
@@ -223,6 +224,8 @@ h+=sec('mp','MASTER PLAN','الماستر بلان <span class="gold">نقطة �
  '<div class="mpCard" id="mpC"></div><div class="mpList">'+B.mp.map((p,i)=>'<button type="button" data-i="'+i+'"><em>'+p.n+'</em>'+p.ic+' '+E(p.t)+'</button>').join('')+'</div>'+
  '<div class="ex">'+B.extra.map(x=>'<div><i>'+x[0]+'</i><b>'+E(x[1])+'</b>'+E(x[2])+'</div>').join('')+'</div>'+
  '<div class="gal" style="margin-top:14px"><figure><img loading="lazy" src="media/aqua.jpg" alt=""><figcaption>البحيرة والأكوا بارك</figcaption></figure><figure><img loading="lazy" src="media/pool_wide.jpg" alt=""><figcaption>حمامات السباحة</figcaption></figure><figure><img loading="lazy" src="media/club.jpg" alt=""><figcaption>النادي الخاص</figcaption></figure><figure><img loading="lazy" src="media/c_bank.jpg" alt=""><figcaption>المجمع البنكي</figcaption></figure><figure><img loading="lazy" src="media/ev.jpg" alt=""><figcaption>شحن العربيات الكهربا</figcaption></figure></div>');
+window.__upkO={ctx:'broker',price:true,sales:rn};
+h+=sec('pick','LIVE AVAILABILITY','اختار <span class="gold">الوحدة</span> واطلب حجزها','شوف كل الوحدات المتاحة دلوقتي واطلب حجز وحدة لعميلك في ثانية','<div style="background:linear-gradient(135deg,#0f5c52,#0b3d35);border:1.5px solid #c9a85f;border-radius:20px;padding:20px;text-align:center;color:#fff"><div style="font-size:38px">🗺️</div><div style="font-size:15px;font-weight:700;color:#d8efe6;margin:4px 0 14px">كل وحدات المشروع على الماستر بلان – لايف من شيت المتاح<br>🟢 متاح • 🟡 محجوز • 🔴 مباع</div><button type="button" onclick="window.UPK&&UPK.open(window.__upkO||{})" style="border:0;border-radius:14px;padding:14px 28px;background:#c9a85f;color:#1b1406;font:900 17px Cairo,sans-serif;cursor:pointer">افتح الماستر بلان التفاعلي ←</button><div style="font-size:12.5px;color:#bcd9cd;margin-top:10px;font-weight:600">اختار العمارة ← الدور ← الوحدة، واطلب الحجز برسالة واتساب جاهزة</div></div>');
 const A=Array.isArray(R.a)?R.a:[];
 const unitsBody=(A.length?'<div class="un">'+A.map(a=>(B.area&&B.area[a[0]]?(a=a.slice(),a[2]=B.area[a[0]],a[3]=0,a):a)).map(a=>'<div'+(/أرضي/.test(a[0])?' class="gd"':'')+'><span><b>'+E(a[0])+'</b><small>'+(a[2]?'من '+E(a[2])+(a[3]&&a[3]!=a[2]?' لـ '+E(a[3]):'')+' م²':'')+'</small></span><span class="av">'+E(a[1])+' متاح'+(a[4]?'<small><br>يبدأ من '+fmt(a[4])+'</small>':'')+'</span></div>').join('')+'</div><p class="sub" style="margin:10px 0 0;font-size:12.5px">المتاح بتاريخ '+E(R.d||'')+' – بيتغير كل يوم، اسأل على الوحدة قبل ما تعرضها.</p>'
  :'<div class="un">'+B.units.map(u=>'<div><span><b>'+E(u[0])+'</b><small>'+E(u[2])+'</small></span><span class="av" style="direction:ltr">'+E(u[1])+'</span></div>').join('')+'</div>')+'<div class="gdn">'+E(B.garden)+'</div>'+
