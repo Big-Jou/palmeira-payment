@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شطّبها – مشروع التخرج (1) | إشراف د. محمد فوزي</title>
+<meta name="claude:search" content="عرض تفاعلي على شكل عمارة وأسانسير لمشروع تخرج عن منصة رقمية لمواد البناء والتشطيب. الزائر يتنقل بين الأدوار من لوحة أسانسير، ويجرب حاسبة كميات، ويقلب كروت، ويقارن المنافسين. تصميم كحلي على شكل مخطط هندسي بلمسات برتقالية.">
+<meta name="description" content="شطّبها: منصة رقمية متكاملة لمواد البناء والتشطيبات وخدمات التنفيذ – مشروع التخرج (1) الجزء الأول">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14213D;--navy2:#0B1220;--steel:#2B3A55;--amb:#FCA311;--card:#EEF2F7;--ink:#1B2333;--gray:#5B6475;--green:#2A9D8F;--red:#E63946;--soft:#C9D3E3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,Tahoma,sans-serif;color:var(--ink);background:#fff;line-height:1.8;overflow-x:hidden}
+.bp{background-color:var(--navy);background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:40px 40px;color:#fff}
+.lg{background-image:linear-gradient(#14213d08 1px,transparent 1px),linear-gradient(90deg,#14213d08 1px,transparent 1px);background-size:40px 40px}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ---------- elevator HUD ---------- */
+.hud{position:fixed;top:14px;left:14px;z-index:60;display:flex;gap:8px;align-items:center}
+.disp{background:var(--navy2);border:2px solid #3e5277;border-radius:12px;padding:6px 14px;font-family:'Share Tech Mono',monospace;color:var(--amb);font-size:22px;min-width:88px;text-align:center;box-shadow:0 6px 20px #0006;cursor:pointer;user-select:none}
+.disp small{display:block;font-family:Cairo;font-size:11px;color:#c9d3e3;margin-top:-4px}
+.panel{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:60;background:linear-gradient(#6b7a93,#4c5a72);padding:14px 10px;border-radius:22px;box-shadow:0 12px 40px #0008;display:flex;flex-direction:column;gap:9px}
+.panel button{width:42px;height:42px;border-radius:50%;border:3px solid #d9dee7;background:#e8ecf2;color:var(--navy);font:700 16px Cairo;cursor:pointer;transition:.25s;position:relative}
+.panel button.on{border-color:var(--amb);background:var(--amb);box-shadow:0 0 16px var(--amb)}
+.panel button:hover::after{content:attr(data-t);position:absolute;left:52px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--navy);color:#fff;padding:3px 10px;border-radius:8px;font-size:13px}
+.prog{position:fixed;top:0;right:0;height:4px;background:var(--amb);z-index:70;width:0}
+@media(max-width:820px){.panel{top:auto;bottom:10px;left:50%;transform:translateX(-50%);flex-direction:row;padding:8px 10px;gap:6px}.panel button{width:32px;height:32px;font-size:13px;border-width:2px}.panel button:hover::after{display:none}}
+/* ---------- doors ---------- */
+.doors{position:fixed;inset:0;z-index:80;pointer-events:none;display:flex}
+.doors i{flex:1;background:linear-gradient(90deg,#8e9bb2,#c9d1de 45%,#8e9bb2);transition:transform .55s cubic-bezier(.7,0,.3,1)}
+.doors i:first-child{transform:translateX(101%);border-left:2px solid #5c6b84}
+.doors i:nth-of-type(2){transform:translateX(-101%)}
+.doors.open i:first-child{transform:translateX(101%)}
+.doors.shut i{transform:translateX(0)!important}
+.doors b{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font:700 64px 'Share Tech Mono';color:var(--amb);opacity:0;transition:.3s;text-shadow:0 0 30px #fca31188}
+.doors.shut b{opacity:1}
+/* ---------- hero ---------- */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding:60px 8vw 60px 110px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(70px,11vw,150px);font-weight:900;color:var(--amb);line-height:1.1;text-shadow:0 10px 40px #fca31133}
+.hero .sub{font-size:clamp(18px,2.2vw,28px);font-weight:700}
+.hero .tag{color:var(--soft);font-style:italic;margin:6px 0 24px}
+.meta{display:flex;gap:30px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+.meta b{display:block;color:#fff;font-size:20px}
+.btn{display:inline-flex;gap:10px;align-items:center;background:var(--amb);color:var(--navy);font-weight:900;padding:12px 26px;border-radius:14px;border:0;font-family:Cairo;font-size:18px;cursor:pointer;margin-top:28px;text-decoration:none;box-shadow:0 10px 30px #fca31144;transition:.2s}
+.btn:hover{transform:translateY(-3px)}
+.bld{position:relative;height:72vh;max-height:620px;display:flex;align-items:flex-end;justify-content:center}
+.tower{width:min(300px,70%);background:var(--steel);border:2px solid #3e5277;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px;position:relative;z-index:2}
+.tower i{height:30px;background:#1a2742;border-radius:3px;transition:background .4s,box-shadow .4s}
+.tower i.lit{background:var(--amb);box-shadow:0 0 18px #fca311aa}
+.crane{position:absolute;top:2%;right:8%;width:70%;height:12px;background:var(--amb);z-index:1;transform-origin:right;animation:sw 6s ease-in-out infinite alternate}
+.crane:before{content:"";position:absolute;right:0;top:0;width:12px;height:66vh;max-height:560px;background:var(--amb)}
+.crane:after{content:"";position:absolute;left:18%;top:12px;width:2px;height:90px;background:#c9d3e3;box-shadow:-10px 88px 0 8px #c9d3e3}
+@keyframes sw{to{transform:rotate(-4deg)}}
+.ground{position:absolute;bottom:-6px;left:0;right:0;height:8px;background:var(--amb)}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:90px 22px 90px}.bld{height:46vh}}
+/* ---------- sections ---------- */
+section.floor{padding:90px 8vw 90px 110px;position:relative}
+@media(max-width:820px){section.floor{padding:70px 18px 90px}}
+.fhead{display:flex;align-items:center;gap:18px;margin-bottom:10px}
+.fnum{font:700 40px 'Share Tech Mono';color:var(--amb);background:var(--navy2);border-radius:14px;padding:4px 18px;border:2px solid #3e5277}
+.fhead h2{font-size:clamp(28px,4vw,46px);font-weight:900;color:var(--navy);line-height:1.3}
+.bp .fhead h2{color:#fff}
+.fhead small{display:block;font-size:15px;color:var(--gray);font-weight:600}
+.bp .fhead small{color:var(--soft)}
+h3{font-size:24px;color:var(--navy);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+h3 em{font-style:normal;font-family:'Share Tech Mono';color:var(--amb);font-size:18px;background:var(--navy);padding:0 10px;border-radius:8px}
+.bp h3{color:#fff}
+p.lead{font-size:18px;color:#333b4d;max-width:900px}
+.bp p.lead{color:#dde3ee}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1000px){.g4,.g5{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.g2,.g3,.g4,.g5{grid-template-columns:1fr}}
+.c{background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:0 4px 14px #14213d14;transition:.3s}
+.c:hover{transform:translateY(-4px);box-shadow:0 12px 28px #14213d22}
+.c h4{color:var(--navy);font-size:18px;margin-bottom:4px}
+.c p{font-size:15px;color:#3c4558}
+.c .ic{font-size:30px;margin-bottom:6px}
+.c.dark{background:var(--navy);color:#fff}.c.dark h4{color:var(--amb)}.c.dark p{color:#dde3ee}
+.c.warn{background:#fcebec}.c.warn h4{color:#a02731}
+.c.ok{background:#e3f4f1}.c.ok h4{color:#17594f}
+.c.gold{background:#fff4de;border:1.5px solid var(--amb)}
+.bp .c{background:var(--steel);color:#fff}.bp .c h4{color:var(--amb)}.bp .c p{color:#dde3ee}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+/* journey */
+.jr{display:flex;gap:10px;position:relative;padding-top:20px;overflow-x:auto}
+.jr:before{content:"";position:absolute;top:58px;right:4%;left:4%;border-top:4px dashed var(--soft)}
+.st{flex:1;min-width:120px;text-align:center;position:relative}
+.st .o{width:76px;height:76px;margin:0 auto;border-radius:50%;background:var(--navy);display:grid;place-items:center;font-size:32px;border:4px solid #fff;box-shadow:0 6px 18px #0003;transition:.3s}
+.st.on .o{background:var(--amb);transform:scale(1.12)}
+.st b{display:block;color:var(--amb);font-size:20px;margin-top:4px}
+.st span{font-size:14px;font-weight:700}
+/* counters */
+.big{font:900 clamp(38px,5vw,60px)/1.1 Cairo;color:var(--amb);direction:ltr;display:block}
+/* calc */
+.calc{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;background:var(--navy);border-radius:22px;padding:26px;color:#fff;margin-top:10px}
+@media(max-width:820px){.calc{grid-template-columns:1fr}}
+.calc label{display:block;font-weight:700;margin:6px 0}
+.calc input[type=range]{width:100%;accent-color:var(--amb)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;padding:8px;border-radius:10px;border:2px solid #3e5277;background:transparent;color:#fff;font:700 15px Cairo;cursor:pointer}
+.seg button.on{background:var(--amb);color:var(--navy);border-color:var(--amb)}
+.out{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.out div{background:var(--steel);border-radius:14px;padding:12px;text-align:center}
+.out b{display:block;font-size:30px;color:var(--amb);direction:ltr}
+.note{font-size:12px;color:#9fb0cc;margin-top:8px}
+/* table */
+.tw{overflow-x:auto;border-radius:14px;box-shadow:0 4px 14px #14213d14}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;padding:12px}
+td{padding:10px 12px;border-bottom:1px solid #e4e9f1}
+tr:nth-child(even) td{background:#f6f8fb}
+tr.me td{background:#fff4de!important;font-weight:700;color:#7a4a00}
+td.bad{color:#9b2530}td.good{color:#17594f;font-weight:700}
+/* org */
+.org{display:flex;flex-direction:column;align-items:center;gap:0}
+.ob{background:var(--navy);color:#fff;padding:10px 22px;border-radius:12px;font-weight:700;text-align:center}
+.ob.l{background:#d9e2f3;color:var(--navy)}
+.vl{width:3px;height:26px;background:var(--navy)}
+.deps{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;width:100%;border-top:3px solid var(--navy);padding-top:18px}
+@media(max-width:1000px){.deps{grid-template-columns:repeat(2,1fr);border-top:0}}
+.dp{background:var(--card);border-radius:12px;padding:10px;text-align:center;font-weight:700;color:var(--navy);font-size:14px}
+.dp b{display:block;font-size:32px;color:var(--amb)}
+/* bars */
+.bar{display:grid;grid-template-columns:200px 1fr 40px;align-items:center;gap:10px;margin:8px 0;font-weight:700}
+.bar i{height:22px;border-radius:6px;background:var(--navy);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:620px){.bar{grid-template-columns:120px 1fr 30px;font-size:13px}}
+/* econ */
+.ec{text-align:center}.ec .v{font:900 40px Cairo;color:var(--navy);direction:ltr}
+.pill{display:inline-block;padding:2px 14px;border-radius:20px;color:#fff;font-weight:700;font-size:14px;margin-top:6px}
+/* flip */
+.flip{perspective:1000px;min-height:300px;cursor:pointer}
+.flip .in2{position:relative;width:100%;height:100%;min-height:300px;transition:transform .7s;transform-style:preserve-3d}
+.flip.f .in2{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:22px;overflow:auto}
+.flip .fa{background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.flip .fa .ic{font-size:48px}.flip .fa h4{font-size:22px;color:var(--amb)}
+.flip .fb{background:#fff;border:2px solid var(--amb);transform:rotateY(180deg);font-size:14px}
+.flip .fb p{margin:4px 0}
+.hint{font-size:13px;color:var(--gray);margin-bottom:8px}
+/* notes */
+#notes{position:fixed;bottom:16px;right:16px;max-width:430px;background:#fff8e6;border:2px solid var(--amb);border-radius:14px;padding:14px 16px;z-index:90;box-shadow:0 10px 30px #0004;font-size:15px;display:none}
+#notes.on{display:block}
+#notes b{color:#a86400;display:block;margin-bottom:4px}
+footer{padding:60px 8vw 120px 110px;text-align:center}
+footer h2{font-size:clamp(30px,5vw,54px);font-weight:900}
+.key{font-size:80px;display:inline-block;animation:k 2s ease-in-out infinite}
+@keyframes k{50%{transform:rotate(-18deg) scale(1.1)}}
+.src{font-size:13px;color:var(--gray);margin-top:12px}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="doors" id="doors"><i></i><i></i><b id="dn">1</b></div>
+<div class="hud"><div class="disp" id="disp" title="اضغط 3 مرات للشرح المخفي">▲ G<small>اللوبي</small></div></div>
+<nav class="panel" id="panel"></nav>
+<div id="notes"><b>🎤 هتقول إيه هنا؟</b><span id="nt"></span></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero bp" id="f0" data-f="G" data-n="اللوبي" data-note="ابدأ: صباح الخير يا دكتور، أنا [اسمك] ومشروعي «شطّبها». الموقع معمول كعمارة بنطلعها بالأسانسير: كل دور = خطوة من خطوات المشروع اللي حضرتك طالبها بنفس الترتيب. اللوحة اللي على الشمال بتوديك لأي دور.">
+  <div>
+    <div style="color:var(--soft);font-size:15px">الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري — كلية الإدارة والتكنولوجيا، قسم التسويق</div>
+    <div style="color:#9fb0cc;font-size:14px">مشروع التخرج (1) – الجزء الأول</div>
+    <h1>شطّبها</h1>
+    <div class="sub">منصة رقمية متكاملة لمواد البناء والتشطيبات وخدمات التنفيذ</div>
+    <div class="tag">«من أول شيكارة الأسمنت لحد آخر لمسة دهان.. كله من مكان واحد»</div>
+    <div class="meta"><div>تحت إشراف<b>د. محمد فوزي</b></div><div>إعداد الطالب<b>.......................</b></div><div>العام الدراسي<b>2026/2027</b></div></div>
+    <button class="btn" onclick="goF(1)">ادخل الأسانسير ⬆</button>
+  </div>
+  <div class="bld"><div class="crane"></div><div class="tower" id="tower"></div><div class="ground"></div></div>
+</header>
+
+<!-- ================= F1 ================= -->
+<section class="floor lg" id="f1" data-f="1" data-n="المقدمة" data-note="الفكرة: منصة بتجمع المواد الأساسية ومواد التشطيب والفنيين المعتمدين والتوصيل والمتابعة والتقسيط. جت من تجربة حقيقية في تشطيب شقة (6 مشاكل). نوعها: فكرة ريادية في ConTech، ونموذجها منصة ثنائية الجانب زي Uber وVezeeta. جرّب حاسبة الكميات قدامه وانت بتشرح!">
+  <div class="fhead"><span class="fnum">1</span><h2>المقدمة<small>Introduction</small></h2></div>
+  <h3><em>1.1</em>فكرة المشروع بصورة عامة</h3>
+  <p class="lead rv">«شطّبها» منصة رقمية (تطبيق + موقع) بتجمع كل اللي يحتاجه أي حد بيبني أو بيشطّب أو بيجدد وحدة سكنية أو تجارية: <b>مواد البناء الأساسية</b> (أسمنت، حديد، طوب، رمل، زلط)، <b>مواد التشطيب</b> (سيراميك، دهانات، عوازل، صحي وكهرباء)، و<b>خدمات التنفيذ</b> بفنيين معتمدين. نموذجها <b>منصة ثنائية الجانب (Two-Sided Marketplace)</b> في مجال <b>تكنولوجيا البناء (ConTech / PropTech)</b>.</p>
+  <p class="hint" style="margin-top:18px">الفكرة جت منين؟ 6 مشاكل حقيقية في تجربة تشطيب شقة:</p>
+  <div class="grid g3">
+    <div class="c warn rv"><div class="ic">🏪</div><h4>اللف على محلات كتير</h4><p>أسمنت هنا وسيراميك هناك ودهانات في مكان تالت</p></div>
+    <div class="c warn rv"><div class="ic">🏷️</div><h4>أسعار غير واضحة</h4><p>نفس المنتج بأسعار مختلفة وتكاليف نقل وشيالة بتظهر في الآخر</p></div>
+    <div class="c warn rv"><div class="ic">🧮</div><h4>عدم معرفة الكميات</h4><p>شراء زيادة في أصناف وناقص في أصناف تانية</p></div>
+    <div class="c warn rv"><div class="ic">⏰</div><h4>تأخير المواد ووقف الشغل</h4><p>الفني يوصل والمواد لسه موصلتش</p></div>
+    <div class="c warn rv"><div class="ic">🛡️</div><h4>الخوف من الغش</h4><p>مفيش طريقة سهلة تتأكد إن المنتج أصلي</p></div>
+    <div class="c warn rv"><div class="ic">👷</div><h4>صعوبة إيجاد فني موثوق</h4><p>مواعيد وجودة غير مضمونة وبدون تقييمات</p></div>
+  </div>
+  <h3><em>1.2</em>وصف تصميم المنتج المقترح</h3>
+  <div class="grid g4">
+    <div class="c rv"><div class="ic">📱</div><h4>تطبيق العملاء والموقع</h4><p>أقسام مرتبة حسب مراحل التنفيذ، وبحث وفلترة بالماركة والسعر والمنطقة</p></div>
+    <div class="c rv"><div class="ic">🏬</div><h4>لوحة تحكم الموردين</h4><p>رفع المنتجات والأسعار والمخزون، واستقبال الطلبات وعروض الأسعار (RFQ)</p></div>
+    <div class="c rv"><div class="ic">🛠️</div><h4>تطبيق الفنيين والمقاولين</h4><p>ملف لكل فني بأعماله وتقييماته، مع الحجز والدفع من المنصة</p></div>
+    <div class="c rv"><div class="ic">🚚</div><h4>نظام التشغيل واللوجستيات</h4><p>تجميع طلبات أكثر من مورد في توصيلة واحدة وتتبع بالـ GPS</p></div>
+  </div>
+  <p class="hint" style="margin-top:22px">رحلة العميل (Customer Journey) – دوس على أي خطوة:</p>
+  <div class="jr" id="jr"></div>
+  <h3><em>جرّبها</em>حاسبة الكميات الذكية (نموذج توضيحي)</h3>
+  <div class="calc rv">
+    <div>
+      <label>مساحة الشقة: <span id="aV">120</span> م²</label>
+      <input type="range" id="area" min="60" max="300" step="5" value="120">
+      <label style="margin-top:14px">مستوى التشطيب</label>
+      <div class="seg" id="lvl"><button data-k="0">اقتصادي</button><button data-k="1" class="on">متوسط</button><button data-k="2">فاخر</button></div>
+      <p class="note">أرقام تقريبية لتوضيح فكرة الحاسبة فقط، وليست تسعيرًا حقيقيًا.</p>
+    </div>
+    <div class="out">
+      <div>سيراميك وبورسلين<b id="o1">0</b>م² (شامل 10% هالك)</div>
+      <div>دهانات<b id="o2">0</b>لتر تقريبًا</div>
+      <div>شكاير أسمنت (محارة ولصق)<b id="o3">0</b>شيكارة تقريبًا</div>
+      <div>تكلفة تقديرية<b id="o4">0</b>ألف جنيه</div>
+    </div>
+  </div>
+  <h3><em>1.3</em>خصائص ومزايا المنتج</h3>
+  <div class="grid g5">
+    <div class="c rv"><div class="ic">🧮</div><h4>حاسبة الكميات</h4><p>تقلل الهالك</p></div>
+    <div class="c rv"><div class="ic">💲</div><h4>مقارنة أسعار</h4><p>سعر نهائي شامل النقل والضريبة</p></div>
+    <div class="c rv"><div class="ic">📦</div><h4>باقات جاهزة</h4><p>حسب المساحة وبسعر مجمّع</p></div>
+    <div class="c rv"><div class="ic">🚚</div><h4>توصيل مجدول</h4><p>كل مرحلة في ميعادها + التشوين</p></div>
+    <div class="c rv"><div class="ic">✅</div><h4>فنيون معتمدون</h4><p>تقييمات وضمان مصنعية</p></div>
+    <div class="c rv"><div class="ic">📸</div><h4>متابعة عن بُعد</h4><p>تقارير مصورة للمسافرين</p></div>
+    <div class="c rv"><div class="ic">💳</div><h4>دفع مرن</h4><p>كاش، محافظ، إنستاباي، تقسيط BNPL</p></div>
+    <div class="c rv"><div class="ic">🛡️</div><h4>ضمان الأصالة</h4><p>موزعون معتمدون + فاتورة إلكترونية</p></div>
+    <div class="c rv"><div class="ic">🏢</div><h4>حسابات الشركات</h4><p>أسعار جملة وكشف حساب</p></div>
+    <div class="c rv"><div class="ic">🎥</div><h4>محتوى توعوي</h4><p>عن اختيار المواد ومراحل التشطيب</p></div>
+  </div>
+  <h3><em>1.4</em>الأسواق المستهدفة الأساسية</h3>
+  <div class="grid g5">
+    <div class="c dark rv"><div class="ic">💍</div><h4>أصحاب الوحدات الجديدة (الأساسية)</h4><p>شباب مقبل على الزواج وأسر استلمت شقق في المدن الجديدة</p></div>
+    <div class="c rv"><div class="ic">✈️</div><h4>المصريون بالخارج</h4><p>يحتاجون إدارة التشطيب عن بُعد</p></div>
+    <div class="c rv"><div class="ic">👷</div><h4>المقاولون ومكاتب التشطيب</h4><p>أسعار جملة وتوصيل للموقع</p></div>
+    <div class="c rv"><div class="ic">📐</div><h4>المهندسون والمصممون</h4><p>كتالوج ومواصفات فنية</p></div>
+    <div class="c rv"><div class="ic">☕</div><h4>المحال التجارية</h4><p>باقات تجديد سريعة</p></div>
+  </div>
+  <p class="lead rv" style="margin-top:12px">📍 <b>النطاق الجغرافي:</b> القاهرة الكبرى والجيزة ومدنهما الجديدة ← ثم الإسكندرية والدلتا ومدن الصعيد الجديدة.</p>
+  <h3><em>1.5</em>نقاط التمايز والمزايا التنافسية</h3>
+  <div class="grid g2" id="diff"></div>
+</section>
+
+<!-- ================= F2 ================= -->
+<section class="floor bp" id="f2" data-f="2" data-n="مشكلة السوق" data-note="مفهوم الفجوة السوقية: المسافة بين اللي العميل محتاجه واللي السوق بيقدمه. الأرقام: 109.5 مليون نسمة (سبتمبر 2026)، سوق الإنشاءات السكنية 20.3 مليار دولار ورايح لـ 30 مليار في 2031، الإيجارات +27.7%. ليه الفجوة ماتسدتش؟ المنصات الحالية بتحل جزء، وأمازون ونون مش بيبيعوا مواد تقيلة، واللوجستيات صعبة.">
+  <div class="fhead"><span class="fnum">2</span><h2>وصف مشكلة السوق<small>Market Problem</small></h2></div>
+  <h3><em>2.1</em>الأركان الأساسية لمشكلة السوق</h3>
+  <div class="grid g4">
+    <div class="c rv"><h4>1. تشتت السوق</h4><p>محلات ومعارض متفرقة</p></div><div class="c rv"><h4>2. غياب الشفافية</h4><p>أسعار متغيرة وتكاليف مخفية</p></div>
+    <div class="c rv"><h4>3. الجودة والغش</h4><p>صعوبة التأكد من الأصالة</p></div><div class="c rv"><h4>4. تقدير الكميات</h4><p>زيادة = هالك، ناقص = تعطيل</p></div>
+    <div class="c rv"><h4>5. لوجستيات معقدة</h4><p>مواد تقيلة وتنسيق مرهق</p></div><div class="c rv"><h4>6. عدم الثقة في الفنيين</h4><p>مواعيد وجودة غير مضمونة</p></div>
+    <div class="c rv"><h4>7. المصريون بالخارج</h4><p>بلا حل حقيقي للمتابعة</p></div><div class="c rv"><h4>8. ضغط التمويل</h4><p>التضخم يصعّب الدفع مرة واحدة</p></div>
+  </div>
+  <h3><em>2.2</em>الفجوة السوقية بالأرقام</h3>
+  <div class="grid g3">
+    <div class="c rv" style="text-align:center"><span class="big" data-c="109.5" data-d="1">0</span><h4>مليون نسمة</h4><p>سكان مصر بالداخل (سبتمبر 2026) – زيادة مليون كل ~9 أشهر</p></div>
+    <div class="c rv" style="text-align:center"><span class="big" data-c="20.3" data-d="1" data-p="$" data-s="B">0</span><h4>سوق الإنشاءات السكنية 2026</h4><p>← نحو 30 مليار دولار في 2031 (نمو 8.09% سنويًا)</p></div>
+    <div class="c rv" style="text-align:center"><span class="big" data-c="27.7" data-d="1" data-s="%">0</span><h4>زيادة الإيجارات سنويًا</h4><p>(أكتوبر 2026) بتدفع الأسر للتملك والتشطيب</p></div>
+  </div>
+  <h3>احتياج العميل مقابل ما يقدمه السوق</h3>
+  <div class="tw rv"><table><thead><tr><th>احتياج العميل</th><th>المتاح حاليًا</th><th>حل «شطّبها»</th></tr></thead><tbody id="gapT"></tbody></table></div>
+  <div class="c gold rv" style="margin-top:18px;color:var(--ink)"><h4 style="color:#a86400">خلاصة الفجوة</h4><p style="color:var(--ink)">مفيش لاعب واحد بيقدم للفرد: شراء بسعر واضح + حساب كميات + توصيل مجدول + فنيين معتمدين + متابعة عن بُعد + تقسيط.</p></div>
+</section>
+
+<!-- ================= F3 ================= -->
+<section class="floor lg" id="f3" data-f="3" data-n="الأهداف" data-note="أهداف SMART بأرقام. السنة الأولى: إطلاق خلال 6 شهور، 60 مورد و150 فني، 25 ألف تحميل، 1,500 طلب (حوالي 4 في اليوم)، رضا 85% وإعادة شراء 30%. طويلة الأجل: أكبر 3 منصات، توسع، مخازن تجميع، Private Label، B2B = 40%، AR، ونقطة تعادل في السنة التالتة.">
+  <div class="fhead"><span class="fnum">3</span><h2>أهداف المشروع<small>Project Objectives — بمنهجية SMART</small></h2></div>
+  <h3><em>3.1</em>الأهداف قصيرة الأجل (السنة الأولى)</h3>
+  <div class="grid g4">
+    <div class="c dark rv" style="text-align:center"><span class="big" data-c="6">0</span><p>أشهر لإطلاق التطبيق والموقع</p></div>
+    <div class="c dark rv" style="text-align:center"><span class="big" data-c="60">0</span><p>موردًا وموزعًا معتمدًا</p></div>
+    <div class="c dark rv" style="text-align:center"><span class="big" data-c="150">0</span><p>فنيًا ومقاولًا معتمدًا</p></div>
+    <div class="c dark rv" style="text-align:center"><span class="big" data-c="25" data-s="K">0</span><p>تحميل للتطبيق</p></div>
+    <div class="c rv" style="text-align:center"><span class="big" data-c="1500">0</span><p>طلب مكتمل</p></div>
+    <div class="c rv" style="text-align:center"><span class="big" data-c="85" data-s="%">0</span><p>رضا العملاء على الأقل</p></div>
+    <div class="c rv" style="text-align:center"><span class="big" data-c="30" data-s="%">0</span><p>إعادة شراء على الأقل</p></div>
+    <div class="c rv" style="text-align:center"><span class="big" data-c="100" data-s="K">0</span><p>متابع على السوشيال ميديا</p></div>
+  </div>
+  <p class="lead rv" style="margin-top:12px">➕ اتفاقية مع شركة تقسيط (BNPL) وبوابة دفع إلكتروني • التعاقد مع 20 مقاولًا/مكتب تشطيب كحسابات شركات.</p>
+  <h3><em>3.2</em>الأهداف طويلة الأجل (3–5 سنوات)</h3>
+  <div class="grid g4">
+    <div class="c rv"><div class="ic">🏆</div><h4>ضمن أكبر 3 منصات</h4></div><div class="c rv"><div class="ic">🗺️</div><h4>التوسع للإسكندرية والدلتا والصعيد والخليج</h4></div>
+    <div class="c rv"><div class="ic">🏭</div><h4>مخازن تجميع.. توصيل في 24 ساعة</h4></div><div class="c rv"><div class="ic">🎨</div><h4>علامة خاصة (Private Label)</h4></div>
+    <div class="c rv"><div class="ic">💼</div><h4>B2B = 40% من الإيرادات</h4></div><div class="c rv"><div class="ic">🥽</div><h4>AR وتوصيات بالذكاء الاصطناعي</h4></div>
+    <div class="c gold rv"><div class="ic">📈</div><h4>نقطة التعادل في السنة الثالثة</h4></div>
+  </div>
+</section>
+
+<!-- ================= F4 ================= -->
+<section class="floor bp" id="f4" data-f="4" data-n="التحليل التنظيمي" data-note="ملكية خاصة، شركة ذات مسؤولية محدودة (3 أسباب). الهيكل وظيفي ومسطح: مؤسسين ← CEO ومساعد ← 7 أقسام. الإجمالي 41. اللوجستيات أكبر قسم (9) لأن فيه 6 سواقين والتوصيل في الميعاد أساس الوعد. العلاقات: التسويق ← خدمة العملاء والمبيعات ← التشغيل ← اللوجستيات ← المالية ← خدمة العملاء، والتكنولوجيا بتخدم الكل.">
+  <div class="fhead"><span class="fnum">4</span><h2>التحليل التنظيمي<small>Situational Analysis › Organization Analysis</small></h2></div>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="c rv"><h4>4.1.1 نوع الملكية: ملكية خاصة</h4><p>شركة ذات مسؤولية محدودة (L.L.C) يمتلكها الشركاء المؤسسون.<br>✔ المسؤولية بقدر الحصة ✔ دخول مستثمرين جدد ✔ صفة رسمية أمام الموردين والبنوك</p></div>
+    <div class="c rv"><h4>4.1.3 العلاقات المتبادلة بين الأقسام</h4><p>التسويق يجذب ← خدمة العملاء والمبيعات تحوّل لطلب ← التشغيل يؤكد مع المورد ← اللوجستيات توصّل ← المالية تحصّل ← خدمة العملاء تقيس الرضا. <b style="color:var(--amb)">والتكنولوجيا بتخدم الكل.</b></p></div>
+  </div>
+  <h3><em>4.1.4</em>الهيكل التنظيمي المقترح (وظيفي مسطح)</h3>
+  <div class="org rv" style="background:#fff;border-radius:18px;padding:22px">
+    <div class="ob">الشركاء المؤسسون (مجلس الشركاء)</div><div class="vl"></div>
+    <div class="ob l">المدير التنفيذي CEO + مساعد إداري (2)</div><div class="vl"></div>
+    <div class="deps" id="deps"></div>
+  </div>
+  <h3><em>4.1.5–4.1.6</em>عدد الموظفين: <span style="color:var(--amb)">41</span> موظفًا</h3>
+  <div class="rv" id="bars" style="background:#fff;border-radius:18px;padding:18px 22px;color:var(--ink)"></div>
+</section>
+
+<!-- ================= F5 ================= -->
+<section class="floor lg" id="f5" data-f="5" data-n="الأصول والمهارات" data-note="الأصول الملموسة ليها وجود مادي، وغير الملموسة ملهاش لكن قيمتها عالية، وأهمها شبكة الموردين والفنيين والتقييمات. المزايا التنافسية بالترتيب: الموظفين، التنفيذيين (= الإدارة العليا)، المديرين (= مديرين الأقسام)، رجال البيع (مستشارين وعمولتهم على تكرار الشراء)، ومزايا أخرى زي النموذج خفيف الأصول و5 مصادر إيراد.">
+  <div class="fhead"><span class="fnum">5</span><h2>الأصول والمهارات التنظيمية<small>Organization Skills & Assets</small></h2></div>
+  <h3><em>4.2.1</em>توصيف أصول المشروع</h3>
+  <div class="grid g2">
+    <div class="c dark rv"><h4>الأصول الملموسة (Tangible)</h4><p>🏢 مقر إداري مؤجر بالقاهرة الجديدة + ركن عينات<br>🏭 مخزن تجميع (Cross-dock) غرب القاهرة<br>🚚 3 عربيات نقل خفيف + عقود شركاء نقل<br>💻 أجهزة كمبيوتر وموبايلات • 📍 أجهزة GPS وأدوات قياس<br>☁️ خوادم سحابية وأجهزة شبكات</p></div>
+    <div class="c gold rv"><h4 style="color:#a86400">الأصول غير الملموسة (Intangible)</h4><p>⭐ العلامة التجارية والاسم والشعار (مسجلة)<br>📲 التطبيق والموقع والأكواد<br>🗂️ قاعدة بيانات الموردين والفنيين والعملاء<br>📄 عقود التوريد واتفاقيات التسعير<br>💡 الخبرة (Know-how) في الكميات ومراحل التشطيب<br>🤝 السمعة والتقييمات والشراكات مع شركات الدفع</p></div>
+  </div>
+  <h3><em>4.2.2–4.2.7</em>المهارات والمزايا التنافسية (اقلب الكارت)</h3>
+  <div class="grid g4" id="advs"></div>
+</section>
+
+<!-- ================= F6 ================= -->
+<section class="floor bp" id="f6" data-f="6" data-n="بيئة الأعمال" data-note="بيئة الأعمال = عوامل خارج سيطرتنا بتقيدنا أو بتوجهنا. دوس على أي عامل يفتح تفاصيله. الاقتصادية بالأرقام: سكان 109.5 مليون، نمو 5.1%، تضخم 14.1% نوفمبر 2026، بطالة 6% الربع التالت، والفائدة اتروفعت 1% في 29 أكتوبر 2026 لـ 20% و21%. الخلاصة: بيئة مختلطة والحل شفافية + باقات اقتصادية + تقسيط.">
+  <div class="fhead"><span class="fnum">6</span><h2>تحليل بيئة الأعمال<small>Market Analysis › Business Environmental Analysis</small></h2></div>
+  <p class="lead">ظروف وعوامل <b>خارج سيطرة فريق المشروع</b> لكنها تؤثر عليه بصورة <b>تقيّده أو توجّهه</b>. دوس على أي عامل:</p>
+  <div class="seg" id="envTabs" style="margin:18px 0"></div>
+  <div id="envBox"></div>
+</section>
+
+<!-- ================= F7 ================= -->
+<section class="floor lg" id="f7" data-f="7" data-n="المنافسين" data-note="المباشرين = منتج مشابه لنفس السوق (بنايه أقرب منافس: +3,000 منتج وباقات وخدمات تشطيب؛ الموقع للمقاولين بس واشترته أيْن السعودية 2024). غير المباشرين = منتج مختلف لنفس الاحتياج (المحلات، أمازون ونون، شركات التشطيب، المعلم، الإعلانات المبوبة). تميزنا عن بنايه: المتابعة المصورة للمسافرين، التوصيل المجدول على المراحل، حاسبة الكميات، وتقييمات الفنيين. ونقطة ضعفنا: علامة جديدة محتاجة بناء ثقة.">
+  <div class="fhead"><span class="fnum">7</span><h2>تحليل المنافسين<small>Competitor Analysis</small></h2></div>
+  <div class="seg" id="cf" style="margin:20px 0 14px"><button class="on" data-f="all">الكل</button><button data-f="d">المباشرون</button><button data-f="i">غير المباشرين</button></div>
+  <div class="tw rv"><table><thead><tr><th>المنافس</th><th>نوعه</th><th>السعر / نموذج الربح</th><th>المزايا التنافسية</th><th>فرصة تفوّق شطّبها</th></tr></thead><tbody id="compT"></tbody></table></div>
+  <div class="grid g4" style="margin-top:20px">
+    <div class="c rv" style="text-align:center"><span class="big">3–5</span><p>منصات رقمية متخصصة</p></div>
+    <div class="c rv" style="text-align:center"><span class="big">5–10</span><p>متاجر معارض وموزعين</p></div>
+    <div class="c rv" style="text-align:center"><span class="big">3</span><p>منصات عامة (أمازون، نون، جوميا)</p></div>
+    <div class="c rv" style="text-align:center"><span class="big" style="font-size:36px">مئات</span><p>شركات تشطيب + محلات بلا حصر</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="c rv"><h4>تطور هيكل المنافسة</h4><p>الآن: منافسة رقمية محدودة. خلال 3–5 سنوات: أشد مع الدفع الإلكتروني ودخول منصات إقليمية. منافسون جدد متوقعون: منصات B2B خليجية ومتاجر كبار الموزعين.</p></div>
+    <div class="c dark rv"><h4>ميزة صعبة التقليد</h4><p>شبكة موردين وفنيين معتمدين + لوجستيات مجمعة + ولاء العملاء</p></div>
+  </div>
+</section>
+
+<!-- ================= F8 ================= -->
+<section class="floor bp" id="f8" data-f="8" data-n="أفضل الممارسات" data-note="3 أمثلة بنفس شكل أمثلة المحاضرة (نبذة، التحدي، الاستراتيجية، الأثر، الدروس). الموقع محلي: المنصة نجحت بس للشركات بس، فشريحة الأفراد فاضية لينا. هوم ديبوت عالمي: حاسبة كميات بالذكاء الاصطناعي وتوصيل لموقع العمل. مانومانو أوروبي: سوق متخصص خفيف الأصول ونصيحة خبراء. وبعدين إجابة سؤالين الحوار المفتوح.">
+  <div class="fhead"><span class="fnum">8</span><h2>أمثلة أفضل الممارسات<small>Best Practices — اقلب كل كارت</small></h2></div>
+  <div class="grid g3" style="margin-top:22px" id="exs"></div>
+  <h3>ليه «شطّبها» تقدر تبقى مشروع حقيقي؟ (أسئلة الحوار المفتوح)</h3>
+  <div class="grid g4">
+    <div class="c rv"><h4>مشكلة حقيقية متكررة</h4></div><div class="c rv"><h4>سوق كبير ومتنامٍ</h4></div><div class="c rv"><h4>ميزة صعبة التقليد</h4></div><div class="c rv"><h4>ربح متعدد المصادر</h4></div>
+    <div class="c rv"><h4>بداية بـ MVP في منطقة واحدة</h4></div><div class="c rv"><h4>قابلية التوسع</h4></div><div class="c rv"><h4>تسويق رقمي ومؤثرين ديكور</h4></div><div class="c rv"><h4>ذكاء اصطناعي في التوصيات</h4></div>
+  </div>
+</section>
+
+<footer class="bp" id="f9" data-f="R" data-n="السطح" data-note="الخاتمة: زي ما الشقة بتتسلم على المفتاح، ده كان شطّبها. شكرًا لحضرتك وأنا جاهز لأي سؤال، ولو سأل عن حاجة دوس على رقم الدور من اللوحة.">
+  <div class="key">🔑</div>
+  <h2>تم التسليم.. والشقة متشطّبة</h2>
+  <p style="font-size:24px;color:var(--amb);font-weight:700">شكرًا لحسن استماعكم</p>
+  <p style="color:var(--soft)">أي سؤال؟ اختار الدور من لوحة الأسانسير</p>
+  <p class="src" style="color:#9fb0cc">المصادر: الجهاز المركزي للتعبئة العامة والإحصاء • البنك المركزي المصري • Mordor Intelligence • bnaia.com • Flat6Labs وWamda وCB Insights • Digital Commerce 360 • Sacra • د. محمد فوزي – خطوات مشروع التخرج (1)</p>
+</footer>
+
+<script>
+// ---------- data ----------
+const J=[['🏠','يدخل المساحة والمستوى'],['🧮','المنصة تحسب الكميات والتكلفة'],['📦','يختار منتجات أو باقة'],['🗓️','يحدد مواعيد التوصيل حسب المراحل'],['💳','يدفع كاش أو أونلاين أو تقسيط'],['👷','يحجز فنيين معتمدين'],['📸','يتابع بالصور ويقيّم']];
+const DIFF=[['يلف على محلات متفرقة','منصة واحدة: مواد + فنيين + لوجستيات + متابعة'],['تكاليف بتظهر في الآخر','سعر نهائي شامل قبل الدفع'],['ينسق عربيات وعمال بنفسه','توصيل مجمّع ومجدول على المراحل'],['المسافر يعتمد على قريب','«شطّبلي وأنا مسافر» بمتابعة مصورة أسبوعية'],['شراء زيادة أو ناقص','حاسبة كميات وباقات جاهزة'],['كاش مرة واحدة','تقسيط وحلول تمويل مرنة'],['صنايعي مش ملتزم','تقييم وضمان على الفنيين']];
+const GAP=[['مكان واحد لكل المواد','محلات ومعارض متفرقة','منصة واحدة شاملة'],['سعر نهائي واضح','أسعار متغيرة وتكاليف مخفية','سعر شامل + مقارنة موردين'],['معرفة الكميات بدقة','تقدير الفني أو البائع','حاسبة كميات وباقات'],['وصول المواد في ميعادها','العميل بينسق بنفسه','توصيل مجمّع ومجدول'],['ضمان الأصالة','صعوبة التحقق','موردون معتمدون + فاتورة إلكترونية'],['فني موثوق','ترشيحات شفهية','فنيون معتمدون بتقييمات'],['متابعة من خارج مصر','أقارب أو مقاول غير مضمون','شطّبلي وأنا مسافر'],['تقسيط التكلفة','كاش مرة واحدة','تقسيط BNPL']];
+const DEPS=[['التشغيل وعلاقات الموردين',8],['اللوجستيات والتوصيل',9],['التسويق الرقمي',5],['المبيعات وحسابات الشركات',5],['خدمة العملاء',5],['التكنولوجيا والتطبيق',3],['المالية والموارد البشرية',4]];
+const ADV=[['👥','موظفو المشروع','فريق شاب يجمع المعرفة الفنية والمهارة الرقمية، تدريب إلزامي، وحوافز مرتبطة برضا العملاء وسرعة التوصيل'],['🎯','التنفيذيون','الإدارة التنفيذية: دراسة تسويق وإدارة + فهم عملي للسوق، قرارات Data-driven، وبناء شراكات وجذب مستثمرين'],['🧭','مديرو المشروع','خبرة عملية في البناء والتجارة الإلكترونية، KPIs واضحة، وشبكة علاقات مع الموردين والمقاولين'],['🤝','رجال البيع','مستشارون: يحسبوا الكميات في الموقع، تابلت بالأسعار اللحظية، وعمولة مرتبطة بتكرار الشراء'],['🧠','المهارات','معرفة فنية بالمواد • مهارات رقمية • تفاوض • تخطيط لوجستي • خدمة عملاء • عمل جماعي'],['🪶','نموذج خفيف الأصول','المخزون عند الموردين = تكاليف ثابتة أقل'],['💰','تنوع الإيراد','عمولة موردين • رسوم توصيل • رسوم حجز فنيين • اشتراكات مقاولين • إعلانات'],['✈️','خدمة المسافرين','شريحة بقوة شرائية عالية وغير مخدومة']];
+const ENV={
+'القانونية والسياسية':`<div class="grid g2"><div class="c"><h4>أ) القوانين وتأثيرها</h4><p>• ضريبة القيمة المضافة 14% + الفاتورة الإلكترونية<br>• قانون المشروعات الصغيرة 152/2020: حوافز ونظام ضريبي مبسط<br>• حماية المستهلك 181/2018: حق الاسترجاع = ثقة في الشراء أونلاين<br>• حماية البيانات 151/2020<br>• قانون العمل والتأمينات: تكلفة العمالة<br>• قوانين البناء والتصالح: التشديد يقلل الطلب والتيسير يزوده</p></div><div class="c"><h4>ب) الأوراق والتراخيص</h4><p>عقد التأسيس (هيئة الاستثمار) • السجل التجاري • البطاقة الضريبية والقيمة المضافة • عقد إيجار موثق • رخصة تشغيل المخزن • تسجيل العلامة التجارية • التأمينات ومكتب العمل • رخص العربيات والسائقين • بوابة دفع وحساب بنكي</p><h4 style="margin-top:10px">ج) التغيرات السياسية</h4><p>الاستقرار يشجع الاستثمار العقاري • التوسع العمراني والمدن الجديدة وحياة كريمة • دعم التحول الرقمي • التوترات الإقليمية تأثر على سعر الصرف • تحويلات المصريين بالخليج</p></div></div>`,
+'الاقتصادية':`<div class="grid g5">${[['109.5M','حجم المجتمع السكاني','سبتمبر 2026 ← يزيد مليون كل ~9 أشهر','إيجابي','#2A9D8F'],['5.1%','النمو الاقتصادي','2025/2026 ← مستقر في 2026/2027','إيجابي','#2A9D8F'],['14.1%','التضخم','نوفمبر 2026 (12% أكتوبر) ← المستهدف 7%±2','سلبي','#E63946'],['6%','البطالة','الربع الثالث 2026 ← استقرار نسبي','محايد','#FCA311'],['20%|21%','الفائدة','إيداع|إقراض بعد رفع 1% في 29 أكتوبر 2026','سلبي','#E63946']].map(m=>`<div class="c ec" style="background:#fff"><div class="v">${m[0]}</div><h4>${m[1]}</h4><p style="color:#3c4558">${m[2]}</p><span class="pill" style="background:${m[4]}">${m[3]}</span></div>`).join('')}</div><div class="c" style="margin-top:14px"><h4>الخلاصة: بيئة مختلطة</h4><p>السكان والنمو يدعموا الطلب طويل الأجل، والتضخم والفائدة يضغطوا قصير الأجل ← الحل: شفافية الأسعار + باقات اقتصادية + تقسيط. مؤشرات أخرى: سوق الإنشاءات السكنية 20.3 مليار دولار، والإيجارات +27.7%.</p></div>`,
+'الثقافية والاجتماعية':`<div class="grid g3">${[['🎨','أسلوب الحياة (Life Style)','ستايل مودرن ومتأثرين بإنستجرام وتيك توك'],['👶','تغير حجم الأسرة','شقق أصغر (90–130 م²) وغرف أطفال بمواد آمنة'],['👩‍💼','المرأة العاملة','شريك في القرار ووقتها أقل ← شراء أونلاين وتنفيذ كامل'],['💍','العادات والتقاليد','تشطيب شقة الزوجية والترابط العائلي ← ذروة قبل مواسم الأفراح'],['🏪','ثقة في «المعلم» والكاش','نواجهها بركن عينات واسترجاع ودفع عند الاستلام'],['🌙','الصحة والمواسم الدينية','وعي بالمواد الرديئة + رمضان والأعياد مواسم تجديد']].map(x=>`<div class="c"><div class="ic">${x[0]}</div><h4>${x[1]}</h4><p>${x[2]}</p></div>`).join('')}</div>`,
+'التكنولوجية':`<div class="grid g4">${[['🧱','التطورات في صناعة المنتج','طوب خفيف وعوازل ودهانات موفرة للطاقة'],['📷','عروض المنتج','سوشيال ميديا + معاينة بالواقع المعزز AR'],['🔬','البحث والتطوير','منتجات جديدة كل موسم من شركات الدهانات والسيراميك'],['🚀','الاختراعات الحديثة','منصات ConTech وحساب كميات بالذكاء الاصطناعي والبيت الذكي'],['☁️','تكنولوجيا المعلومات','حوسبة سحابية وربط المخزون وتحليل البيانات'],['🛒','الإنترنت والتسويق الإلكتروني','دفع إلكتروني وإنستاباي وإعلانات موجهة'],['📱','الموبايل','SMS وإشعارات وواتساب للأعمال وتتبع GPS'],['✅','النتيجة','عامل إيجابي قوي لشراء المواد أونلاين']].map(x=>`<div class="c"><div class="ic">${x[0]}</div><h4>${x[1]}</h4><p>${x[2]}</p></div>`).join('')}</div>`,
+'الديموجرافية':`<div class="grid g3">${[['📍','الموقع والكثافة','تركز في القاهرة الكبرى والمدن الجديدة ← توصيل مجمع أوفر'],['🎂','توزيع العمر','مجتمع شاب: العمر الوسيط ~24.7 سنة'],['💼','التوزيع الوظيفي','عاملين بأجر + ملايين المصريين بالخارج'],['💵','الدخل','دخل أعلى = فاخر، ضغط الدخل = اقتصادي وتقسيط ← 3 مستويات'],['💑','الحالة الاجتماعية','المقبلون على الزواج الأكثر احتياجًا'],['🎓','المستوى التعليمي','التعليم الجامعي يزود تقبل الشراء أونلاين']].map(x=>`<div class="c"><div class="ic">${x[0]}</div><h4>${x[1]}</h4><p>${x[2]}</p></div>`).join('')}</div>`,
+'الطبيعية':`<div class="grid g3">${[['☀️','الصيف = الذروة','أفراح وإجازات ورجوع المسافرين + عوازل حرارية'],['❄️','الشتاء أهدى','لكن طلب على العوازل المائية قبل الأمطار'],['🌡️','صلاحية التخزين','الأسمنت يتأثر بالرطوبة ← توصيل مباشر وشراء على مراحل'],['🌪️','الخماسين','تأخير التوصيل والدهانات الخارجية ← نراعيها في الجدولة'],['♻️','الاستدامة','فرصة لقسم «التشطيب الأخضر»']].map(x=>`<div class="c"><div class="ic">${x[0]}</div><h4>${x[1]}</h4><p>${x[2]}</p></div>`).join('')}</div>`};
+const COMP=[['d','بنايه Bnaia','مباشر','أسعار تنافسية + عمولة بائعين','+3,000 منتج، باقات وخدمات تشطيب، تسهيلات دفع','متابعة مصورة للمسافرين، توصيل مجدول، حاسبة كميات، تقييمات فنيين'],['d','الموقع Elmawkaa','مباشر – B2B','عمولة حتى 6% + اشتراكات','عروض أسعار ومطابقة موردين','موجه للشركات فقط ولا يقدم تنفيذ'],['d','متاجر معارض التشطيب','مباشر جزئيًا','مرتفع نسبيًا','اسم معروف ومعارض فعلية','تبيع منتجاتها فقط'],['i','المحلات التقليدية','غير مباشر','منخفض–متوسط + مفاصلة','قرب وثقة وبيع آجل','تشتت وغياب الشفافية والضمان'],['i','أمازون / نون / جوميا','غير مباشر','متوسط مع عروض','ثقة في الدفع والتوصيل','لا مواد ثقيلة ولا تنفيذ'],['i','شركات التشطيب المتكامل','غير مباشر','مرتفع','تسليم مفتاح','تكلفة عالية وهامش غير معلن'],['i','المقاول / «المعلم»','غير مباشر','هامش غير معلن','يريح العميل من الشراء','غياب الشفافية'],['i','الإعلانات المبوبة','غير مباشر','منخفض','فوائض رخيصة','لا ضمان ولا توصيل منظم'],['me','شطّبها (مشروعنا)','—','متوسط وشفاف + 3 مستويات + تقسيط','مواد + فنيين + توصيل مجدول + متابعة مصورة','نقطة ضعف: علامة جديدة تحتاج بناء ثقة']];
+const EX=[['🇪🇬','مثال (1) محلي','منصة الموقع – مصر',['<b>نبذة:</b> تأسست 2017، سوق لمواد البناء يربط الموردين بالمقاولين','<b>التحدي:</b> صعوبة الحصول على عروض أسعار دقيقة وتشتت الموردين','<b>الاستراتيجية:</b> عروض أسعار RFQ وخوارزميات مطابقة، عمولة حتى 6% واشتراكات','<b>الأثر:</b> +1,000 مورد و4,500 مقاول، تمويل Flat6Labs، واستحوذت عليها «أيْن» السعودية 2024','<b>الدرس:</b> النموذج ينجح، لكن التركيز على الشركات بس ساب الأفراد.. وده سوقنا']],['🇺🇸','مثال (2) عالمي','هوم ديبوت The Home Depot',['<b>نبذة:</b> أكبر سلسلة أمريكية لتحسين المنازل تخدم الأفراد والمقاولين (Pro)','<b>التحدي:</b> تقدير المواد بدقة وتوصيلها لموقع العمل في الميعاد','<b>الاستراتيجية:</b> متجر + تطبيق + موقع، حساب كميات بالذكاء الاصطناعي، تتبع لحظي للشحنات','<b>الأثر:</b> المبيعات الأونلاين +11% في الربع الرابع 2025 وبقت ~11% من الإجمالي','<b>الدرس:</b> حاسبة الكميات والتوصيل المجدول ميزة حقيقية، والـ B2B مصدر نمو']],['🇫🇷','مثال (3) أوروبي','مانومانو ManoMano – فرنسا',['<b>نبذة:</b> تأسست في باريس 2013، سوق متخصص لنحو 10 ملايين عميل في 6 دول','<b>التحدي:</b> صعوبة إيجاد منتجات التشطيب المتخصصة واحتياج العميل للنصيحة','<b>الاستراتيجية:</b> نموذج خفيف الأصول، خبراء Manodvisors للنصيحة، وقسم ManoMano Pro','<b>الأثر:</b> من أكبر الأسواق المتخصصة في أوروبا، والمحترفين ~10% من إيراداتها في فرنسا','<b>الدرس:</b> التخصص والمحتوى والنصيحة بيبنوا الثقة والنموذج الخفيف يقلل التكاليف']]];
+
+// ---------- render ----------
+const $=s=>document.querySelector(s);
+$('#jr').innerHTML=J.map((s,i)=>`<div class="st" data-i="${i}"><div class="o">${s[0]}</div><b>${i+1}</b><span>${s[1]}</span></div>`).join('');
+document.querySelectorAll('.st').forEach(e=>e.onclick=()=>{document.querySelectorAll('.st').forEach(x=>x.classList.remove('on'));e.classList.add('on')});
+$('#diff').innerHTML=DIFF.map(d=>`<div class="c warn rv"><h4>❌ ${d[0]}</h4></div><div class="c ok rv"><h4>✅ ${d[1]}</h4></div>`).join('');
+$('#gapT').innerHTML=GAP.map(r=>`<tr><td><b>${r[0]}</b></td><td class="bad">${r[1]}</td><td class="good">${r[2]}</td></tr>`).join('');
+$('#deps').innerHTML=DEPS.map(d=>`<div class="dp">${d[0]}<b>${d[1]}</b></div>`).join('');
+const BARS=[['اللوجستيات والتوصيل',9],['التشغيل وعلاقات الموردين',8],['التسويق الرقمي',5],['المبيعات وحسابات الشركات',5],['خدمة العملاء',5],['المالية والموارد البشرية',4],['التكنولوجيا والتطبيق',3],['الإدارة العليا',2]];
+$('#bars').innerHTML=BARS.map(b=>`<div class="bar"><span>${b[0]}</span><i data-w="${b[1]/9*100}"></i><span>${b[1]}</span></div>`).join('');
+$('#advs').innerHTML=ADV.map(a=>`<div class="flip rv" onclick="this.classList.toggle('f')"><div class="in2"><div class="fa"><div class="ic">${a[0]}</div><h4>${a[1]}</h4><p style="font-size:13px;color:#9fb0cc">اضغط للتفاصيل</p></div><div class="fb"><h4 style="color:var(--navy)">${a[1]}</h4><p>${a[2]}</p></div></div></div>`).join('');
+const tabs=Object.keys(ENV);
+$('#envTabs').innerHTML=tabs.map((t,i)=>`<button class="${i?'':'on'}" data-t="${t}">${t}</button>`).join('');
+const setEnv=t=>{$('#envBox').innerHTML=ENV[t];document.querySelectorAll('#envTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};
+document.querySelectorAll('#envTabs button').forEach(b=>b.onclick=()=>setEnv(b.dataset.t));setEnv(tabs[0]);
+const renderComp=f=>{$('#compT').innerHTML=COMP.filter(c=>f==='all'||c[0]===f||c[0]==='me').map(c=>`<tr class="${c[0]==='me'?'me':''}"><td><b>${c[1]}</b></td><td>${c[2]}</td><td>${c[3]}</td><td>${c[4]}</td><td>${c[5]}</td></tr>`).join('')};
+document.querySelectorAll('#cf button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#cf button').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderComp(b.dataset.f)});renderComp('all');
+$('#exs').innerHTML=EX.map(e=>`<div class="flip rv" style="min-height:360px" onclick="this.classList.toggle('f')"><div class="in2" style="min-height:360px"><div class="fa"><div class="ic">${e[0]}</div><p style="color:#9fb0cc">${e[1]}</p><h4>${e[2]}</h4><p style="font-size:13px;color:#9fb0cc;margin-top:10px">اضغط لقلب الكارت</p></div><div class="fb">${e[3].map(x=>`<p>${x}</p>`).join('')}</div></div></div>`).join('');
+
+// tower windows
+const tw=$('#tower');for(let i=0;i<32;i++){const w=document.createElement('i');tw.appendChild(w)}
+const wins=[...tw.children].reverse();wins.forEach((w,i)=>setTimeout(()=>w.classList.add('lit'),400+i*90));
+
+// calculator
+const lvlMul=[[1,1,.55],[1,1.15,.85],[1,1.3,1.45]];let L=1;
+function calc(){const a=+$('#area').value;$('#aV').textContent=a;const m=lvlMul[L];
+ $('#o1').textContent=Math.round(a*1.1*m[0]);$('#o2').textContent=Math.round(a*0.6*m[1]);$('#o3').textContent=Math.round(a*0.9);$('#o4').textContent=Math.round(a*7*m[2]);}
+$('#area').oninput=calc;document.querySelectorAll('#lvl button').forEach(b=>b.onclick=()=>{L=+b.dataset.k;document.querySelectorAll('#lvl button').forEach(x=>x.classList.toggle('on',x===b));calc()});calc();
+
+// floors / panel
+const floors=[...document.querySelectorAll('[data-f]')].filter(e=>e.id&&/^f\d$/.test(e.id));
+$('#panel').innerHTML=floors.map((f,i)=>`<button data-i="${i}" data-t="${f.dataset.n}">${f.dataset.f}</button>`).join('');
+let cur=-1,busy=false;
+function goF(i){if(busy)return;const d=$('#doors');busy=true;$('#dn').textContent='▲ '+floors[i].dataset.f;d.className='doors shut';
+ setTimeout(()=>{floors[i].scrollIntoView({behavior:'instant',block:'start'});setTimeout(()=>{d.className='doors';busy=false},250)},600)}
+document.querySelectorAll('#panel button').forEach(b=>b.onclick=()=>goF(+b.dataset.i));
+function setCur(i){if(i===cur)return;cur=i;const f=floors[i];$('#disp').innerHTML='▲ '+f.dataset.f+'<small>'+f.dataset.n+'</small>';
+ document.querySelectorAll('#panel button').forEach((b,k)=>b.classList.toggle('on',k===i));$('#nt').textContent=f.dataset.note||''}
+addEventListener('scroll',()=>{const y=scrollY+innerHeight*.35;let k=0;floors.forEach((f,i)=>{if(f.offsetTop<=y)k=i});setCur(k);
+ $('#prog').style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%'},{passive:true});setCur(0);
+
+// reveal + counters + bars
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');
+ t.querySelectorAll?.('.big[data-c]').forEach(cnt);if(t.id==='bars')t.querySelectorAll('i').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(t)}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+function cnt(el){if(el.dataset.done)return;el.dataset.done=1;const t=+el.dataset.c,d=+(el.dataset.d||0),p=el.dataset.p||'',s=el.dataset.s||'';let v=0;const st=t/45;
+ const iv=setInterval(()=>{v+=st;if(v>=t){v=t;clearInterval(iv)}el.textContent=p+(d?v.toFixed(d):Math.round(v).toLocaleString('en-US'))+s},22)}
+
+// hidden notes: N key or triple tap on display
+const tn=()=>$('#notes').classList.toggle('on');
+addEventListener('keydown',e=>{if(e.key==='n'||e.key==='N'||e.key==='ى')tn();const n=parseInt(e.key);if(n>=1&&n<=8)goF(n);if(e.key==='0')goF(0)});
+let taps=0,tt;$('#disp').addEventListener('click',()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>{if(taps<3&&cur>=0){}taps=0},600);if(taps>=3){tn();taps=0}});
+</script>
+</body>
+</html>
