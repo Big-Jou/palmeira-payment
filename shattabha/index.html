@@ -57,7 +57,7 @@ a{color:inherit}
 @media(max-width:820px){.hero{grid-template-columns:1fr;padding:90px 22px 90px}.bld{height:46vh}}
 /* ---------- sections ---------- */
 section.floor{padding:90px 8vw 90px 110px;position:relative}
-@media(max-width:820px){section.floor{padding:70px 18px 90px}}
+@media(max-width:820px){section.floor{padding:118px 18px 96px}.disp{font-size:17px;min-width:70px;padding:4px 10px}.hud{top:10px;left:10px}.fhead h2{font-size:28px}}
 .fhead{display:flex;align-items:center;gap:18px;margin-bottom:10px}
 .fnum{font:700 40px 'Share Tech Mono';color:var(--amb);background:var(--navy2);border-radius:14px;padding:4px 18px;border:2px solid #3e5277}
 .fhead h2{font-size:clamp(28px,4vw,46px);font-weight:900;color:var(--navy);line-height:1.3}
@@ -73,16 +73,22 @@ p.lead{font-size:18px;color:#333b4d;max-width:900px}
 .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
 @media(max-width:1000px){.g4,.g5{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.g2,.g3,.g4,.g5{grid-template-columns:1fr}}
-.c{background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:0 4px 14px #14213d14;transition:.3s}
+.c{background:var(--card);color:var(--ink);border-radius:16px;padding:18px 20px;box-shadow:0 4px 14px #14213d14;transition:.3s}
 .c:hover{transform:translateY(-4px);box-shadow:0 12px 28px #14213d22}
 .c h4{color:var(--navy);font-size:18px;margin-bottom:4px}
 .c p{font-size:15px;color:#3c4558}
 .c .ic{font-size:30px;margin-bottom:6px}
-.c.dark{background:var(--navy);color:#fff}.c.dark h4{color:var(--amb)}.c.dark p{color:#dde3ee}
-.c.warn{background:#fcebec}.c.warn h4{color:#a02731}
-.c.ok{background:#e3f4f1}.c.ok h4{color:#17594f}
-.c.gold{background:#fff4de;border:1.5px solid var(--amb)}
-.bp .c{background:var(--steel);color:#fff}.bp .c h4{color:var(--amb)}.bp .c p{color:#dde3ee}
+.bp .c{background:var(--steel);color:#fff}.bp .c h4{color:var(--amb)}.bp .c p{color:#e6ebf3}
+.c.dark,.bp .c.dark{background:var(--navy);color:#fff}.c.dark h4,.bp .c.dark h4{color:var(--amb)}.c.dark p,.bp .c.dark p{color:#e6ebf3}
+.bp .c.dark{background:#0b1220;border:1px solid #3e5277}
+.c.warn,.bp .c.warn{background:#fcebec;color:var(--ink)}.c.warn h4,.bp .c.warn h4{color:#a02731}.c.warn p,.bp .c.warn p{color:#5a2a2f}
+.c.ok,.bp .c.ok{background:#e3f4f1;color:var(--ink)}.c.ok h4,.bp .c.ok h4{color:#17594f}.c.ok p,.bp .c.ok p{color:#1f4a44}
+.c.gold,.bp .c.gold{background:#fff4de;color:var(--ink);border:1.5px solid var(--amb)}.c.gold h4,.bp .c.gold h4{color:#8a5200}.c.gold p,.bp .c.gold p{color:#3c3220}
+.c.light,.bp .c.light{background:#fff;color:var(--ink)}.c.light h4,.bp .c.light h4{color:var(--navy)}.c.light p,.bp .c.light p{color:#3c4558}
+.lg .c:not(.dark) .big,.c.light .big,.c.gold .big{color:var(--navy)}
+.lg .seg button{color:var(--navy);border-color:#c9d3e3;background:#fff}.lg .seg button.on{background:var(--amb);border-color:var(--amb);color:var(--navy)}
+.bp .seg button{color:#fff}.bp .seg button.on{color:var(--navy)}
+.bp h3 em{border:1px solid #3e5277}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
@@ -92,7 +98,7 @@ p.lead{font-size:18px;color:#333b4d;max-width:900px}
 .st{flex:1;min-width:120px;text-align:center;position:relative}
 .st .o{width:76px;height:76px;margin:0 auto;border-radius:50%;background:var(--navy);display:grid;place-items:center;font-size:32px;border:4px solid #fff;box-shadow:0 6px 18px #0003;transition:.3s}
 .st.on .o{background:var(--amb);transform:scale(1.12)}
-.st b{display:block;color:var(--amb);font-size:20px;margin-top:4px}
+.st b{display:block;color:#a86400;font-size:20px;margin-top:4px}
 .st span{font-size:14px;font-weight:700}
 /* counters */
 .big{font:900 clamp(38px,5vw,60px)/1.1 Cairo;color:var(--amb);direction:ltr;display:block}
@@ -110,9 +116,11 @@ p.lead{font-size:18px;color:#333b4d;max-width:900px}
 .note{font-size:12px;color:#9fb0cc;margin-top:8px}
 /* table */
 .tw{overflow-x:auto;border-radius:14px;box-shadow:0 4px 14px #14213d14}
-table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px;background:#fff;color:var(--ink)}
 th{background:var(--navy);color:#fff;padding:12px}
-td{padding:10px 12px;border-bottom:1px solid #e4e9f1}
+td{padding:10px 12px;border-bottom:1px solid #e4e9f1;color:var(--ink)}
+td.bad{color:#9b2530}td.good{color:#17594f;font-weight:700}tr.me td{color:#7a4a00}
+@media(max-width:700px){table{min-width:0}.tw{overflow:visible;box-shadow:none}thead{display:none}tr{display:block;background:#fff;border-radius:14px;margin-bottom:10px;padding:8px 4px;box-shadow:0 3px 10px #14213d1a}tr:nth-child(even) td{background:transparent}td{display:block;border:0;padding:4px 12px}td::before{content:attr(data-l);display:block;font-size:12px;color:var(--gray);font-weight:700}tr.me{background:#fff4de}}
 tr:nth-child(even) td{background:#f6f8fb}
 tr.me td{background:#fff4de!important;font-weight:700;color:#7a4a00}
 td.bad{color:#9b2530}td.good{color:#17594f;font-weight:700}
@@ -124,7 +132,7 @@ td.bad{color:#9b2530}td.good{color:#17594f;font-weight:700}
 .deps{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;width:100%;border-top:3px solid var(--navy);padding-top:18px}
 @media(max-width:1000px){.deps{grid-template-columns:repeat(2,1fr);border-top:0}}
 .dp{background:var(--card);border-radius:12px;padding:10px;text-align:center;font-weight:700;color:var(--navy);font-size:14px}
-.dp b{display:block;font-size:32px;color:var(--amb)}
+.dp b{display:block;font-size:32px;color:#a86400}
 /* bars */
 .bar{display:grid;grid-template-columns:200px 1fr 40px;align-items:center;gap:10px;margin:8px 0;font-weight:700}
 .bar i{height:22px;border-radius:6px;background:var(--navy);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
@@ -139,7 +147,7 @@ td.bad{color:#9b2530}td.good{color:#17594f;font-weight:700}
 .flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:22px;overflow:auto}
 .flip .fa{background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;text-align:center}
 .flip .fa .ic{font-size:48px}.flip .fa h4{font-size:22px;color:var(--amb)}
-.flip .fb{background:#fff;border:2px solid var(--amb);transform:rotateY(180deg);font-size:14px}
+.flip .fb{background:#fff;color:var(--ink);border:2px solid var(--amb);transform:rotateY(180deg);font-size:14px}.flip .fb h4{color:var(--navy)}.flip .fb p{color:#2b3343}
 .flip .fb p{margin:4px 0}
 .hint{font-size:13px;color:var(--gray);margin-bottom:8px}
 /* notes */
@@ -366,7 +374,7 @@ const DEPS=[['التشغيل وعلاقات الموردين',8],['اللوجس�
 const ADV=[['👥','موظفو المشروع','فريق شاب يجمع المعرفة الفنية والمهارة الرقمية، تدريب إلزامي، وحوافز مرتبطة برضا العملاء وسرعة التوصيل'],['🎯','التنفيذيون','الإدارة التنفيذية: دراسة تسويق وإدارة + فهم عملي للسوق، قرارات Data-driven، وبناء شراكات وجذب مستثمرين'],['🧭','مديرو المشروع','خبرة عملية في البناء والتجارة الإلكترونية، KPIs واضحة، وشبكة علاقات مع الموردين والمقاولين'],['🤝','رجال البيع','مستشارون: يحسبوا الكميات في الموقع، تابلت بالأسعار اللحظية، وعمولة مرتبطة بتكرار الشراء'],['🧠','المهارات','معرفة فنية بالمواد • مهارات رقمية • تفاوض • تخطيط لوجستي • خدمة عملاء • عمل جماعي'],['🪶','نموذج خفيف الأصول','المخزون عند الموردين = تكاليف ثابتة أقل'],['💰','تنوع الإيراد','عمولة موردين • رسوم توصيل • رسوم حجز فنيين • اشتراكات مقاولين • إعلانات'],['✈️','خدمة المسافرين','شريحة بقوة شرائية عالية وغير مخدومة']];
 const ENV={
 'القانونية والسياسية':`<div class="grid g2"><div class="c"><h4>أ) القوانين وتأثيرها</h4><p>• ضريبة القيمة المضافة 14% + الفاتورة الإلكترونية<br>• قانون المشروعات الصغيرة 152/2020: حوافز ونظام ضريبي مبسط<br>• حماية المستهلك 181/2018: حق الاسترجاع = ثقة في الشراء أونلاين<br>• حماية البيانات 151/2020<br>• قانون العمل والتأمينات: تكلفة العمالة<br>• قوانين البناء والتصالح: التشديد يقلل الطلب والتيسير يزوده</p></div><div class="c"><h4>ب) الأوراق والتراخيص</h4><p>عقد التأسيس (هيئة الاستثمار) • السجل التجاري • البطاقة الضريبية والقيمة المضافة • عقد إيجار موثق • رخصة تشغيل المخزن • تسجيل العلامة التجارية • التأمينات ومكتب العمل • رخص العربيات والسائقين • بوابة دفع وحساب بنكي</p><h4 style="margin-top:10px">ج) التغيرات السياسية</h4><p>الاستقرار يشجع الاستثمار العقاري • التوسع العمراني والمدن الجديدة وحياة كريمة • دعم التحول الرقمي • التوترات الإقليمية تأثر على سعر الصرف • تحويلات المصريين بالخليج</p></div></div>`,
-'الاقتصادية':`<div class="grid g5">${[['109.5M','حجم المجتمع السكاني','سبتمبر 2026 ← يزيد مليون كل ~9 أشهر','إيجابي','#2A9D8F'],['5.1%','النمو الاقتصادي','2025/2026 ← مستقر في 2026/2027','إيجابي','#2A9D8F'],['14.1%','التضخم','نوفمبر 2026 (12% أكتوبر) ← المستهدف 7%±2','سلبي','#E63946'],['6%','البطالة','الربع الثالث 2026 ← استقرار نسبي','محايد','#FCA311'],['20%|21%','الفائدة','إيداع|إقراض بعد رفع 1% في 29 أكتوبر 2026','سلبي','#E63946']].map(m=>`<div class="c ec" style="background:#fff"><div class="v">${m[0]}</div><h4>${m[1]}</h4><p style="color:#3c4558">${m[2]}</p><span class="pill" style="background:${m[4]}">${m[3]}</span></div>`).join('')}</div><div class="c" style="margin-top:14px"><h4>الخلاصة: بيئة مختلطة</h4><p>السكان والنمو يدعموا الطلب طويل الأجل، والتضخم والفائدة يضغطوا قصير الأجل ← الحل: شفافية الأسعار + باقات اقتصادية + تقسيط. مؤشرات أخرى: سوق الإنشاءات السكنية 20.3 مليار دولار، والإيجارات +27.7%.</p></div>`,
+'الاقتصادية':`<div class="grid g5">${[['109.5M','حجم المجتمع السكاني','سبتمبر 2026 ← يزيد مليون كل ~9 أشهر','إيجابي','#2A9D8F'],['5.1%','النمو الاقتصادي','2025/2026 ← مستقر في 2026/2027','إيجابي','#2A9D8F'],['14.1%','التضخم','نوفمبر 2026 (12% أكتوبر) ← المستهدف 7%±2','سلبي','#E63946'],['6%','البطالة','الربع الثالث 2026 ← استقرار نسبي','محايد','#8a5200'],['20%|21%','الفائدة','إيداع|إقراض بعد رفع 1% في 29 أكتوبر 2026','سلبي','#E63946']].map(m=>`<div class="c light ec"><div class="v">${m[0]}</div><h4>${m[1]}</h4><p>${m[2]}</p><span class="pill" style="background:${m[4]}">${m[3]}</span></div>`).join('')}</div><div class="c" style="margin-top:14px"><h4>الخلاصة: بيئة مختلطة</h4><p>السكان والنمو يدعموا الطلب طويل الأجل، والتضخم والفائدة يضغطوا قصير الأجل ← الحل: شفافية الأسعار + باقات اقتصادية + تقسيط. مؤشرات أخرى: سوق الإنشاءات السكنية 20.3 مليار دولار، والإيجارات +27.7%.</p></div>`,
 'الثقافية والاجتماعية':`<div class="grid g3">${[['🎨','أسلوب الحياة (Life Style)','ستايل مودرن ومتأثرين بإنستجرام وتيك توك'],['👶','تغير حجم الأسرة','شقق أصغر (90–130 م²) وغرف أطفال بمواد آمنة'],['👩‍💼','المرأة العاملة','شريك في القرار ووقتها أقل ← شراء أونلاين وتنفيذ كامل'],['💍','العادات والتقاليد','تشطيب شقة الزوجية والترابط العائلي ← ذروة قبل مواسم الأفراح'],['🏪','ثقة في «المعلم» والكاش','نواجهها بركن عينات واسترجاع ودفع عند الاستلام'],['🌙','الصحة والمواسم الدينية','وعي بالمواد الرديئة + رمضان والأعياد مواسم تجديد']].map(x=>`<div class="c"><div class="ic">${x[0]}</div><h4>${x[1]}</h4><p>${x[2]}</p></div>`).join('')}</div>`,
 'التكنولوجية':`<div class="grid g4">${[['🧱','التطورات في صناعة المنتج','طوب خفيف وعوازل ودهانات موفرة للطاقة'],['📷','عروض المنتج','سوشيال ميديا + معاينة بالواقع المعزز AR'],['🔬','البحث والتطوير','منتجات جديدة كل موسم من شركات الدهانات والسيراميك'],['🚀','الاختراعات الحديثة','منصات ConTech وحساب كميات بالذكاء الاصطناعي والبيت الذكي'],['☁️','تكنولوجيا المعلومات','حوسبة سحابية وربط المخزون وتحليل البيانات'],['🛒','الإنترنت والتسويق الإلكتروني','دفع إلكتروني وإنستاباي وإعلانات موجهة'],['📱','الموبايل','SMS وإشعارات وواتساب للأعمال وتتبع GPS'],['✅','النتيجة','عامل إيجابي قوي لشراء المواد أونلاين']].map(x=>`<div class="c"><div class="ic">${x[0]}</div><h4>${x[1]}</h4><p>${x[2]}</p></div>`).join('')}</div>`,
 'الديموجرافية':`<div class="grid g3">${[['📍','الموقع والكثافة','تركز في القاهرة الكبرى والمدن الجديدة ← توصيل مجمع أوفر'],['🎂','توزيع العمر','مجتمع شاب: العمر الوسيط ~24.7 سنة'],['💼','التوزيع الوظيفي','عاملين بأجر + ملايين المصريين بالخارج'],['💵','الدخل','دخل أعلى = فاخر، ضغط الدخل = اقتصادي وتقسيط ← 3 مستويات'],['💑','الحالة الاجتماعية','المقبلون على الزواج الأكثر احتياجًا'],['🎓','المستوى التعليمي','التعليم الجامعي يزود تقبل الشراء أونلاين']].map(x=>`<div class="c"><div class="ic">${x[0]}</div><h4>${x[1]}</h4><p>${x[2]}</p></div>`).join('')}</div>`,
@@ -379,7 +387,7 @@ const $=s=>document.querySelector(s);
 $('#jr').innerHTML=J.map((s,i)=>`<div class="st" data-i="${i}"><div class="o">${s[0]}</div><b>${i+1}</b><span>${s[1]}</span></div>`).join('');
 document.querySelectorAll('.st').forEach(e=>e.onclick=()=>{document.querySelectorAll('.st').forEach(x=>x.classList.remove('on'));e.classList.add('on')});
 $('#diff').innerHTML=DIFF.map(d=>`<div class="c warn rv"><h4>❌ ${d[0]}</h4></div><div class="c ok rv"><h4>✅ ${d[1]}</h4></div>`).join('');
-$('#gapT').innerHTML=GAP.map(r=>`<tr><td><b>${r[0]}</b></td><td class="bad">${r[1]}</td><td class="good">${r[2]}</td></tr>`).join('');
+$('#gapT').innerHTML=GAP.map(r=>`<tr><td data-l="احتياج العميل"><b>${r[0]}</b></td><td class="bad" data-l="المتاح حاليًا">${r[1]}</td><td class="good" data-l="حل شطّبها">${r[2]}</td></tr>`).join('');
 $('#deps').innerHTML=DEPS.map(d=>`<div class="dp">${d[0]}<b>${d[1]}</b></div>`).join('');
 const BARS=[['اللوجستيات والتوصيل',9],['التشغيل وعلاقات الموردين',8],['التسويق الرقمي',5],['المبيعات وحسابات الشركات',5],['خدمة العملاء',5],['المالية والموارد البشرية',4],['التكنولوجيا والتطبيق',3],['الإدارة العليا',2]];
 $('#bars').innerHTML=BARS.map(b=>`<div class="bar"><span>${b[0]}</span><i data-w="${b[1]/9*100}"></i><span>${b[1]}</span></div>`).join('');
@@ -388,7 +396,7 @@ const tabs=Object.keys(ENV);
 $('#envTabs').innerHTML=tabs.map((t,i)=>`<button class="${i?'':'on'}" data-t="${t}">${t}</button>`).join('');
 const setEnv=t=>{$('#envBox').innerHTML=ENV[t];document.querySelectorAll('#envTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};
 document.querySelectorAll('#envTabs button').forEach(b=>b.onclick=()=>setEnv(b.dataset.t));setEnv(tabs[0]);
-const renderComp=f=>{$('#compT').innerHTML=COMP.filter(c=>f==='all'||c[0]===f||c[0]==='me').map(c=>`<tr class="${c[0]==='me'?'me':''}"><td><b>${c[1]}</b></td><td>${c[2]}</td><td>${c[3]}</td><td>${c[4]}</td><td>${c[5]}</td></tr>`).join('')};
+const renderComp=f=>{$('#compT').innerHTML=COMP.filter(c=>f==='all'||c[0]===f||c[0]==='me').map(c=>`<tr class="${c[0]==='me'?'me':''}"><td data-l="المنافس"><b>${c[1]}</b></td><td data-l="نوعه">${c[2]}</td><td data-l="السعر / نموذج الربح">${c[3]}</td><td data-l="المزايا التنافسية">${c[4]}</td><td data-l="فرصة تفوّق شطّبها">${c[5]}</td></tr>`).join('')};
 document.querySelectorAll('#cf button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#cf button').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderComp(b.dataset.f)});renderComp('all');
 $('#exs').innerHTML=EX.map(e=>`<div class="flip rv" style="min-height:360px" onclick="this.classList.toggle('f')"><div class="in2" style="min-height:360px"><div class="fa"><div class="ic">${e[0]}</div><p style="color:#9fb0cc">${e[1]}</p><h4>${e[2]}</h4><p style="font-size:13px;color:#9fb0cc;margin-top:10px">اضغط لقلب الكارت</p></div><div class="fb">${e[3].map(x=>`<p>${x}</p>`).join('')}</div></div></div>`).join('');
 
