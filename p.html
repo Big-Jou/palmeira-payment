@@ -308,7 +308,7 @@ function gate(){const saved=(LSg('pp-who')||'').trim();if(saved.length>=2){sendO
  const bye=()=>{if(document.visibilityState==='hidden'&&!OPENED&&document.getElementById('whoG'))sendOpen('')};
  document.addEventListener('visibilitychange',bye);addEventListener('pagehide',()=>{if(!OPENED)sendOpen('')})}
 let D=null,SI=0;
-function kpis(K,flat){const kp=[];if(K.tot)kp.push(['big','إجمالي سعر الوحدة',K.tot]);if(K.dp)kp.push(['','المقدم',K.dp]);if(K.ins)kp.push(['','القسط',K.ins]);if(K.yrs)kp.push(['','مدة السداد',K.yrs]);if(K.cnt)kp.push(['','عدد الدفعات',K.cnt]);
+function kpis(K,flat){const kp=[];if(K.tot)kp.push(['big','إجمالي سعر الوحدة',K.tot]);if(K.dp)kp.push(['','المقدم',K.dp]);if(K.ins){const yN=parseFloat(String(K.yrs||'').replace(/[^0-9.]/g,'')),cN=+K.cnt||0,pr=yN&&cN?Math.round(cN/yN):0;kp.push(['',pr===4?'القسط الربع سنوي':pr===12?'القسط الشهري':pr===2?'القسط النص سنوي':pr===1?'القسط السنوي':'القسط',K.ins])}if(K.yrs)kp.push(['','مدة السداد',K.yrs]);if(K.cnt)kp.push(['','عدد الدفعات',K.cnt]);
  return kp.length?'<div class="kpis'+(flat?' flat':'')+'">'+kp.map(k=>'<div class="kpi '+k[0]+'"><span>'+E(k[1])+'</span><b'+(/EGP|^[\d,.\s]+$/.test(String(k[2]))?'':' style="direction:rtl"')+'>'+E(k[2])+'</b></div>').join('')+'</div>':''}
 /* خطوط واضحة: كل سطر لوحده، وخط تقيل وعنوان مع بداية كل سنة */
 function lines(root){root.querySelectorAll('table').forEach(t=>{const rows=[...t.querySelectorAll('tr')];let py=null,z=0;rows.forEach(r=>{const c=r.cells[0];if(!c||r.querySelector('th'))return;const m=(c.textContent||'').match(/\d{2}\/\d{2}\/(\d{4})/);if(!m){return}
