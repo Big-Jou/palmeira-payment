@@ -181,7 +181,6 @@ h2{font-size:clamp(25px,6vw,38px);line-height:1.3;margin:6px 0 10px;font-weight:
 <div id="app"></div>
 <div class="cpd" id="cpd">✅ اتنسخ</div>
 <script src="js/bkdata.js?h=8b828ef2"></script>
-<script src="js/upk.js?h=923631a7"></script>
 <script src="js/aer.js?h=3ff0dbb0"></script>
 <script>
 (async function(){'use strict';
@@ -224,8 +223,6 @@ h+=sec('mp','MASTER PLAN','الماستر بلان <span class="gold">نقطة �
  '<div class="mpCard" id="mpC"></div><div class="mpList">'+B.mp.map((p,i)=>'<button type="button" data-i="'+i+'"><em>'+p.n+'</em>'+p.ic+' '+E(p.t)+'</button>').join('')+'</div>'+
  '<div class="ex">'+B.extra.map(x=>'<div><i>'+x[0]+'</i><b>'+E(x[1])+'</b>'+E(x[2])+'</div>').join('')+'</div>'+
  '<div class="gal" style="margin-top:14px"><figure><img loading="lazy" src="media/aqua.jpg" alt=""><figcaption>البحيرة والأكوا بارك</figcaption></figure><figure><img loading="lazy" src="media/pool_wide.jpg" alt=""><figcaption>حمامات السباحة</figcaption></figure><figure><img loading="lazy" src="media/club.jpg" alt=""><figcaption>النادي الخاص</figcaption></figure><figure><img loading="lazy" src="media/c_bank.jpg" alt=""><figcaption>المجمع البنكي</figcaption></figure><figure><img loading="lazy" src="media/ev.jpg" alt=""><figcaption>شحن العربيات الكهربا</figcaption></figure></div>');
-window.__upkO={ctx:'broker',price:true,sales:rn};
-h+=sec('pick','LIVE AVAILABILITY','اختار <span class="gold">الوحدة</span> واطلب حجزها','شوف كل الوحدات المتاحة دلوقتي واطلب حجز وحدة لعميلك في ثانية','<div style="background:linear-gradient(135deg,#0f5c52,#0b3d35);border:1.5px solid #c9a85f;border-radius:20px;padding:20px;text-align:center;color:#fff"><div style="font-size:38px">🗺️</div><div style="font-size:15px;font-weight:700;color:#d8efe6;margin:4px 0 14px">كل وحدات المشروع على الماستر بلان – لايف من شيت المتاح<br>🟢 متاح • 🟡 محجوز • 🔴 مباع</div><button type="button" onclick="window.UPK&&UPK.open(window.__upkO||{})" style="border:0;border-radius:14px;padding:14px 28px;background:#c9a85f;color:#1b1406;font:900 17px Cairo,sans-serif;cursor:pointer">افتح الماستر بلان التفاعلي ←</button><div style="font-size:12.5px;color:#bcd9cd;margin-top:10px;font-weight:600">اختار العمارة ← الدور ← الوحدة، واطلب الحجز برسالة واتساب جاهزة</div></div>');
 const A=Array.isArray(R.a)?R.a:[];
 const unitsBody=(A.length?'<div class="un">'+A.map(a=>(B.area&&B.area[a[0]]?(a=a.slice(),a[2]=B.area[a[0]],a[3]=0,a):a)).map(a=>'<div'+(/أرضي/.test(a[0])?' class="gd"':'')+'><span><b>'+E(a[0])+'</b><small>'+(a[2]?'من '+E(a[2])+(a[3]&&a[3]!=a[2]?' لـ '+E(a[3]):'')+' م²':'')+'</small></span><span class="av">'+E(a[1])+' متاح'+(a[4]?'<small><br>يبدأ من '+fmt(a[4])+'</small>':'')+'</span></div>').join('')+'</div><p class="sub" style="margin:10px 0 0;font-size:12.5px">المتاح بتاريخ '+E(R.d||'')+' – بيتغير كل يوم، اسأل على الوحدة قبل ما تعرضها.</p>'
  :'<div class="un">'+B.units.map(u=>'<div><span><b>'+E(u[0])+'</b><small>'+E(u[2])+'</small></span><span class="av" style="direction:ltr">'+E(u[1])+'</span></div>').join('')+'</div>')+'<div class="gdn">'+E(B.garden)+'</div>'+

@@ -172,7 +172,6 @@ h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transpare
 <body>
 <div id="app"></div>
 <script src="js/bkdata.js?h=8b828ef2"></script>
-<script src="js/upk.js?h=923631a7"></script>
 <script src="js/aer.js?h=3ff0dbb0"></script>
 <div id="zoom"><img alt=""></div>
 <script>
@@ -229,7 +228,7 @@ async function main(){
  h2+='<h2>🎬 بالميرا 3D</h2><p class="mpS">جولة كاملة في المشروع – دوس تشغيل وشوف</p><div class="v3d reveal"><video controls playsinline preload="none" poster="media/v3d_poster.jpg" src="media/palmeira3d.mp4"></video></div>';
  const B=window.BK;if(B&&B.mp){
   h2+='<h2>🗺️ الماستر بلان</h2><p class="mpS">الماستر بلان الحقيقي لبالميرا – دوس على أي رقم وشوف فيه إيه</p><div class="reveal"><div class="mp" id="mpB"><button class="zm" type="button" aria-label="كبّر الماستر بلان"></button>'+B.mp.map(p=>'<button class="hs" type="button" data-i="'+(p.n-1)+'" style="left:'+p.x+'%;top:'+p.y+'%">'+p.n+'</button>').join('')+'<div class="mpNote">🔍 دوس على الخريطة تكبّرها</div></div><div class="mpCard" id="mpC"></div><div class="mpList">'+B.mp.map((p,i)=>'<button type="button" data-i="'+i+'"><em>'+p.n+'</em>'+p.ic+' '+E(p.t)+'</button>').join('')+'</div></div>';
-  window.__upkO={ctx:'client',price:false,sales:String(R.n||''),client:nm};h2+='<h2>🗺️ اختار وحدتك بنفسك</h2><p class="mpS">لو عايز تشوف وحدات تانية – اختار العمارة والدور والوحدة اللي تعجبك واطلب حجزها</p><div class="reveal" style="background:linear-gradient(135deg,#0f5c52,#0b3d35);border:1.5px solid #c9a85f;border-radius:20px;padding:18px;text-align:center;color:#fff;margin:6px 0 18px"><div style="font-size:34px">🗺️</div><div style="font-size:15px;font-weight:700;color:#d8efe6;margin:4px 0 12px">كل الوحدات المتاحة على الماستر بلان – لايف وبالألوان: 🟢 متاح • 🟡 محجوز • 🔴 مباع</div><button type="button" onclick="window.UPK&&UPK.open(window.__upkO||{})" style="border:0;border-radius:14px;padding:13px 26px;background:#c9a85f;color:#1b1406;font:900 17px Cairo,sans-serif;cursor:pointer">اختار وحدتك بنفسك ←</button></div>';
+  /* unit picker removed from client link (no browsing/booking) */
   h2+='<h2>🛰️ الموقع من فوق</h2><p class="mpS">دوس على أي نقطة وشوف إيه اللي حوالين المشروع</p><div id="aerP" class="reveal" style="color:#14302b"></div>';
   if(B.loc)h2+='<h2>📍 الموقع</h2><div class="pk reveal">'+B.loc.map(l=>'<div><i>'+l[0]+'</i><span><b>'+E(l[1])+'</b><span>'+E(l[2])+'</span></span></div>').join('')+'</div>';
   const X=[['📜','مرخص بالكامل من جهاز العلمين','وتقدر تطلب صور الرخص من مستشارك'],['🏗️','الإنشاءات شغالة يوميًا','للتسليم في الميعاد – وصور الموقع تحت 👇'],['🏝️','شاطئ لملاك بالميرا','جاري التعاقد على شاطئ والانتفاع بيه للملاك'],['🔑','شركة مسؤولة عن الإيجارات','انت تستثمر وهي تأجّر وتدير'],['✨','تشطيب كامل Ultra Super Lux','تستلم وحدتك جاهزة']];

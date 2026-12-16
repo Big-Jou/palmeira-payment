@@ -1,6 +1,6 @@
 /* ===== 🗺️ اختار وحدتك بنفسك – ماستر بلان لايف من شيت المتاح =====
    UPK.open({ctx:'app'|'client'|'broker', units:[...]|null, price:bool, sales:'', client:'', onPlan:fn(code)})
-   الحجز مش بيقفل الوحدة – بيفتح واتساب الإدارة برسالة جاهزة فيها الكود والعميل والسيلز */
+   عرض فقط – مفيش حجز من أي مكان (اتشال من لينك العميل والبروكر) */
 (function(){
 const RES_WA='201044425321';
 const LIVE_ID='1ggym9zId0hcWslyb3kFkxzSmQeQIyVyTn6dL7ggacZM',LIVE_GID='870853918';
@@ -99,20 +99,11 @@ function card(code){const u=S.U.find(x=>x.code===code);if(!u)return;const o=S.op
  let h='<div class="uK"><div class="uKh"><span class="uTag" style="background:'+col+'">'+k[1]+'</span><h3>'+E(u.code)+'</h3><button class="uKx" type="button">✕</button></div>';
  h+='<div class="uKg"><div><span>النوع</span><b>'+spAr(u)+'</b></div><div><span>الدور</span><b>'+flT(flN(u))+'</b></div><div><span>المساحة</span><b>'+N(u.ua)+' م²</b></div><div><span>'+(+u.ga>0?'الجاردن':+u.ra>0?'الروف':'الوحدة')+'</span><b>'+(+u.ga>0?N(u.ga)+' م²':+u.ra>0?N(u.ra)+' م²':kind(u))+'</b></div></div>';
  if(o.price&&+u.price>0)h+='<div class="uKp"><span>السعر الإجمالي</span><b>'+N(Math.round(u.price))+' ج</b></div>';
- if(u.st==='Available'){
-  if(o.ctx==='broker')h+='<label>اسمك / اسم شركة البروكر</label><input id="upkBr" maxlength="60" placeholder="مثال: أحمد – شركة النخبة">';
-  h+='<label>اسم العميل</label><input id="upkCl" maxlength="60" placeholder="اسم العميل بالكامل" value="'+E(o.client||'')+'"><div class="uErr" id="upkEr"></div>';
-  h+='<div class="uBt"><button type="button" class="uWa">🔒 اطلب حجز الوحدة دي</button>'+(o.onPlan?'<button type="button" class="uPl">📄 اعمل البيمنت للوحدة دي</button>':'')+'<button type="button" class="uNo">رجوع</button></div><div class="uHint">الحجز مش بيتأكد أوتوماتيك – هيتفتح واتساب الإدارة برسالة جاهزة فيها كود الوحدة واسم العميل'+(o.ctx==='broker'?' واسمك':' والسيلز')+'، وهيتأكد معاك.</div>'}
+ if(u.st==='Available')h+='<div class="uHint" style="font-size:14px;margin:6px 0 4px">🟢 الوحدة دي متاحة – للعرض بس، الحجز بيتم من الإدارة.</div><div class="uBt">'+(o.onPlan?'<button type="button" class="uPl">📄 اعمل البيمنت للوحدة دي</button>':'')+'<button type="button" class="uNo">رجوع</button></div>';
  else h+='<div class="uHint" style="font-size:14px;margin:6px 0 4px">'+(u.st==='Hold'?'⏳ الوحدة دي محجوزة دلوقتي – ممكن تتاح تاني، اختار وحدة متاحة 🟢 أو اسأل عنها.':'الوحدة دي اتباعت ✕ – اختار وحدة متاحة 🟢')+'</div><div class="uBt">'+(o.onPlan?'<button type="button" class="uPl">📄 اعمل البيمنت للوحدة دي</button>':'')+'<button type="button" class="uNo">رجوع</button></div>';
  md.innerHTML=h+'</div>';document.body.appendChild(md);
  const close=()=>md.remove();md.addEventListener('click',e=>{if(e.target===md)close()});md.querySelector('.uKx').onclick=close;md.querySelector('.uNo').onclick=close;
  const pl=md.querySelector('.uPl');if(pl)pl.onclick=()=>{close();UPK.close();try{o.onPlan(u.code)}catch(e){}};
- const wa=md.querySelector('.uWa');if(wa)wa.onclick=()=>{const cl=(md.querySelector('#upkCl').value||'').trim(),be=md.querySelector('#upkBr'),br=be?(be.value||'').trim():'',er=md.querySelector('#upkEr');
-  if(cl.length<3){er.textContent='اكتب اسم العميل الأول';md.querySelector('#upkCl').focus();return}
-  if(be&&br.length<2){er.textContent='اكتب اسمك أو اسم شركتك';be.focus();return}
-  try{if(o.ctx!=='client')localStorage.setItem('pp-upk-cl',cl);if(be)localStorage.setItem('pp-upk-br',br)}catch(e){}
-  window.open('https://wa.me/'+RES_WA+'?text='+encodeURIComponent(msg(u,cl,br)),'_blank');er.textContent=''};
- const be=md.querySelector('#upkBr');if(be)try{be.value=localStorage.getItem('pp-upk-br')||''}catch(e){}
 }
 async function load(){const o=S.opt;if(Array.isArray(o.units)&&o.units.length){build(o.units);S.live=!!o.live;return}
  S.o.querySelector('.uW').innerHTML='<div class="uE">⏳ بنجيب الوحدات المتاحة لايف…</div>';
