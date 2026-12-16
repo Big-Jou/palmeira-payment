@@ -246,7 +246,7 @@ async function main(){
   let auto=setInterval(()=>{const on=document.querySelector('.hs.on');mpSel(((on?+on.dataset.i:0)+1)%M.length)},3500),stop=()=>clearInterval(auto);
   document.querySelectorAll('.hs,.mpList button').forEach(b=>b.onclick=e=>{e.stopPropagation();stop();mpSel(+b.dataset.i)});
   $('#mpB .zm').onclick=()=>{stop();const z=document.createElement('div');z.id='mpZ';z.innerHTML='<button class="x" type="button">✕ رجوع</button><div class="in">'+M.map(p=>'<span class="pin" style="left:'+p.x+'%;top:'+p.y+'%"><em>'+p.n+'</em>'+E(p.t)+'</span>').join('')+'</div>';document.body.appendChild(z);document.documentElement.style.overflow='hidden';z.scrollLeft=(z.scrollWidth-z.clientWidth)/2;z.querySelector('.x').onclick=()=>{z.remove();document.documentElement.style.overflow=''}};mpSel(4)}
- if(D.id&&!/[?&]pv=1/.test(location.search))gate();
+ if(D.id&&!/[?&]pv=1/.test(location.search))gate();else if(/[?&]pv=1/.test(location.search)){const pb=document.createElement('div');pb.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;z-index:150;background:#1b1406;color:#f3e2b5;border:1.5px solid #c9a85f;border-radius:14px;padding:10px 14px;font:700 13px Cairo,sans-serif;text-align:center;box-shadow:0 10px 30px -10px #000';pb.textContent='👁️ ده وضع المعاينة بتاعك – العميل الحقيقي أول ما يفتح هيظهرله مربع "اكتب اسمك"';document.body.appendChild(pb);setTimeout(()=>pb.remove(),7000)}
  const pi=$('#planImg'),z=$('#zoom');if(pi)pi.onclick=()=>{z.querySelector('img').src=pi.src;z.style.display='flex'};z.onclick=()=>{z.style.display='none'};
  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
  document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'))}
@@ -292,10 +292,10 @@ let OPENED=false;
 function sendOpen(who){if(OPENED)return;OPENED=true;try{fetch(API,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'linkOpen',id:String(D.id),who:String(who||'').slice(0,60)})}).catch(()=>{})}catch(e){}}
 const LSg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSs=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 function hi(v){const h=document.querySelector('.hero .hello');if(h&&v)h.textContent='أهلًا '+String(v).split(' ')[0]+' 👋'}
-function gate(){const saved=(LSg('pp-who')||'').trim();if(saved.length>=2){sendOpen(saved);hi(saved);return}
+function gate(){const saved=(LSg('pp-who')||'').trim();
  const g=document.createElement('div');g.id='whoG';
  g.innerHTML='<form class="wg" autocomplete="on" novalidate><img src="media/logo_pal_green.png" alt="Palmeira"><div class="wh">أهلًا بيك 👋</div><p>قبل ما نعرضلك التفاصيل، اكتب اسمك علشان المستشار العقاري يقدر يتابع معاك</p>'+
-  '<label for="whoN">الاسم</label><input id="whoN" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="go" placeholder="اكتب اسمك" required>'+
+  '<label for="whoN">الاسم</label><input id="whoN" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="go" placeholder="اكتب اسمك" required value="'+saved.replace(/["<>&]/g,'')+'">'+
   '<div class="we" id="whoE"></div><button type="submit">اعرض العرض ←</button><small>🔒 اسمك بيوصل للمستشار بتاعك بس</small></form>';
  document.body.appendChild(g);document.documentElement.style.overflow='hidden';
  const f=g.querySelector('form'),i=g.querySelector('#whoN'),er=g.querySelector('#whoE');setTimeout(()=>{try{i.focus()}catch(e){}},350);
