@@ -229,7 +229,7 @@ function bars(g,code,x,y,w,h,col){let s=0;for(const ch of code)s=(s*31+ch.charCo
 const shortFl=d=>d.fln===0?'الأرضي':d.fl.replace('الدور ','');
 
 /* ================= 6) الحلم والواقع – التصميم فوق والموقع النهارده تحت ================= */
-async function t6(g,d){const A=await assets('t6',d.u,false),R=await img(MED('cons_1.jpg')).catch(()=>null);
+async function t6(g,d){const A=await assets('t6',d.u,false),R=await img(MED('cons_d1.jpg')).catch(()=>null);
  g.fillStyle=CREAM;g.fillRect(0,0,W,H);
  const y1=600,y2=516,yb=980;
  g.save();g.beginPath();g.moveTo(0,0);g.lineTo(W,0);g.lineTo(W,y2);g.lineTo(0,y1);g.closePath();g.clip();if(A.cov)cover(g,A.cov,0,0,W,y1,A.C[2],A.C[3]);
@@ -243,7 +243,7 @@ async function t6(g,d){const A=await assets('t6',d.u,false),R=await img(MED('con
  logo(g,A.lw,W-56,44,84,true);
  shadow(g,1,12);T(g,'THE VISION',60,y2-70,'500 44px '+SER,'#fff','left','ltr','6px');shadow(g,0);
  chip(g,'التصميم 3D',60,y2-50,'700 22px '+AR,'rgba(255,255,255,.92)',BR,'left');
- chip(g,'●  الموقع النهارده · نوفمبر 2026',W-60,yb-78,'700 22px '+AR,'rgba(12,44,37,.88)','#fff','right');
+ chip(g,'●  الموقع النهارده · ديسمبر 2026',W-60,yb-78,'700 22px '+AR,'rgba(12,44,37,.88)','#fff','right');
  shadow(g,1,12);T(g,'THE PROGRESS',W-60,yb-98,'500 44px '+SER,'#fff','right','ltr','6px');shadow(g,0);
  drawQR(g,d,60,150,128);
  /* الجزء الكريمي */
@@ -387,7 +387,7 @@ async function reel(I,view,onTick){await fonts();const d=D(I,view),u=d.u,P=d.pay
  const rnd=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
  const AMEN={beach:'بحيرة رملية 9,000 م²',aqua:'أكوا بارك وألعاب مائية',club:'نادي خاص 6 فدان للملاك',gym:'جيم مجهز على أعلى مستوى',night:'سهرات هادية في العلمين',aerial:'86% من المشروع لاند سكيب وخدمات',gateroad:'بوابات وأمن 24 ساعة',gate:'كمبوند متكامل بأمن 24 ساعة'};
  const pool=shuf(['beach','aqua','aerial','gateroad','gate','night','gym','club']);const k1=Math.random()<.5?covOf(AD.t):pool[0];const rest=pool.filter(k=>k!==k1);
- const k2=rest[0],useCons=Math.random()<.5,k3=rest[1],cons='cons_'+(1+Math.floor(Math.random()*7))+'.jpg';
+ const k2=rest[0],useCons=Math.random()<.5,k3=rest[1],cons='cons_d'+(1+Math.floor(Math.random()*8))+'.jpg';
  const L=async k=>{const C=COVERS[k]||COVERS.beach;return{C,im:await img(MED(C[0])).catch(()=>null)}};
  const [S1,S2,S3,cimg,lw]=await Promise.all([L(k1),L(k2),L(k3),useCons?img(MED(cons)).catch(()=>null):null,img(MED('logo_pal_white.png')).catch(()=>null)]);
  const end=document.createElement('canvas');await drawStory(end,I,view,AD.t);
@@ -416,7 +416,7 @@ async function reel(I,view,onTick){await fonts();const d=D(I,view),u=d.u,P=d.pay
    al(win(tt,1.6,2.1),()=>T(g,'تشطيب كامل · استلام 3 سنين',VW/2,py+690,'700 40px '+AR,GOLD2,'center'));fadeOut(t,T2)}
   else if(t<T3){/* 3) مرة الإنشاءات ومرة خدمة من المشروع */const tt=t-T2,im=useCons?cimg:S3.im,C=useCons?null:S3.C;kb(im,C,K[2],tt/(T3-T2));
    vgrad(g,0,0,VW,VH,[[0,'rgba(5,30,25,.6)'],[.35,'rgba(5,30,25,.05)'],[.65,'rgba(5,30,25,.15)'],[1,'rgba(5,30,25,.9)']]);logoTop(1);
-   if(useCons){al(win(tt,.2,.6),()=>{const f='700 34px '+AR,tx='●  تصوير الموقع · نوفمبر 2026',w=M(g,tx,f)+56;rr(g,(VW-w)/2,290,w,66,33);g.fillStyle='rgba(180,30,30,.85)';g.fill();T(g,tx,VW/2,334,f,'#fff','center')});
+   if(useCons){al(win(tt,.2,.6),()=>{const f='700 34px '+AR,tx='●  تصوير الموقع · ديسمبر 2026',w=M(g,tx,f)+56;rr(g,(VW-w)/2,290,w,66,33);g.fillStyle='rgba(180,30,30,.85)';g.fill();T(g,tx,VW/2,334,f,'#fff','center')});
     const y=1500+50*(1-win(tt,.5,1.1));al(win(tt,.5,1.1),()=>{sh(1);T(g,'الإنشاءات شغالة',VW/2,y,'900 92px '+AR,'#fff','center');sh(0)});
     al(win(tt,1.1,1.6),()=>{sh(1);T(g,'وبيتك بيتبني قدام عينك',VW/2,1610,'700 50px '+AR,GOLD2,'center');sh(0)})}
    else{const cap=AMEN[k3]||S3.C[1];al(win(tt,.3,.8),()=>{sh(1);T(g,'في بالميرا',VW/2,1430,'700 50px '+AR,GOLD2,'center');sh(0)});
