@@ -184,7 +184,7 @@ h2{font-size:clamp(25px,6vw,38px);line-height:1.3;margin:6px 0 10px;font-weight:
 <div class="cpd" id="cpd">✅ اتنسخ</div>
 <script src="js/bkdata.js?h=8b828ef2"></script>
 <script src="js/aer.js?h=3ff0dbb0"></script>
-<script src="js/bguide.js?h=f818a11b"></script>
+<script src="js/bguide.js?h=a47c7686"></script>
 <script>
 (async function(){'use strict';
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -197,13 +197,16 @@ try{const h=location.hash.slice(1),m=h.match(/(?:^|&)r=([\w-]+)/);if(m){const s=
 const ph=String(R.p||'').replace(/[^\d+]/g,''),wa=ph.length>=8?(ph.startsWith('+')?ph.slice(1):ph.startsWith('0')?'2'+ph:ph):'',rn=String(R.n||'').slice(0,60);
 const fmt=n=>Math.round(+n||0).toLocaleString('en-US');
 const sec=(id,kick,title,sub,body)=>'<section id="'+id+'"><div class="wrap"><div class="rv"><div class="kick">'+kick+'</div><h2>'+title+'</h2>'+(sub?'<p class="sub">'+sub+'</p>':'')+'</div><div class="rv">'+body+'</div></div></section>';
+const UTN={st:'استوديو','1':'غرفة','2':'غرفتين','3':'3 غرف',ph:'بنتهاوس'},UTA=(Array.isArray(R.ut)?R.ut:[]).filter(k=>UTN[k]);
 const NAV=[['pitch','بالميرا في دقيقة'],['v3d','فيديو 3D'],['why','ليه بالميرا'],['dev','المطور'],['loc','الموقع'],['mp','الماستر بلان'],['units','الوحدات'],['cons','الإنشاءات'],['sys','أنظمة السداد'],['com','عمولتك'],['legal','اطمّن قانونيًا'],['faq','أسئلة العملاء']];
+if(UTA.length)NAV.unshift(['ask','اللي سألت عليه']);
 let h='';
 h+='<header class="hero"><div class="bg"></div><div class="top"><img src="media/logo_pal_white.png" alt="Palmeira"><img class="ma" src="media/logo_ma_white.png" alt="المعمرون العرب"></div>'+
  '<div class="wrap in"><span class="chipT">🤝 '+E(B.kit)+(rn?' • من '+E(rn):'')+'</span><h1>بالميرا ريزيدنس<br><span class="gold">'+E(B.tag)+'</span></h1>'+
  '<p class="lead"><b class="gold">'+E(B.hype)+'</b><br>في 5 دقايق هتعرف عن بالميرا أكتر من أي حد في السوق: المطور، الموقع، الماستر بلان نقطة نقطة، الوحدات، الأنظمة – وعمولتك.</p>'+
  '<div class="rep"><a class="btn g" href="#pitch">ابدأ ⬇</a>'+(wa?'<a class="btn w" href="https://wa.me/'+E(wa)+'?text='+encodeURIComponent('أهلًا '+rn+'، شفت عرض بالميرا وعاوز أعرف المتاح')+'" target="_blank" rel="noopener">💬 كلّم '+E(rn.split(' ')[0]||'فريق المبيعات')+'</a>':'')+'</div></div><div class="scrl">اسحب لتحت ⌄</div></header>';
 h+='<nav class="nav"><div class="wrap">'+NAV.map(n=>'<a href="#'+n[0]+'" data-s="'+n[0]+'">'+n[1]+'</a>').join('')+'</div></nav>';
+if(UTA.length)h+=sec('ask','YOU ASKED FOR','الوحدات اللي <span class="gold">سألت عليها</span>','المتاح دلوقتي من '+UTA.map(k=>UTN[k]).join(' و ')+' – كل المساحات، وأقل وأعلى سعر متر حسب التميز','<div id="bgd"></div>');
 h+=sec('pitch','THE PITCH','بالميرا في <span class="gold">دقيقة</span>','الكلام اللي تقوله لعميلك – انسخه وابعته زي ما هو',
  '<div class="pitch">'+E(B.pitch).replace(/(C4|1\.7 كم|9,000 م²|7 حمامات سباحة|43 فدان|30 سنة|45,000 وحدة|10 سنين)/g,'<b>$1</b>')+'</div><div class="cpy"><button class="btn o" type="button" id="cpP">📋 انسخ الكلام</button></div>'+
  '<div class="nums" style="margin-top:18px">'+B.nums.map(n=>'<div class="num"><b data-n="'+n[0]+'">0<small>'+E(n[1])+'</small></b><span>'+E(n[2])+'</span></div>').join('')+'</div>');
@@ -230,7 +233,7 @@ const A=Array.isArray(R.a)?R.a:[];
 const unitsBody=(A.length?'<div class="un">'+A.map(a=>(B.area&&B.area[a[0]]?(a=a.slice(),a[2]=B.area[a[0]],a[3]=0,a):a)).map(a=>'<div'+(/أرضي/.test(a[0])?' class="gd"':'')+'><span><b>'+E(a[0])+'</b><small>'+(a[2]?'من '+E(a[2])+(a[3]&&a[3]!=a[2]?' لـ '+E(a[3]):'')+' م²':'')+'</small></span><span class="av">'+E(a[1])+' متاح'+(a[4]?'<small><br>يبدأ من '+fmt(a[4])+'</small>':'')+'</span></div>').join('')+'</div><p class="sub" style="margin:10px 0 0;font-size:12.5px">المتاح بتاريخ '+E(R.d||'')+' – بيتغير كل يوم، اسأل على الوحدة قبل ما تعرضها.</p>'
  :'<div class="un">'+B.units.map(u=>'<div><span><b>'+E(u[0])+'</b><small>'+E(u[2])+'</small></span><span class="av" style="direction:ltr">'+E(u[1])+'</span></div>').join('')+'</div>')+'<div class="gdn">'+E(B.garden)+'</div>'+
  '<div class="fin">✨ '+E(B.finish)+' <a href="'+B.links.fin+'" target="_blank" rel="noopener" style="margin-inline-start:auto;font-size:13px">المواصفات ←</a></div>';
-h+=sec('units','UNITS','الوحدات <span class="gold">المتاحة</span>','من استوديو لحد بنتهاوس – في 29 عمارة',unitsBody+'<div id="bgd"></div>');
+h+=sec('units','UNITS','الوحدات <span class="gold">المتاحة</span>','من استوديو لحد بنتهاوس – في 29 عمارة',unitsBody+(UTA.length?'':'<div id="bgd"></div>'));
 {const CS=[['cons_d1.jpg','صب أسقف الأدوار العليا'],['cons_d3.jpg','الهيكل الخرساني وتقدّم الأدوار'],['cons_d8.jpg','الواجهة – الطوب والهيكل'],['cons_d7.jpg','تقدّم المباني في أكتر من عمارة'],['cons_d5.jpg','عمارة خلّصت الطوب الأحمر'],['cons_d6.jpg','الهيكل والمباني – عمارة كاملة'],['cons_d2.jpg','من جوه الوحدة – تقسيم الغرف'],['cons_d4.jpg','أسوار الموقع وتوريدات الأخشاب']];
 h+=sec('cons','SITE UPDATE · DEC 2026','آخر تطورات <span class="gold">الإنشاءات</span>','فيديو وصور حقيقية من الموقع – ديسمبر 2026. ابعتها لعميلك وخليه يطمّن','<div class="bcV"><video controls playsinline muted preload="none" poster="media/cons_dec_poster.jpg" src="media/cons_dec.mp4"></video><span>🎥 جولة في الموقع · ديسمبر 2026</span></div><div class="bcS">'+CS.map(c=>'<figure><img loading="lazy" src="media/'+c[0]+'" alt="'+E(c[1])+'"><figcaption>'+E(c[1])+'</figcaption></figure>').join('')+'</div>')}
 h+=sec('sys','PAYMENT PLANS','أنظمة السداد <span class="gold">الرسمية</span>','دوس على أي نظام وشوف بيتدفع إزاي بالظبط – واكتب سعر الوحدة وشوف المبالغ',
@@ -288,7 +291,7 @@ if(qid&&!/[?&]pv=1/.test(location.search)){let OP=false;const send=w=>{if(OP)ret
   gs('pp-who',v);gs('pp-who-co',co);send(co?v+' – '+co:v);g.classList.add('out');document.documentElement.style.overflow='';setTimeout(()=>g.remove(),400)};
  const bye=()=>{if(!OP&&document.getElementById('whoG'))send('')};
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bye()});addEventListener('pagehide',bye)}
-try{window.BGD&&BGD.mount(document.getElementById('bgd'))}catch(e){}
+try{window.BGD&&BGD.mount(document.getElementById('bgd'),{only:UTA})}catch(e){}
 document.title='بالميرا للبروكرز'+(rn?' – '+rn:'');
 })();
 </script>

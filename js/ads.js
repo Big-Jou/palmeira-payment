@@ -28,7 +28,7 @@ const flN=u=>parseInt(u.code.split('-')[2],10);
 function flAr(u){const f=flN(u);return f===0?'الدور الأرضي':'الدور '+(ORD[f]||f)}
 function bldN(u){return String(parseInt(u.code.split('-')[1],10))}
 function modelN(u){return u.code.split('-')[3]}
-function isPH(u){if(!/pent/i.test(String(u.type||'')))return false;const n=(String(u.spec||'').match(/\d+/g)||[]).map(Number);return (n.length>1&&n[0]>=3)||(+u.ra||0)>0}
+function isPH(u){return (+u.ra||0)>0}/* بنتهاوس = الدور الأخير ومعاه روف بس */
 function kindAr(u){const t=String(u.type||''),ta=typeAr(u);if(ta==='استوديو')return 'استوديو';const r=ta==='غرفة واحدة'?'غرفة نوم':ta;if(isPH(u))return 'بنتهاوس '+r;if(/garden/i.test(t))return 'شقة '+r+' بجاردن';return 'شقة '+r}
 function extra(u){return u.ga>0?['جاردن',u.ga]:u.ra>0?['روف',u.ra]:null}
 function payInfo(gross){const k=AD.pay;if(k==='none')return{none:1,t:''};
@@ -38,7 +38,7 @@ function payInfo(gross){const k=AD.pay;if(k==='none')return{none:1,t:''};
  return{dp:ds,y:String(y),up,amt,t}}
 function vClean(v){return String(v||'').split(' + ').map(x=>x.replace(/^فيو\s+/,'').trim()).filter(Boolean).join(' + ')}
 function rep(){let ph='',nm='';try{ph=localStorage.getItem('pp-ad-phone')||'';nm=localStorage.getItem('pp-ad-name')||''}catch(e){}if(!nm&&typeof SES!=='undefined'&&SES&&SES.name)nm=SES.name;return{ph:ph.trim(),nm:nm.trim()}}
-function engLine(u){const t=String(u.type||''),ta=typeAr(u);if(/pent/i.test(t))return['LIVE ABOVE','It All'];if(u.ga>0)return['YOUR OWN PRIVATE','Garden'];if(ta==='استوديو')return['SMART SPACE, BIG','Lifestyle'];return['YOUR SPACE, YOUR','Lifestyle']}
+function engLine(u){const t=String(u.type||''),ta=typeAr(u);if(isPH(u))return['LIVE ABOVE','It All'];if(u.ga>0)return['YOUR OWN PRIVATE','Garden'];if(ta==='استوديو')return['SMART SPACE, BIG','Lifestyle'];return['YOUR SPACE, YOUR','Lifestyle']}
 function D(I,view){try{const __r=rep();window.__nc=!__r.ph&&!(typeof hotOn==='function'&&hotOn()?'16339':'')}catch(e){}const u=I.u,ex=extra(u);return{u,kind:kindAr(u),ta:typeAr(u),area:fA(u.ua),ex:ex?[ex[0],fA(ex[1])]:null,bld:bldN(u),fl:flAr(u),fln:flN(u),view:vClean(view),code:u.code,model:modelN(u),pay:payInfo(I.gross),gross:n0(I.gross),pm:n0(u.pm),R:rep(),en:engLine(u)}}
 
 /* ---------- drawing helpers ---------- */

@@ -8,10 +8,10 @@ const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 const N=v=>(+v||0).toLocaleString('en-US',{maximumFractionDigits:1});
 const M=v=>Math.round(+v||0).toLocaleString('en-US');
 const lnum=v=>{if(typeof v==='number')return v;if(v==null)return 0;let t=String(v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/٫/g,'.').split('ج')[0];t=t.replace(/[^0-9.]/g,'');const n=parseFloat(t);return isNaN(n)?0:n};
-const typ=u=>{const s=String(u.spec||'');if(/pent/i.test(u.type))return 'ph';if(/studio/i.test(s))return 'st';const m=s.match(/(\d+)\s*BED/i);return m?m[1]:''};
+const typ=u=>{const s=String(u.spec||'');if((+u.ra||0)>0)return 'ph';if(/studio/i.test(s))return 'st';const m=s.match(/(\d+)\s*BED/i);return m?m[1]:''};
 const flr=u=>+String(u.code).split('-')[2]||0;
 const flT=f=>f===0?'الأرضي':'الدور '+f;
-let U=[],cur='2',live=0;
+let U=[],cur='2',live=0,ONLY=null;
 function jsonp(){return new Promise((res,rej)=>{const cb='bgdL'+Date.now()+Math.floor(Math.random()*1e4);let done=false;const sc=document.createElement('script');const fin=()=>{done=true;try{delete window[cb]}catch(e){window[cb]=undefined}sc.remove()};window[cb]=d=>{if(done)return;fin();res(d)};sc.onerror=()=>{if(done)return;fin();rej(new Error('net'))};setTimeout(()=>{if(!done){fin();rej(new Error('timeout'))}},9000);sc.src='https://docs.google.com/spreadsheets/d/'+LIVE_ID+'/gviz/tq?gid='+LIVE_GID+'&tqx=out:json;responseHandler:'+cb+'&_='+Date.now();document.head.appendChild(sc)})}
 function parse(d){const out=[];((d.table&&d.table.rows)||[]).forEach(r=>{const c=r.c||[],g=i=>c[i]?((c[i].v!==null&&c[i].v!==undefined)?c[i].v:c[i].f):null,code=String(g(1)||'').trim().toUpperCase();
  if(!/^[A-Z]-\d{2}-\d{2}-[A-Z0-9]+$/.test(code))return;if(String(g(3)||'').trim().toLowerCase()!=='available')return;
@@ -35,8 +35,8 @@ function css(){if(document.getElementById('bgdCss'))return;const s=document.crea
 .bgd .ld{text-align:center;padding:26px 8px;color:var(--mut,#6b7a75);font-weight:700}`;document.head.appendChild(s)}
 const bd=x=>'<bdi>'+x+'</bdi>',rng=(a,b,f)=>a===b?bd(f(a)):'من '+bd(f(a))+' لـ '+bd(f(b));
 function draw(el){const L=U.filter(u=>typ(u)===cur);
- let h='<h3>🔎 العميل بيسأل على إيه؟</h3><p>اختار النوع – وهيظهرلك مثال لكل مساحة متاحة دلوقتي، وأقل وأعلى سعر متر.</p>';
- h+='<div class="bgdT">'+T.map(t=>{const n=U.some(u=>typ(u)===t[0]);return '<button type="button" data-t="'+t[0]+'"'+(t[0]===cur?' class="on"':'')+(n?'':' disabled')+'>'+t[1]+'</button>'}).join('')+'</div>';
+ let h=ONLY?'':'<h3>🔎 العميل بيسأل على إيه؟</h3><p>اختار النوع – وهيظهرلك مثال لكل مساحة متاحة دلوقتي، وأقل وأعلى سعر متر.</p>';
+ h+=(ONLY&&ONLY.length<2)?'':'<div class="bgdT">'+T.filter(t=>!ONLY||ONLY.includes(t[0])).map(t=>{const n=U.some(u=>typ(u)===t[0]);return '<button type="button" data-t="'+t[0]+'"'+(t[0]===cur?' class="on"':'')+(n?'':' disabled')+'>'+t[1]+'</button>'}).join('')+'</div>';
  if(!L.length){h+='<div class="ld">'+(U.length?'مفيش متاح من النوع ده دلوقتي – اسأل فريق المبيعات':'⏳ بنجيب المتاح…')+'</div>';el.innerHTML=h;bind(el);return}
  const pm=L.map(u=>u.pm),pr=L.map(u=>u.price),a=L.map(u=>u.ua);
  h+='<div class="bgdS"><div><span>سعر المتر</span><b>'+rng(Math.min(...pm),Math.max(...pm),M)+'</b><small>أقل ← أعلى حسب التميز</small></div><div><span>المساحات المتاحة</span><b>'+rng(Math.min(...a),Math.max(...a),N)+' م²</b><small>'+new Set(L.map(u=>u.ua+'|'+(u.ga>0?'g':u.ra>0?'r':''))).size+' مساحات مختلفة</small></div></div>';
@@ -49,10 +49,10 @@ function draw(el){const L=U.filter(u=>typ(u)===cur);
  h+='<p class="nt">💡 سعر المتر بيختلف حسب تميز الوحدة: الدور، الفيو، والواجهة. الأسعار كاش قبل أي خصم، والمتاح بيتغير كل يوم – '+(live?'🟢 الأرقام لايف من شيت المتاح.':'آخر تحديث متسجل.')+' لتأكيد وحدة بعينها كلّم فريق المبيعات.</p>';
  el.innerHTML=h;bind(el)}
 function bind(el){el.querySelectorAll('.bgdT button').forEach(b=>b.onclick=()=>{if(b.disabled)return;cur=b.dataset.t;draw(el)})}
-window.BGD={mount:async function(el){if(!el)return;css();el.classList.add('bgd');
+window.BGD={mount:async function(el,opt){if(!el)return;opt=opt||{};if(Array.isArray(opt.only)&&opt.only.length){ONLY=opt.only.filter(k=>T.some(t=>t[0]===k));if(ONLY.length)cur=ONLY[0];else ONLY=null}css();el.classList.add('bgd');
  try{const c=JSON.parse(localStorage.getItem(CK)||'null');if(c&&Array.isArray(c.u))U=c.u}catch(e){}
  draw(el);
  try{const d=await jsonp();const u=parse(d);if(u.length){U=u;live=1;try{localStorage.setItem(CK,JSON.stringify({t:Date.now(),u:U}))}catch(e){}}}catch(e){}
- if(!U.some(u=>typ(u)===cur)){const f=T.find(t=>U.some(u=>typ(u)===t[0]));if(f)cur=f[0]}
+ if(!U.some(u=>typ(u)===cur)){const f=T.filter(t=>!ONLY||ONLY.includes(t[0])).find(t=>U.some(u=>typ(u)===t[0]));if(f)cur=f[0]}
  draw(el)}};
 })();
