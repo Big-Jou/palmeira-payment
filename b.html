@@ -184,7 +184,7 @@ h2{font-size:clamp(25px,6vw,38px);line-height:1.3;margin:6px 0 10px;font-weight:
 <div class="cpd" id="cpd">✅ اتنسخ</div>
 <script src="js/bkdata.js?h=8b828ef2"></script>
 <script src="js/aer.js?h=3ff0dbb0"></script>
-<script src="js/bguide.js?h=a47c7686"></script>
+<script src="js/bguide.js?h=83aefd28"></script>
 <script>
 (async function(){'use strict';
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -197,7 +197,7 @@ try{const h=location.hash.slice(1),m=h.match(/(?:^|&)r=([\w-]+)/);if(m){const s=
 const ph=String(R.p||'').replace(/[^\d+]/g,''),wa=ph.length>=8?(ph.startsWith('+')?ph.slice(1):ph.startsWith('0')?'2'+ph:ph):'',rn=String(R.n||'').slice(0,60);
 const fmt=n=>Math.round(+n||0).toLocaleString('en-US');
 const sec=(id,kick,title,sub,body)=>'<section id="'+id+'"><div class="wrap"><div class="rv"><div class="kick">'+kick+'</div><h2>'+title+'</h2>'+(sub?'<p class="sub">'+sub+'</p>':'')+'</div><div class="rv">'+body+'</div></div></section>';
-const UTN={st:'استوديو','1':'غرفة','2':'غرفتين','3':'3 غرف',ph:'بنتهاوس'},UTA=(Array.isArray(R.ut)?R.ut:[]).filter(k=>UTN[k]);
+const UTN={st:'استوديو','1':'غرفة','2':'غرفتين','3':'3 غرف',ph:'بنتهاوس',stg:'استوديو بجاردن','1g':'غرفة بجاردن','2g':'غرفتين بجاردن','3g':'3 غرف بجاردن'},UTA=(Array.isArray(R.ut)?R.ut:[]).filter(k=>UTN[k]);
 const NAV=[['pitch','بالميرا في دقيقة'],['v3d','فيديو 3D'],['why','ليه بالميرا'],['dev','المطور'],['loc','الموقع'],['mp','الماستر بلان'],['units','الوحدات'],['cons','الإنشاءات'],['sys','أنظمة السداد'],['com','عمولتك'],['legal','اطمّن قانونيًا'],['faq','أسئلة العملاء']];
 if(UTA.length)NAV.unshift(['ask','اللي سألت عليه']);
 let h='';

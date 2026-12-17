@@ -49,7 +49,7 @@ document.head.appendChild(css);
 
 /* المتاح دلوقتي من الوحدات */
 const GD=u=>/garden/i.test(u.type)||(u.fl==='ground'&&+u.ga>0);
-const TY=[['استوديو',u=>/studio/i.test(u.type)||/studio/i.test(u.spec)],['غرفة',u=>/^1 BED$/i.test(String(u.spec).trim())&&!((+u.ra||0)>0)],['غرفتين',u=>/^2 BED$/i.test(String(u.spec).trim())&&!((+u.ra||0)>0)],['3 غرف',u=>/^3 BED$/i.test(String(u.spec).trim())&&!((+u.ra||0)>0)],['بنتهاوس',u=>(+u.ra||0)>0],['🌿 أرضي بجاردن خاص',GD]];
+const TY=[['استوديو',u=>(/studio/i.test(u.type)||/studio/i.test(u.spec))&&!((+u.ga||0)>0)],['غرفة',u=>/^1 BED$/i.test(String(u.spec).trim())&&!((+u.ra||0)>0)&&!((+u.ga||0)>0)],['غرفتين',u=>/^2 BED$/i.test(String(u.spec).trim())&&!((+u.ra||0)>0)&&!((+u.ga||0)>0)],['3 غرف',u=>/^3 BED$/i.test(String(u.spec).trim())&&!((+u.ra||0)>0)&&!((+u.ga||0)>0)],['بنتهاوس',u=>(+u.ra||0)>0],['🌿 أرضي بجاردن خاص',GD]];
 function avail(){const out=[];try{const L=U.filter(u=>u.st==='Available'&&!(typeof isHA==='function'&&isHA(u))&&!(typeof isBulk==='function'&&isBulk(u)));
  TY.forEach(([t,f])=>{const a=L.filter(f);if(!a.length)return;const ar=a.map(u=>+u.ua||0),pr=a.map(u=>+u.price||0).filter(x=>x>0);out.push([t,a.length,Math.min(...ar),Math.max(...ar),pr.length?Math.min(...pr):0])})}catch(e){}return out}
 const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -59,7 +59,7 @@ function bLink(ph){const d=new Date(),R={ut:UT.slice(),...(typeof repPub==='func
 async function bShort(ph){const R={ut:UT.slice(),...(typeof repPub==='function'?repPub(rn(),ph||''):{n:rn(),p:ph||''}),d:new Date().toLocaleDateString('en-GB'),a:avail()},base=location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');
  try{if(window.lkReg&&window.lkNewId){const id=lkNewId();const ok=await lkReg(id,'عرض البروكر','بالميرا للبروكرز',b64(JSON.stringify(R)));if(ok)return base+'b.html?i='+id}}catch(e){}
  return bLink(ph)}
-let UT=[];const UTS=[['st','استوديو'],['1','غرفة'],['2','غرفتين'],['3','3 غرف'],['ph','بنتهاوس']];
+let UT=[];const UTS=[['st','استوديو'],['1','غرفة'],['2','غرفتين'],['3','3 غرف'],['ph','بنتهاوس'],['stg','🌿 استوديو بجاردن'],['1g','🌿 غرفة بجاردن'],['2g','🌿 غرفتين بجاردن'],['3g','🌿 3 غرف بجاردن']];
 function share(){UT=[];const ph=LS(phK())||'';const o=document.createElement('div');o.id='bkSh';o.setAttribute('data-noi18n','');
  o.innerHTML='<div class="b"><h3>📤 ابعت عرض بالميرا للبروكر</h3><p>لينك فيه المطور والموقع والماستر بلان والوحدات المتاحة النهارده وأنظمة السداد والعمولة – وبيانات تواصلك علشان يكلمك. ولما يفتحه هيجيلك إشعار 🔔</p><label>رقمك (البروكر يكلمك منه)</label><input id="bkPh" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" value="'+E(ph)+'">'+(typeof ownIdentBox==='function'?ownIdentBox():'')+'<label>البروكر بيسأل على إيه؟ (اختياري – اللينك هيفتح على الوحدات دي بالمساحات وسعر المتر)</label><div class="utC">'+UTS.map(t=>'<button type="button" data-ut="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>'+'<label>رقم البروكر (اختياري – علشان يفتح الشات على طول)</label><input id="bkTo" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"><div class="lk" id="bkLk">⏳ بيتعمل اللينك…</div><div class="bt"><a class="wa dis" id="bkWa" target="_blank" rel="noopener">💬 ابعته واتساب</a><button type="button" class="cp dis" id="bkCp">📋 انسخ الرسالة</button><a class="pv" id="bkPv" target="_blank" rel="noopener">👁️ شوفه زي البروكر</a>'+(navigator.share?'<button type="button" class="sh dis" id="bkSs">📤 مشاركة</button>':'')+'</div></div>';
  document.body.appendChild(o);o.onclick=e=>{if(e.target===o)o.remove()};

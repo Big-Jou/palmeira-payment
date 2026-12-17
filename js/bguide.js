@@ -3,12 +3,12 @@
    + أقل وأعلى سعر متر (الفرق حسب التميز: الدور والفيو والواجهة) – لايف من شيت المتاح */
 (function(){
 const LIVE_ID='1ggym9zId0hcWslyb3kFkxzSmQeQIyVyTn6dL7ggacZM',LIVE_GID='870853918',CK='pp-bgd-cache';
-const T=[['st','استوديو'],['1','غرفة'],['2','غرفتين'],['3','3 غرف'],['ph','بنتهاوس']];
+const T=[['st','استوديو'],['1','غرفة'],['2','غرفتين'],['3','3 غرف'],['stg','استوديو بجاردن'],['1g','غرفة بجاردن'],['2g','غرفتين بجاردن'],['3g','3 غرف بجاردن'],['ph','بنتهاوس']];
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const N=v=>(+v||0).toLocaleString('en-US',{maximumFractionDigits:1});
 const M=v=>Math.round(+v||0).toLocaleString('en-US');
 const lnum=v=>{if(typeof v==='number')return v;if(v==null)return 0;let t=String(v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/٫/g,'.').split('ج')[0];t=t.replace(/[^0-9.]/g,'');const n=parseFloat(t);return isNaN(n)?0:n};
-const typ=u=>{const s=String(u.spec||'');if((+u.ra||0)>0)return 'ph';if(/studio/i.test(s))return 'st';const m=s.match(/(\d+)\s*BED/i);return m?m[1]:''};
+const typ=u=>{const s=String(u.spec||'');if((+u.ra||0)>0)return 'ph';const g=(+u.ga||0)>0?'g':'';if(/studio/i.test(s))return 'st'+g;const m=s.match(/(\d+)\s*BED/i);return m?m[1]+g:''};
 const flr=u=>+String(u.code).split('-')[2]||0;
 const flT=f=>f===0?'الأرضي':'الدور '+f;
 let U=[],cur='2',live=0,ONLY=null;
