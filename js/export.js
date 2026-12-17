@@ -115,7 +115,7 @@ function xlPaperBuild(pages){
  ['xl/styles.xml',styles],['xl/worksheets/sheet1.xml',sheet]]}
 window.xlPaperBuild=xlPaperBuild;window.xlZip=zip;
 window.exportXlsx=function(){if(!(typeof CT!=='undefined'&&CT.on)){say('تحميل Excel متاح بعد إدخال باسورد '+(typeof MDN==='function'?MDN():'بيمنت العقد'));return}if(!document.querySelector('#planBody .paper')){say('اختار الوحدة والنظام الأول');return}exportPlanXlsx()};
-window.exportAcc=function(){if(!(typeof isOwner==='function'&&isOwner())){say('شيت الحسابات متاح للأونر بس');return}if(!(typeof CT!=='undefined'&&CT.on)){say('متاح في وضع '+(typeof MDN==='function'?MDN():'بيمنت العقد')+' بس');return}if(!document.querySelector('#planBody .paper')){say('اختار الوحدة والنظام الأول');return}accAsk(function(p){if(p)accDl(p)})};
+window.exportAcc=function(){if(!(typeof isOwner==='function'&&isOwner())){say('شيت الحسابات متاح للأونر بس');return}if(typeof sigN==='function'&&sigN()===2){say('البيمنت ده بتوقيعين (بائع + مشتري) – ملوش حسابات سموحة');return}if(!(typeof CT!=='undefined'&&CT.on)){say('متاح في وضع '+(typeof MDN==='function'?MDN():'بيمنت العقد')+' بس');return}if(!document.querySelector('#planBody .paper')){say('اختار الوحدة والنظام الأول');return}accAsk(function(p){if(p)accDl(p)})};
 /* ===== شيت حسابات المعمرون وسموحة والتشطيب (نفس قالب الإكسل الأصلي) ===== */
 (function(){
 var ACC_T=window.__ACCT;
@@ -157,8 +157,8 @@ function accBuild(P,p8){var K=window.__ACCK;if(!K)throw new Error('acck');var T=
   if(rem>1e-6){if(half<=rem+1e-6){mc=cF('I'+R,1,'Table3[[#This Row],[قيمة الدفعة]]/2',half);mv=half;rem-=half}else{mc=cN('I'+R,1,rem);mv=rem;rem=0}}
   else if(!zero){mc=cN('I'+R,1,0);mv=0;zero=true}else{mc='<c r="I'+R+'" s="1"/>';mv=0}
   var net=a-mv;
-  body+='<row r="'+R+'" spans="2:9" ht="21" x14ac:dyDescent="0.35">'+cN('B'+R,1,i+1)+cS('C'+R,1,x.t)+cN('D'+R,1,a)+(x.d?cN('E'+R,2,ser(x.d)):cS('E'+R,2,'عند الاستلام'))+
-   cF('F'+R,5,'(D'+R+'-I'+R+')*$D$15',net*rD)+cF('G'+R,5,'(D'+R+'-I'+R+')*$C$15',net*rC)+cF('H'+R,5,'(D'+R+'-I'+R+')*$B$15',net*rB)+mc+'</row>'});
+  body+='<row r="'+R+'" spans="2:9" ht="21" x14ac:dyDescent="0.35">'+cN('B'+R,1,i+1)+cS('C'+R,1,x.t)+(x.d?cN('D'+R,2,ser(x.d)):cS('D'+R,2,'عند الاستلام'))+cN('E'+R,1,a)+
+   cF('F'+R,5,'(E'+R+'-I'+R+')*$D$15',net*rD)+cF('G'+R,5,'(E'+R+'-I'+R+')*$C$15',net*rC)+cF('H'+R,5,'(E'+R+'-I'+R+')*$B$15',net*rB)+mc+'</row>'});
  var LR=18+L.length;for(var k=1;k<=5;k++){var R2=LR+k;body+='<row r="'+R2+'" spans="2:9" x14ac:dyDescent="0.25"><c r="G'+R2+'" s="6"/><c r="H'+R2+'" s="6"/><c r="I'+R2+'" s="6"/></row>'}
  var sheet=T.head.replace('{{LAST}}',LR+5)+h+body+T.tail.replace('{{LR}}',LR),now=new Date().toISOString().replace(/\.\d+Z$/,'Z');
  var files=[['[Content_Types].xml',T.ct],['_rels/.rels',T.rels],['docProps/app.xml',T.app],['docProps/core.xml',T.core.replace(/<dcterms:modified([^>]*)>[^<]*</,'<dcterms:modified$1>'+now+'<')],
@@ -166,7 +166,11 @@ function accBuild(P,p8){var K=window.__ACCK;if(!K)throw new Error('acck');var T=
   ['xl/tables/table1.xml',T.t1],['xl/tables/table2.xml',T.t2],['xl/tables/table3.xml',T.t3.replace(/\{\{LR\}\}/g,LR)],['xl/worksheets/_rels/sheet1.xml.rels',T.shrels],['xl/worksheets/sheet1.xml',sheet]];
  return{files:files,tot:tot,p9:p9,com:com}}
 window.accBuild=accBuild;
-function accT(K){const j=JSON.stringify(ACC_T).split('§SM§').join(String(K.sm)).split('§MA§').join(String(K.ma)).split('§FN§').join(String(K.fn));return JSON.parse(j)}
+function accT(K){const j=JSON.stringify(ACC_T).split('§SM§').join(String(K.sm)).split('§MA§').join(String(K.ma)).split('§FN§').join(String(K.fn));const T=JSON.parse(j);
+ /* التاريخ قبل قيمة الدفعة: D = تاريخ الدفعة، E = قيمة الدفعة */
+ T.fixed[18]=T.fixed[18].replace('<c r="D18" s="1" t="s"><v>26</v></c><c r="E18" s="1" t="s"><v>27</v></c>','<c r="D18" s="1" t="s"><v>27</v></c><c r="E18" s="1" t="s"><v>26</v></c>');
+ T.t3=T.t3.replace(/(<tableColumn id="3"[^>]*\/>)(<tableColumn id="4"[^>]*\/>)/,'$2$1').replace(/\(D19-I19\)/g,'(E19-I19)');
+ return T}
 async function accLoad(){if(window.__ACCK)return true;try{const r=await apiCall({action:'accCfg',token:SES&&SES.token});if(r&&r.ok&&r.k){window.__ACCK=r.k;return true}}catch(e){}say('شيت الحسابات محتاج نت ودخول بحساب الأونر');return false}
 function accDl(p8,P0,fn0){if(!window.__ACCK){accLoad().then(function(ok){if(ok)accDl(p8,P0,fn0)});return}var P=P0||window.PLAN_X;if(!P){say('اختار الوحدة والنظام الأول');return}
  try{var o=accBuild(P,p8);if(Math.abs(o.tot-o.p9)>1)say('⚠️ إجمالي الدفعات ('+fmt(o.tot)+') مختلف عن السعر النهائي ('+fmt(o.p9)+')');
