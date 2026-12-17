@@ -21,7 +21,20 @@ const STEPS=[
  {ic:'✋',h:'استنى ثانية قبل الإكسل',p:'البيمنت اللي في البرنامج <b>متراجع ومحسوب صح</b>، والكسور فيه محسوبة دايماً لصالح الشركة.<br>اتأكد الأول إن البيمنت محتاج تعديل فعلاً.',no:'تمام، مش محتاج',go:'محتاج أعدّل فعلاً'},
  {ic:'⏳',h:'التعديل في الإكسل بيتعب يوسف',p:'يا جماعة أي تعديل في الإكسل بياخد من <b>يوسف</b> وقت كبير علشان يراجعه ويظبطه في البرنامج والشيتات.<br>ولو الفرق <b>جنيه أو 2 جنيه</b> متعدلوش – يوسف هيدفعهم بنفسه 🙂',no:'رجوع',go:'فاهم، كمّل'},
  {ic:'📝',h:'آخر خطوة',p:'اكتب بالظبط هتعدّل إيه وليه – علشان يوسف يعرف ويظبطه في البرنامج للكل:',no:'إلغاء',go:'افتح الإكسل',ask:1}];
-function guard(fn,what){if(free()){fn();return}
+/* PMB:xlo – إكسل البيمنت للأونر بس. الباقي بيشوف الزرار عادي، ولما يدوس: "جاري التجهيز" وبعدها رسالة عطل في النظام (ومن غير ما يبان إنه منع) */
+const own=()=>{try{return isOwner()}catch(e){return false}};
+function fakeErr(what){try{sendLog({event:'xlsx-blocked',note:(what||'إكسل البيمنت')})}catch(e){}
+ const old=document.getElementById('xlEr');if(old)old.remove();
+ const o=document.createElement('div');o.id='xlEr';o.setAttribute('data-noi18n','');
+ o.style.cssText='position:fixed;inset:0;z-index:9650;background:rgba(6,24,20,.55);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;font-family:Cairo,Tahoma,sans-serif';
+ o.innerHTML='<div style="width:100%;max-width:380px;background:var(--card,#fff);color:var(--ink,#14302b);border-radius:20px;padding:22px 18px 16px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)"><div id="xlEs" style="width:38px;height:38px;margin:4px auto 12px;border:4px solid rgba(15,92,82,.15);border-top-color:#0f5c52;border-radius:50%;animation:xlSp .8s linear infinite"></div><div id="xlEt" style="font-weight:800;font-size:15px">جاري تجهيز ملف Excel…</div></div>';
+ if(!document.getElementById('xlSpK')){const k=document.createElement('style');k.id='xlSpK';k.textContent='@keyframes xlSp{to{transform:rotate(360deg)}}';document.head.appendChild(k)}
+ document.body.appendChild(o);
+ const code='XLS-'+(500+Math.floor(Math.random()*4))+'-'+Math.random().toString(16).slice(2,6).toUpperCase();
+ setTimeout(()=>{const b=o.firstChild;b.innerHTML='<div style="font-size:40px">⚠️</div><h3 style="margin:6px 0 8px;font-size:18px">حصل خطأ في النظام</h3><p style="font-size:14px;line-height:1.85;margin:0 0 6px;color:var(--mut,#5f6f6a)">تعذّر إنشاء ملف Excel حاليًا بسبب عطل في خدمة التصدير.<br>جرّب تاني بعد شوية، أو اطبع البيمنت PDF.</p><div style="direction:ltr;font-size:11.5px;color:#9aa;margin-bottom:12px;font-family:monospace">Error '+code+' · export service unavailable</div><button type="button" style="width:100%;border:0;border-radius:13px;padding:12px;background:#0f5c52;color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer">تمام</button>';
+  b.querySelector('button').onclick=()=>o.remove()},1800+Math.floor(Math.random()*1200));
+ o.addEventListener('click',e=>{if(e.target===o&&!document.getElementById('xlEs'))o.remove()})}
+function guard(fn,what){if(!own()){fakeErr(what);return}if(free()){fn();return}
  let i=0;const o=document.createElement('div');o.id='xlG';o.setAttribute('data-noi18n','');document.body.appendChild(o);
  const draw=()=>{const s=STEPS[i];o.innerHTML='<div class="b" role="dialog"><div class="st">'+STEPS.map((x,j)=>'<i'+(j<=i?' class="on"':'')+'></i>').join('')+'</div><div class="ic">'+s.ic+'</div><h3>'+s.h+'</h3><p>'+s.p+'</p>'+(s.ask?'<textarea id="xlR" placeholder="مثلاً: العميل طالب يغيّر تاريخ القسط التالت"></textarea><div class="er" id="xlE"></div>':'')+'<div class="bt"><button type="button" class="no">'+s.no+'</button><button type="button" class="go">'+s.go+'</button></div></div>';
   o.querySelector('.no').onclick=()=>{try{sendLog({event:'xlsx-stop',note:(what||'')+' – وقف في الخطوة '+(i+1)})}catch(e){}o.remove()};
