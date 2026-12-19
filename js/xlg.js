@@ -22,7 +22,12 @@ const STEPS=[
  {ic:'⏳',h:'التعديل في الإكسل بيتعب يوسف',p:'يا جماعة أي تعديل في الإكسل بياخد من <b>يوسف</b> وقت كبير علشان يراجعه ويظبطه في البرنامج والشيتات.<br>ولو الفرق <b>جنيه أو 2 جنيه</b> متعدلوش – يوسف هيدفعهم بنفسه 🙂',no:'رجوع',go:'فاهم، كمّل'},
  {ic:'📝',h:'آخر خطوة',p:'اكتب بالظبط هتعدّل إيه وليه – علشان يوسف يعرف ويظبطه في البرنامج للكل:',no:'إلغاء',go:'افتح الإكسل',ask:1}];
 /* PMB:xlo – إكسل البيمنت للأونر بس. الباقي بيشوف الزرار عادي، ولما يدوس: "جاري التجهيز" وبعدها رسالة عطل في النظام (ومن غير ما يبان إنه منع) */
-const own=()=>{try{return isOwner()}catch(e){return false}};
+/* حتى الأونر بيشوف العطل، إلا لو مفعّل الزرار الخفي "إعلان مميز" */
+const XU='pp-ad-feat';window.xuOn=function(){try{return localStorage.getItem(XU)==='1'}catch(e){return false}};
+window.xuTog=function(){const on=!xuOn();try{on?localStorage.setItem(XU,'1'):localStorage.removeItem(XU)}catch(e){}
+ const b=document.getElementById('xuBtn');if(b){b.textContent=on?'🌟 إعلان مميز • شغال':'⭐ إعلان مميز';b.style.background=on?'linear-gradient(135deg,#c9a24a,#8a6414)':'#3b3f46'}
+ try{let m=document.getElementById('xuT');if(!m){m=document.createElement('div');m.id='xuT';m.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9700;background:#14302b;color:#fff;padding:10px 18px;border-radius:99px;font:700 14px Cairo,sans-serif;box-shadow:0 10px 30px -10px #000;transition:opacity .3s';document.body.appendChild(m)}m.textContent=on?'✨ الإعلان المميز اتفعّل':'الإعلان المميز اتقفل';m.style.opacity='1';clearTimeout(m._t);m._t=setTimeout(()=>m.style.opacity='0',1800)}catch(e){}};
+const own=()=>{try{return isOwner()&&xuOn()}catch(e){return false}};
 function fakeErr(what){try{sendLog({event:'xlsx-blocked',note:(what||'إكسل البيمنت')})}catch(e){}
  const old=document.getElementById('xlEr');if(old)old.remove();
  const o=document.createElement('div');o.id='xlEr';o.setAttribute('data-noi18n','');
