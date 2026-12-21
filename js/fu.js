@@ -78,7 +78,7 @@ function edit(x,after){css();const isNew=!x;x=x||{};if(isNew){let name='',unit='
  q('#fuSave').onclick=()=>{x.name=q('#fuN').value.trim();x.phone=q('#fuP').value.trim();x.unit=q('#fuU').value.trim().toUpperCase();x.due=q('#fuD').value;x.note=q('#fuT').value.trim();x.updated=new Date().toISOString();
   if(!x.name&&!x.phone){q('#fuN').focus();q('#fuN').style.borderColor='#c0392b';return}
   const a=load(),i=a.findIndex(y=>y.id===x.id);if(i>=0)a[i]=x;else a.unshift(x);store(a);log(x,isNew?'جديدة':'تعديل');badge();close();toast(isNew?'✅ اتسجلت المتابعة – هفكرك '+rel(x.due):'✅ اتحفظ');if(after)after()};
- if(q('#fuDel'))q('#fuDel').onclick=()=>{store(load().filter(y=>y.id!==x.id));badge();close();toast('اتحذفت');if(after)after()};
+ if(q('#fuDel'))q('#fuDel').onclick=()=>{const bk=load(),bi=bk.findIndex(y=>y.id===x.id);store(bk.filter(y=>y.id!==x.id));badge();close();if(window.gdUndo)gdUndo('🗑️ اتحذفت متابعة '+(x.name||x.phone||''),()=>{const a=load();if(!a.some(y=>y.id===x.id)){a.splice(Math.max(0,bi),0,bk[bi]);store(a)}badge();if(after)after()});else toast('اتحذفت');if(after)after()};
  setTimeout(()=>{const n=q(x.name?'#fuP':'#fuN');if(n&&window.innerWidth>700)n.focus()},120)}
 window.fuAdd=()=>edit(null);
 
