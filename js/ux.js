@@ -42,7 +42,7 @@ window.uxCard=function(rows){rows=rows||[];const P=p2o(rows),bef=P.filter(x=>x.t
  const hw={};U.forEach(d=>Object.entries(d.hw||{}).forEach(([k,v])=>hw[k]=(hw[k]||0)+v));const HW=Object.entries(hw).sort((a,b)=>b[1]-a[1]);const mxH=HW[0]?HW[0][1]:1;
  const bk=U.filter(d=>d.b>0).length,srU=U.filter(d=>d.sr),noS=U.filter(d=>!d.sr);
  const bar=(v,mx,c)=>'<div class="dbr"><i style="width:'+(mx?Math.round(v*100/mx):0)+'%;background:'+c+'"></i></div>';
- let h='<div class="dc" style="margin-top:12px;border:2px solid #c9a85f"><h4>📐 سهولة الاستخدام – UX Case Study <small>من أول تحديث 21/12 • مقارنة قبل وبعد</small></h4>';
+ let h='<div class="dc" style="margin-top:12px;border:2px solid #c9a85f"><h4>📐 سهولة الاستخدام – UX Case Study <small>من أول تحديث 21/12 • مقارنة قبل وبعد • <a href="docs/design-system.html" target="_blank" rel="noopener" style="color:#0f5c52;font-weight:800">🎨 نظام التصميم</a></small></h4>';
  h+='<div class="dKp" style="grid-template-columns:repeat(4,1fr)">'+
   '<div class="kp" style="--c:#8a978f"><b>'+(bef.length?mmss(mb):'—')+'</b><span>قبل: من البيمنت للعميل</span><i>'+bef.length+' عملية</i></div>'+
   '<div class="kp" style="--c:#0f5c52"><b>'+(aft.length?mmss(ma):'—')+'</b><span>بعد: من البيمنت للعميل</span><i>'+(imp!==null?(imp>=0?'⬇ أسرع '+imp+'%':'⬆ أبطأ '+(-imp)+'%'):aft.length+' عملية')+'</i></div>'+

@@ -18,7 +18,7 @@ body.hasTabs .hero .eyebrow,body.hasTabs .hero .ttl>p,body.hasTabs .hero .prep{d
 body.hasTabs .hero h1{font-size:25px!important;margin:2px 0 0!important;line-height:1.15}
 body.hasTabs .hero h1::after{display:none!important}
 body.hasTabs .hero .mdGreet{margin:6px auto 0!important;padding:5px 14px!important;font-size:12.5px!important}
-body.hasTabs .hero .whoami{margin-top:4px;font-size:11.5px;opacity:.75}
+body.hasTabs .hero .whoami{margin-top:4px;font-size:12px;opacity:.9}
 
 /* الملحوظة: سطر صغير */
 body.hasTabs .wrap>.appr{font-size:12.5px;padding:8px 12px;border-radius:12px;margin-bottom:10px;line-height:1.5}
@@ -35,9 +35,9 @@ body.hasTabs #unitTabs .tab.on{background:#0f5c52;color:#fff;box-shadow:0 6px 14
 /* العمارة / الدور / النموذج في صف واحد */
 body.hasTabs #resPick{padding:12px!important}
 body.hasTabs #resPick .grid{grid-template-columns:1fr 1fr 1fr!important;gap:8px!important}
-body.hasTabs #resPick .grid label{font-size:11.5px;white-space:nowrap}
+body.hasTabs #resPick .grid label{font-size:12px;white-space:nowrap}
 body.hasTabs #resPick select{padding-inline:8px!important;font-size:13.5px!important;min-width:0}
-body.hasTabs #resPick .hint{font-size:11.5px;line-height:1.55}
+body.hasTabs #resPick .hint{font-size:12px;line-height:1.55}
 body.hasTabs .pkHead{flex-wrap:wrap;gap:6px}
 /* باقي الخانات: التواريخ والخصم جنب بعض */
 body.hasTabs #resPick~.grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
@@ -58,7 +58,7 @@ html:not(.pm) body.hasTabs #cards .card.cc,html:not(.pm) body.hasTabs #cards .ca
 html:not(.pm) body.hasTabs #cards .card .big{font-size:40px!important}
 html:not(.pm) body.hasTabs #cards .card.cc .big{font-size:34px!important}
 html:not(.pm) body.hasTabs #cards .card .big small{font-size:12px}
-html:not(.pm) body.hasTabs #cards .card .sub{font-size:11.5px;margin-top:5px;line-height:1.45}
+html:not(.pm) body.hasTabs #cards .card .sub{font-size:12px;margin-top:5px;line-height:1.45}
 html:not(.pm) body.hasTabs #cards .card .amt{font-size:12.5px;margin-top:8px;padding-top:7px;line-height:1.4}
 html:not(.pm) body.hasTabs #cards .card.sel{outline-offset:2px;transform:none!important;scale:none!important}
 html:not(.pm) body.hasTabs #cards .card.sel::after{content:"✓";position:absolute;top:9px;left:10px;width:22px;height:22px;border-radius:50%;background:var(--gold2,#e9cf8e);color:#14302b;font:800 13px/22px Cairo,sans-serif;text-align:center}

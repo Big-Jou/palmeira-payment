@@ -95,7 +95,7 @@ document.addEventListener('keydown',e=>{const t=e.target,typing=t&&(/INPUT|TEXTA
 function btn(){const b=document.getElementById('resPick');if(!b||document.getElementById('srBtn'))return;
  const x=document.createElement('button');x.type='button';x.id='srBtn';x.setAttribute('data-noi18n','');
  x.style.cssText='display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 4px;border:1.5px solid rgba(201,168,95,.55);background:var(--card,#fff);color:inherit;border-radius:16px;padding:12px 14px;font:700 15px Cairo,Tahoma,sans-serif;cursor:text;text-align:right;box-shadow:0 6px 18px -12px rgba(0,0,0,.4)';
- x.innerHTML='<span style="font-size:19px">🔎</span><span style="flex:1;opacity:.6">دوّر بكلامك… «غرفتين بجاردن تحت 5 مليون» أو كود أو اسم عميل</span><kbd style="font:700 11px monospace;background:rgba(0,0,0,.07);border-radius:6px;padding:2px 6px">Ctrl K</kbd>';
+ x.innerHTML='<span style="font-size:19px">🔎</span><span style="flex:1;opacity:.6">دوّر بكلامك… «غرفتين بجاردن تحت 5 مليون» أو كود أو اسم عميل</span><kbd style="font:700 12px monospace;background:rgba(0,0,0,.07);border-radius:6px;padding:2px 6px">Ctrl K</kbd>';
  x.onclick=()=>srchOpen();const h=b.querySelector('.pkHead');if(h)h.insertAdjacentElement('afterend',x);else b.prepend(x)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',btn);else btn();
 })();

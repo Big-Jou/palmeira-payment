@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palmeira Design System – Yousef Alaa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#0f5c52;--g2:#0a4038;--gold:#b8975a;--gold-ink:#7a5c2b;--gold-soft:#d9bd80;--bg:#f1ece1;--card:#fff;--ink:#14302b;--mut:#56645f;--line:#ddd5c4;--ok:#1d7a3c;--warn:#8a5a00;--bad:#b3261e;--wa1:#157a41;--wa2:#0f6635;
+ --f-xs:12px;--f-sm:13.5px;--f-md:15px;--f-lg:18px;--f-xl:22px;--f-2xl:28px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--r-sm:10px;--r-md:14px;--r-lg:20px;--sh1:0 6px 18px -12px rgba(0,0,0,.4);--sh2:0 18px 40px -20px rgba(0,0,0,.55)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.7}
+.hero{background:radial-gradient(120% 90% at 80% 0%,rgba(217,189,128,.25),transparent 55%),linear-gradient(160deg,#0b4038,#0f5c52 60%,#08302a);color:#fff;padding:56px 20px 70px}
+.hero .in{max-width:1080px;margin:0 auto}.hero small{letter-spacing:.3em;color:var(--gold-soft);font-weight:700;direction:ltr;display:block;text-align:right}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:6px 0 8px;line-height:1.2}.hero p{max-width:720px;opacity:.9;font-size:16px;margin:0}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.hero .tags span{border:1px solid rgba(231,207,150,.5);color:var(--gold-soft);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+main{max-width:1080px;margin:-40px auto 0;padding:0 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 22px;margin-bottom:16px;box-shadow:var(--sh1)}
+h2{margin:0 0 4px;font-size:var(--f-xl);display:flex;align-items:center;gap:10px}h2 em{font-style:normal;font-size:12px;font-weight:800;color:var(--gold-ink);background:#f6ecd6;border-radius:8px;padding:1px 8px;letter-spacing:.1em;direction:ltr}
+.lead{color:var(--mut);margin:0 0 18px;font-size:var(--f-sm)}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.g3{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.sw{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}.sw i{display:block;height:76px}.sw div{padding:8px 12px;font-size:12.5px}.sw b{display:block;font-size:14px}.sw code{direction:ltr;display:inline-block;color:var(--mut)}
+.cr{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:0 6px;margin-top:3px;direction:ltr}.cr.p{background:#e3f6ec;color:#0f6e3d}.cr.f{background:#fde4e1;color:#a12a22}
+.ty{display:flex;align-items:baseline;gap:16px;border-bottom:1px dashed var(--line);padding:10px 0}.ty code{flex:0 0 130px;direction:ltr;text-align:left;color:var(--mut);font-size:12px}.ty span{flex:1}
+.sp{display:flex;align-items:center;gap:12px;font-size:13px;margin:6px 0}.sp i{display:block;height:16px;background:var(--gold-soft);border-radius:4px}.sp code{direction:ltr;width:80px;color:var(--mut)}
+.rd{display:flex;gap:14px;flex-wrap:wrap}.rd div{width:92px;height:70px;background:#eef5f3;border:2px solid var(--g1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;direction:ltr}
+.demo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px;border:1px dashed var(--line);border-radius:var(--r-md);background:#fbf9f4}
+.btn{border:2px solid transparent;border-radius:12px;padding:10px 18px;min-height:44px;font:800 15px Cairo,Tahoma,sans-serif;cursor:pointer;background:var(--g1);color:#fff}.btn.gold{background:transparent;color:var(--gold-ink);border-color:var(--gold)}.btn.wa{background:linear-gradient(135deg,var(--wa1),var(--wa2))}.btn.ghost{background:#e9e4d8;color:#333}.btn:focus-visible{outline:3px solid #c98a00;outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.st-a{background:#e3f6ec;color:#0f6e3d}.st-h{background:#fff0cc;color:#7a4f00}.st-s{background:#fde4e1;color:#a12a22}
+.inp{display:flex;flex-direction:column;gap:5px;min-width:200px;flex:1}.inp label{font-size:12.5px;font-weight:700;color:var(--mut)}.inp input{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:700 15px Cairo,Tahoma,sans-serif;min-height:44px}.inp input.man{background:#fff6e0;border-color:#c98a00;box-shadow:0 0 0 3px rgba(201,138,0,.18)}
+.toast{display:inline-flex;gap:12px;align-items:center;background:#14302b;color:#fff;border-radius:16px;padding:10px 12px 10px 16px;font-weight:700;font-size:14px}.toast button{border:0;border-radius:11px;background:var(--gold-soft);color:#2a1a00;font:inherit;font-weight:900;padding:7px 14px}
+.alrt{max-width:340px;background:#fff;border-radius:20px;border-top:6px solid #a86a00;padding:16px;box-shadow:var(--sh2);text-align:center}.alrt h4{margin:4px 0}.alrt p{font-size:13px;color:var(--mut);margin:0 0 10px}
+.warn{border-radius:12px;background:#fff4d6;color:#6b4a00;border:1.5px solid #e0b44a;padding:9px 11px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}th{font-size:12.5px;color:var(--mut)}td.n{direction:ltr;text-align:center;font-weight:800}
+.bar{height:10px;border-radius:6px;background:#eee;overflow:hidden;min-width:60px}
+@media(max-width:600px){table{font-size:12.5px}th,td{padding:8px 5px}}.bar i{display:block;height:100%}
+.ck{list-style:none;padding:0;margin:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.ck li{background:#fbf9f4;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}.ck li b{display:block}
+.pr{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.pr div{border-radius:14px;padding:14px;background:linear-gradient(160deg,#0b4a42,#0f5c52);color:#fff}.pr b{color:var(--gold-soft);display:block;font-size:16px}.pr span{font-size:13px;opacity:.9}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+ <small>PALMEIRA PAYMENT · DESIGN SYSTEM v1.0</small>
+ <h1>نظام تصميم «بالميرا»</h1>
+ <p>نظام تصميم واحد لبرنامج البيمنت بتاع المعمرون العرب: الألوان والخطوط والمسافات والزراير والحالات، ومعاهم قواعد سهولة الاستخدام (WCAG 2.2 AA). كل الشاشات بتمشي على نفس القواعد، وفيه فحص آلي بيقيسها.</p>
+ <div class="tags"><span>Design Tokens</span><span>WCAG 2.2 AA</span><span>RTL-first</span><span>Light / Dark</span><span>Mobile-first</span><span>🔠 Large text mode</span></div>
+</div></header>
+<main>
+
+<section>
+ <h2>🧭 المبادئ <em>PRINCIPLES</em></h2>
+ <p class="lead">أربع قواعد بنرجعلها في أي قرار تصميم.</p>
+ <div class="pr">
+  <div><b>واضح قبل ما يبقى جميل</b><span>الرقم المهم (القسط) هو أكبر حاجة في الشاشة، ودايمًا بالجنيه وبفواصل.</span></div>
+  <div><b>نمنع الغلطة قبل ما تحصل</b><span>تنبيه قبل إرسال وحدة اتحجزت، وتحذير لو المقدم أقل من الرسمي، وزرار «تراجع» بعد الحذف.</span></div>
+  <div><b>بنتكلم زي المستخدم</b><span>عربي مصري بسيط، والبحث بيفهم «غرفتين بجاردن تحت 5 مليون».</span></div>
+  <div><b>لكل الناس</b><span>تباين عالي، وخط مش أقل من 12px، وزراير 40px على الموبايل، ووضع خط كبير.</span></div>
+ </div>
+</section>
+
+<section>
+ <h2>🎨 الألوان <em>COLOR TOKENS</em></h2>
+ <p class="lead">نسبة التباين مكتوبة تحت كل لون (المطلوب 4.5 للنص العادي و3 للنص الكبير).</p>
+ <div class="grid g4" id="colors"></div>
+</section>
+
+<section>
+ <h2>🔤 الخطوط <em>TYPE SCALE</em></h2>
+ <p class="lead">خط Cairo بستة مقاسات بس. أصغر خط في الشاشة 12px.</p>
+ <div class="ty"><code>--ds-f-2xl · 28</code><span style="font-size:28px;font-weight:900">285,000 EGP</span></div>
+ <div class="ty"><code>--ds-f-xl · 22</code><span style="font-size:22px;font-weight:800">صمّم بيمنتك بنفسك</span></div>
+ <div class="ty"><code>--ds-f-lg · 18</code><span style="font-size:18px;font-weight:800">الوحدة دي محجوزة (Hold)</span></div>
+ <div class="ty"><code>--ds-f-md · 15</code><span style="font-size:15px">القسط كل 3 شهور على 20 دفعة</span></div>
+ <div class="ty"><code>--ds-f-sm · 13.5</code><span style="font-size:13.5px;color:var(--mut)">اختار العمارة ثم الدور ثم النموذج</span></div>
+ <div class="ty"><code>--ds-f-xs · 12</code><span style="font-size:12px;color:var(--mut)">أصغر مقاس مسموح بيه في الشاشة</span></div>
+</section>
+
+<section>
+ <h2>📏 المسافات والزوايا والظلال <em>SPACE · RADIUS · ELEVATION</em></h2>
+ <div class="grid g3">
+  <div><p class="lead">المسافات على شبكة 4px</p>
+   <div class="sp"><code>s1 · 4</code><i style="width:4px"></i></div><div class="sp"><code>s2 · 8</code><i style="width:8px"></i></div><div class="sp"><code>s3 · 12</code><i style="width:12px"></i></div><div class="sp"><code>s4 · 16</code><i style="width:16px"></i></div><div class="sp"><code>s5 · 24</code><i style="width:24px"></i></div><div class="sp"><code>s6 · 32</code><i style="width:32px"></i></div></div>
+  <div><p class="lead">الزوايا</p><div class="rd"><div style="border-radius:10px">r-sm 10</div><div style="border-radius:14px">r-md 14</div><div style="border-radius:20px">r-lg 20</div><div style="border-radius:999px">pill</div></div></div>
+  <div><p class="lead">الظلال</p><div class="rd"><div style="box-shadow:var(--sh1);border:0;background:#fff">sh-1</div><div style="box-shadow:var(--sh2);border:0;background:#fff">sh-2</div></div></div>
+ </div>
+</section>
+
+<section>
+ <h2>🧩 المكونات <em>COMPONENTS</em></h2>
+ <p class="lead">الزراير: أقل ارتفاع 44px، وفيه حلقة فوكس ذهبي لما تتنقل بالكيبورد (جرّب Tab).</p>
+ <div class="demo"><button class="btn">عرض البيمنت</button><button class="btn gold">بيمنت اسبشيل</button><button class="btn wa">💬 ابعت واتساب</button><button class="btn ghost">رجوع</button></div>
+ <p class="lead" style="margin-top:16px">حالات الوحدة: كل حالة ليها لون وكلمة (مش بنعتمد على اللون لوحده)</p>
+ <div class="demo"><span class="chip st-a">✅ متاح</span><span class="chip st-h">⏸️ Hold</span><span class="chip st-s">⛔ Sold</span><span class="chip" style="background:#0f5c52;color:#fff">غرفتين</span><span class="chip" style="background:#0f5c52;color:#fff">بجاردن</span><span class="chip" style="background:#0f5c52;color:#fff">تحت 5 مليون</span></div>
+ <p class="lead" style="margin-top:16px">الخانات: الرقم اللي اتعدل بالإيد بيتلوّن علشان محدش يتلخبط</p>
+ <div class="demo"><div class="inp"><label>مساحة الوحدة (م²)</label><input value="95"></div><div class="inp"><label>سعر المتر ✏️ متعدل يدوي</label><input class="man" value="52,000"></div></div>
+ <p class="lead" style="margin-top:16px">منع الأخطاء: تنبيه، وتحذير، وتراجع</p>
+ <div class="demo" style="align-items:flex-start">
+  <div class="alrt"><div style="font-size:34px">⏸️</div><h4>الوحدة دي محجوزة (Hold)</h4><p>متأكد إنك عاوز تبعت لينك للعميل؟</p><button class="btn" style="width:100%">🔎 وريني وحدات متاحة شبهها</button></div>
+  <div style="display:grid;gap:10px;flex:1;min-width:240px"><div class="warn">⚠️ المقدم ده أقل من المقدم الرسمي للنظام. اتأكد إنه متوافق عليه قبل ما تبعته للعميل.</div><div><span class="toast">🗑️ اتحذفت متابعة <button>↩️ تراجع</button></span></div></div>
+ </div>
+</section>
+
+<section>
+ <h2>♿ سهولة الاستخدام <em>ACCESSIBILITY · WCAG 2.2 AA</em></h2>
+ <ul class="ck">
+  <li><b>1.4.3 التباين</b>كل نص ≥ 4.5:1، والنص الكبير ≥ 3:1، في الوضع الفاتح والغامق.</li>
+  <li><b>2.5.8 حجم الهدف</b>زراير الموبايل ≥ 40px، وعلى الكمبيوتر ≥ 24px.</li>
+  <li><b>2.4.7 الفوكس الظاهر</b>حلقة ذهبي 3px لكل حاجة بتتداس عليها.</li>
+  <li><b>1.4.4 تكبير النص</b>وضع «🔠 خط كبير» بيكبّر البرنامج كله 115% من غير ما الشاشة تخرج برّه العرض.</li>
+  <li><b>2.3.3 الحركة</b>لو الموبايل مضبوط على «تقليل الحركة»، كل الأنيميشن بيقف.</li>
+  <li><b>1.4.1 اللون مش لوحده</b>كل حالة ليها إيموجي وكلمة جنب اللون.</li>
+ </ul>
+</section>
+
+<section>
+ <h2>📊 الفحص الآلي قبل وبعد <em>AUDIT</em></h2>
+ <p class="lead">سكريبت <code>tests/a11y.js</code> بيفتح البرنامج ويختار وحدة ونظام، وبعدين بيفحص كل نص وكل زرار ظاهر في الشاشة. الأرقام دي من تشغيل حقيقي على النسخة القديمة والجديدة يوم 21/12/2026.</p>
+ <div style="overflow-x:auto"><table id="audit"><tr><th>الشاشة</th><th>تباين ضعيف</th><th>خط صغير</th><th>زراير صغيرة</th><th>النتيجة قبل</th><th>النتيجة بعد</th></tr></table></div>
+ <p class="lead" style="margin-top:10px">الحاجات اللي فاضلة أغلبها نص على خلفية متدرّجة أو صورة (زي شعار الاستوديو)، والسكريبت مش بيقدر يقيس دي، فبتتراجع بالعين.</p>
+</section>
+
+<footer>Designed & built by <b>Yousef Alaa</b> · JORA – Web & Digital Studio · 2026</footer>
+</main>
+<script>
+const C=[['--g1 الأخضر الأساسي','#0f5c52','#ffffff'],['--g2 أخضر غامق','#0a4038','#ffffff'],['--gold-ink ذهبي للنص','#7a5c2b','#ffffff'],['--gold-soft ذهبي فاتح','#d9bd80','#2a1a00'],['--ink النص','#14302b','#f1ece1'],['--mut النص الثانوي','#56645f','#f1ece1'],['--ok متاح','#1d7a3c','#ffffff'],['--bad Sold','#b3261e','#ffffff'],['--wa واتساب','#157a41','#ffffff'],['--bg الخلفية','#f1ece1','#14302b'],['dark --card','#12221e','#eee8da'],['dark --mut','#a9bab4','#12221e']];
+const L=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]},cr=(a,b)=>(Math.max(L(a),L(b))+.05)/(Math.min(L(a),L(b))+.05);
+document.getElementById('colors').innerHTML=C.map(([n,c,t])=>{const r=cr(c,t);return '<div class="sw"><i style="background:'+c+';color:'+t+';display:flex;align-items:center;justify-content:center;font-weight:800">نص Aa</i><div><b>'+n+'</b><code>'+c+'</code><br><span class="cr '+(r>=4.5?'p':'f')+'">'+r.toFixed(1)+':1 '+(r>=4.5?'AA ✓':'large only')+'</span></div></div>'}).join('');
+const A=[['📱 موبايل • فاتح',14,5,10,4,20,3,42,83],['📱 موبايل • غامق',11,7,10,4,20,3,48,79],['💻 كمبيوتر • فاتح',15,7,6,5,7,5,57,76],['💻 كمبيوتر • غامق',10,7,6,5,7,5,67,76]];
+const bar=(v,c)=>'<div class="bar"><i style="width:'+v+'%;background:'+c+'"></i></div>';
+document.getElementById('audit').innerHTML+=A.map(a=>'<tr><td>'+a[0]+'</td><td class="n">'+a[1]+' → '+a[2]+'</td><td class="n">'+a[3]+' → '+a[4]+'</td><td class="n">'+a[5]+' → '+a[6]+'</td><td>'+bar(a[7],'#b8975a')+'<small>'+a[7]+'/100</small></td><td>'+bar(a[8],'#0f5c52')+'<b>'+a[8]+'/100</b></td></tr>').join('');
+</script>
+</body>
+</html>
