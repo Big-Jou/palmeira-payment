@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a3a33">
+<title>Palmeira – البروشور اللي بيصحى</title>
+<meta property="og:title" content="Palmeira Residence Alamein – شوف المشروع 3D">
+<meta property="og:description" content="وجّه موبايلك على الماستر بلان والعماير هتطلع قدامك">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#061f1b;color:#fff;font-family:Cairo,Tahoma,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0}
+#stage video{object-fit:cover}
+.ui{position:fixed;z-index:20}
+/* البداية */
+#home{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px 22px calc(28px + env(safe-area-inset-bottom));text-align:center;
+ background:radial-gradient(110% 70% at 50% 10%,rgba(217,189,128,.22),transparent 60%),linear-gradient(170deg,#0d4a41,#061f1b 75%);transition:opacity .5s}
+#home.out{opacity:0;pointer-events:none}
+#home img.lg{height:58px;filter:brightness(0) invert(1);opacity:.95}
+#home h1{margin:6px 0 0;font-size:clamp(26px,7vw,40px);line-height:1.25;font-weight:900}
+#home h1 span{color:#e7cf96}
+#home p{margin:0;max-width:440px;opacity:.85;font-size:15px;line-height:1.9}
+.hero3d{width:min(300px,70vw);aspect-ratio:1.5;position:relative;perspective:700px;margin:6px 0 4px}
+.hero3d .pp{position:absolute;inset:0;border-radius:14px;background:url(mp.jpg) center/cover;transform:rotateX(58deg) rotateZ(-8deg);box-shadow:0 30px 40px -20px #000;transform-style:preserve-3d;animation:fl 5s ease-in-out infinite}
+.hero3d .pp i{position:absolute;bottom:50%;width:9%;height:0;background:linear-gradient(#fff,#e7dcc4);border-radius:2px;transform-origin:bottom;transform:rotateX(-90deg);animation:up 2.6s cubic-bezier(.2,1.3,.4,1) infinite alternate;box-shadow:0 0 12px rgba(231,207,150,.8)}
+@keyframes up{0%,20%{height:0}60%,100%{height:44%}}@keyframes fl{50%{transform:rotateX(55deg) rotateZ(-4deg) translateY(-6px)}}
+.btn{width:min(380px,100%);border:0;border-radius:18px;padding:15px 18px;font:900 17px Cairo,Tahoma,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px}
+.btn.g{background:linear-gradient(135deg,#f0d999,#c9a24a);color:#2a1a00;box-shadow:0 14px 30px -12px rgba(201,162,74,.9)}
+.btn.s{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+#home small{opacity:.6;font-size:12px}
+/* أثناء المسح */
+#scan{inset:0;display:none;align-items:center;justify-content:center;pointer-events:none}
+#scan.on{display:flex}
+#scan .fr{width:min(82vw,520px);aspect-ratio:1.65;position:relative}
+#scan .fr:before,#scan .fr:after,#scan .fr i:before,#scan .fr i:after{content:'';position:absolute;width:42px;height:42px;border:4px solid #e7cf96;border-radius:6px}
+#scan .fr:before{top:0;right:0;border-left:0;border-bottom:0}#scan .fr:after{top:0;left:0;border-right:0;border-bottom:0}
+#scan .fr i:before{bottom:0;right:0;border-left:0;border-top:0}#scan .fr i:after{bottom:0;left:0;border-right:0;border-top:0}
+#scan .fr b{position:absolute;left:4%;right:4%;height:3px;top:10%;background:linear-gradient(90deg,transparent,#e7cf96,transparent);box-shadow:0 0 14px #e7cf96;animation:sc 2.2s ease-in-out infinite alternate}
+@keyframes sc{to{top:88%}}
+#scan p{position:absolute;bottom:calc(110px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;margin:0;font-weight:800;font-size:16px;text-shadow:0 2px 10px #000}
+/* شريط فوق */
+#top{top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:none;align-items:center;gap:8px}
+#top.on{display:flex}
+#top .chip{background:rgba(6,31,27,.72);backdrop-filter:blur(8px);border:1px solid rgba(231,207,150,.35);border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;flex:1;text-align:center}
+#top button{border:0;width:44px;height:44px;border-radius:14px;background:rgba(6,31,27,.72);backdrop-filter:blur(8px);color:#fff;font-size:18px;cursor:pointer}
+#lgd{bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:none;gap:12px;background:rgba(6,31,27,.72);backdrop-filter:blur(8px);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:800;white-space:nowrap}
+#lgd.on{display:flex}#lgd span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:5px;vertical-align:-1px;background:var(--c)}
+/* كارت العمارة */
+#card{left:0;right:0;bottom:0;transform:translateY(110%);transition:transform .45s cubic-bezier(.2,1.2,.35,1);background:#fffdf8;color:#14302b;border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;box-shadow:0 -20px 50px -20px #000}
+#card.on{transform:none}
+#card .hd{display:flex;align-items:center;gap:12px}
+#card .num{width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,#0f5c52,#0a4038);color:#e7cf96;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;flex:0 0 auto}
+#card h2{margin:0;font-size:20px;line-height:1.3}#card h2 small{display:block;font-size:13px;color:#5b6b66;font-weight:700}
+#card .x{margin-inline-start:auto;border:0;background:#eee6d6;width:40px;height:40px;border-radius:12px;font-size:16px;cursor:pointer}
+#card .ty{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin:14px 0}
+#card .ty div{background:#f3eee2;border-radius:14px;padding:9px 6px;text-align:center}#card .ty b{display:block;font-size:22px;color:#0f5c52;font-weight:900}#card .ty span{font-size:12.5px;font-weight:700;color:#5b4a26}
+#card .ty div.z{opacity:.45}
+#card .msg{font-size:14px;line-height:1.8;margin:12px 0;color:#3d4b47}
+#card .wa{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:linear-gradient(135deg,#157a41,#0f6635);color:#fff;border-radius:16px;padding:14px;font-weight:900;font-size:16px;min-height:52px}
+#card .ld{font-size:13px;color:#7a6a4a;text-align:center;padding:10px}
+#err{inset:auto 14px calc(20px + env(safe-area-inset-bottom)) 14px;display:none;background:#fff;color:#14302b;border-radius:18px;padding:14px 16px;font-weight:700;font-size:14px;line-height:1.8;box-shadow:0 10px 30px -10px #000}
+#err.on{display:block}
+#hint{bottom:calc(64px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-weight:800;font-size:14px;text-shadow:0 2px 8px #000;display:none;pointer-events:none}
+#hint.on{display:block;animation:hn 2.4s ease-in-out infinite}@keyframes hn{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="home" class="ui">
+ <img class="lg" src="../media/logo_pal_white.png" alt="Palmeira Residence Alamein" onerror="this.src='../media/logo_pal_green.png'">
+ <div class="hero3d" aria-hidden="true"><div class="pp"><i style="right:22%;bottom:40%"></i><i style="right:42%;bottom:52%;animation-delay:.3s"></i><i style="right:62%;bottom:36%;animation-delay:.6s"></i><i style="right:30%;bottom:62%;animation-delay:.9s"></i></div></div>
+ <h1>البروشور <span>اللي بيصحى</span></h1>
+ <p>وجّه كاميرا موبايلك على الماستر بلان المطبوع… والعماير هتطلع قدامك 3D. دوس على أي عمارة وشوف المتاح فيها دلوقتي.</p>
+ <button class="btn g" id="goAR">📷 افتح الكاميرا</button>
+ <button class="btn s" id="go3D">🧊 مفيش بروشور؟ شوفه 3D على الشاشة</button>
+ <small>Palmeira Residence Alamein • العلمين الجديدة</small>
+</div>
+
+<div id="scan" class="ui"><div class="fr"><i></i><b></b></div><p>وجّه الكاميرا على الماستر بلان كله 📄</p></div>
+<div id="top" class="ui"><button type="button" id="back" aria-label="رجوع">✕</button><div class="chip" id="topT">دوس على أي عمارة 👆</div><button type="button" id="replay" aria-label="اعرضها تاني">↻</button></div>
+<div id="hint" class="ui">👆 دوس على عمارة منوّرة</div>
+<div id="lgd" class="ui"><span style="--c:#e7cf96">مطروحة للبيع</span><span style="--c:#d8dcd9">قريبًا</span></div>
+<div id="card" class="ui" role="dialog" aria-modal="false"></div>
+<div id="err" class="ui"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const W=2576,H=1560,ASP=H/W,WA='201044425321';
+/* أماكن العماير على الماستر بلان (بكسل في صورة 2576×1560) ولفّتها بالدرجات وعدد الأدوار – المطروح للبيع مكتوب open */
+const B=[
+ ['20','B',2198,205,0,9,1],['31B','B',2238,322,0,9,1,'31'],['32','B',2238,452,0,9],['60','B',2198,572,0,9],
+ ['37','A',1423,785,-42,10,1],['38','A',1313,890,-42,10,1],['39','A',1208,1000,-42,10,1],['36','A',1738,720,-42,10],
+ ['40','A',985,1100,0,10],['41','A',835,1100,0,10,1],['42','A',685,1100,0,10,1],['43','A',535,1100,0,10],
+ ['44','A',605,1275,0,10],['45','A',755,1275,0,10],['46','A',905,1275,0,10],['47','A',1050,1275,0,10],['48','A',1175,1250,-42,10],
+ ['49','A',1278,1170,-42,10],['50','A',1383,1070,-42,10],['51','A',1488,960,-42,10],['61','A',1638,1070,-42,10],['53','A',1618,1235,-42,10],
+ ['52','A',1908,790,-42,10],['62','A',2048,765,-30,10],['59','A',2178,865,0,10],['58','A',2168,985,0,10],['57','A',2123,1115,18,10],['56','A',2028,1205,32,10],['55','A',1908,1255,0,10],['54','A',1783,1265,0,10],
+ ['35','A',1888,560,-42,10],['x1','A',1573,560,-42,10],['x2','A',1733,560,-42,10],['x3','A',1578,215,-42,10],['x4','A',1733,215,-42,10],['x5','A',1878,215,-42,10]
+];
+const LM=[['النادي الاجتماعي',1703,390],['النادي الدولي',920,620],['المول',1388,1250],['الفندق',2150,1240],['البحيرة الكريستالية',1920,1010],['البنك',430,1280]];
+const px=(x,y)=>[x/W-.5,(H/2-y)/W];
+const FW=118/W,LV=.0042;/* عرض العمارة + ارتفاع الدور (مكبّر شوية علشان تبان) */
+
+/* ---------- خامات واقعية على تصميم العمارة الحقيقي: حجر كريمي + شبابيك زجاج غامق + بلكونات بسور زجاج + دور أخير راجع ببرجولة ---------- */
+function cvs(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t}
+function stone(x,w,h,base){x.fillStyle=base;x.fillRect(0,0,w,h);for(let i=0;i<900;i++){const v=Math.random()*18-9;x.fillStyle='rgba('+(v>0?255:120)+','+(v>0?250:110)+','+(v>0?240:95)+','+Math.abs(v)/120+')';x.fillRect(Math.random()*w,Math.random()*h,2,2)}}
+/* دور عادي = بلكونتين: شباك/باب زجاج غامق بإطار فاتح + بلاطة بلكونة + سور زجاج */
+const TF=cvs(256,128,(x,w,h)=>{stone(x,w,h,'#e9dfcf');
+ for(let b=0;b<2;b++){const o=b*128;x.fillStyle='#ddd0bb';x.fillRect(o,0,10,h);x.fillRect(o+118,0,10,h);
+  x.fillStyle='#f4eee4';x.fillRect(o+18,14,92,92);const g=x.createLinearGradient(0,18,0,102);g.addColorStop(0,'#5d6d78');g.addColorStop(.5,'#3c4852');g.addColorStop(1,'#56636c');x.fillStyle=g;x.fillRect(o+22,18,84,84);
+  x.fillStyle='rgba(255,255,255,.18)';x.fillRect(o+24,20,30,80);x.fillStyle='#f4eee4';x.fillRect(o+62,18,4,84);
+  x.fillStyle='rgba(170,205,215,.55)';x.fillRect(o+16,74,96,26);x.fillStyle='#f8f4ec';x.fillRect(o+14,72,100,3);x.fillRect(o+12,100,104,10);x.fillStyle='rgba(0,0,0,.12)';x.fillRect(o+12,110,104,4)}});
+const TG=cvs(256,128,(x,w,h)=>{stone(x,w,h,'#d9ccb6');for(let b=0;b<2;b++){const o=b*128;const g=x.createLinearGradient(0,16,0,128);g.addColorStop(0,'#4a5862');g.addColorStop(1,'#2f3940');x.fillStyle=g;x.fillRect(o+16,22,96,106);x.fillStyle='#efe7da';x.fillRect(o+62,22,4,106)}x.fillStyle='#c9bba3';x.fillRect(0,0,w,12)});
+const TC=cvs(256,128,(x,w,h)=>{stone(x,w,h,'#f1ebe0');for(let b=0;b<2;b++){const o=b*128;x.fillStyle='#46525b';x.fillRect(o+20,24,88,80);x.fillStyle='rgba(255,255,255,.2)';x.fillRect(o+22,26,26,76);x.fillStyle='rgba(190,215,225,.6)';x.fillRect(o+10,80,108,24);x.fillStyle='#fbf8f2';x.fillRect(o+8,78,112,3)}x.fillStyle='#faf6ee';x.fillRect(0,0,w,12)});
+const MR=new THREE.MeshStandardMaterial({color:0xd9d4cb,roughness:.9}),MP=new THREE.MeshStandardMaterial({color:0xf7f3ec,roughness:.7});
+function facadeMats(tex,w,d,fl,tint){const m=(len)=>{const t=tex.clone();t.needsUpdate=true;t.repeat.set(Math.max(1,Math.round(len/(BAY*2))),fl);return new THREE.MeshStandardMaterial({map:t,color:tint,roughness:.82})};
+ const a=m(d),b=m(w);return [a,a,MR,MR,b,b]}
+const BAY=.0042;
+function label(txt,o){const c=document.createElement('canvas'),x=c.getContext('2d'),f=o.big?64:44;x.font='900 '+f+'px Cairo,Tahoma';const w=Math.ceil(x.measureText(txt).width)+(o.big?56:40);c.width=w;c.height=f+30;
+ x.font='900 '+f+'px Cairo,Tahoma';x.fillStyle=o.bg;x.beginPath();x.roundRect(0,0,w,c.height,c.height/2);x.fill();if(o.st){x.lineWidth=5;x.strokeStyle=o.st;x.stroke()}x.fillStyle=o.fg;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,w/2,c.height/2+3);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));const k=o.big?.00026:.00019;s.scale.set(w*k,c.height*k,1);s.renderOrder=10;return s}
+/* كتلة واحدة من العمارة (محور Y لفوق): أرضي + أدوار + دور أخير راجع + سطح */
+function block(g,w,d,lv,ox,oz,tint){const fl=Math.max(1,lv-2);
+ const add=(geo,mat,y)=>{const m=new THREE.Mesh(geo,mat);m.position.set(ox,y,oz);m.castShadow=true;m.receiveShadow=true;g.add(m);return m};
+ add(new THREE.BoxGeometry(w*.96,LV,d*.96),facadeMats(TG,w*.96,d*.96,1,tint),LV/2);
+ add(new THREE.BoxGeometry(w,fl*LV,d),facadeMats(TF,w,d,fl,tint),LV+fl*LV/2);
+ const sl=new THREE.Mesh(new THREE.BoxGeometry(w*1.03,LV*.08,d*1.03),MP);sl.position.set(ox,LV*(fl+1),oz);g.add(sl);
+ add(new THREE.BoxGeometry(w*.86,LV,d*.82),facadeMats(TC,w*.86,d*.82,1,tint),LV*(fl+1.5));
+ const pg=new THREE.Mesh(new THREE.BoxGeometry(w*.9,LV*.06,d*.86),MP);pg.position.set(ox,LV*(fl+2.03),oz);g.add(pg);
+ const st=new THREE.Mesh(new THREE.BoxGeometry(w*.28,LV*.6,d*.3),MR);st.position.set(ox+w*.18,LV*(fl+2.35),oz-d*.15);g.add(st)}
+
+/* ---------- المشهد (نفسه للـ AR والـ 3D) ---------- */
+const PICK=[];let BLDS=[];
+function build(root,withGround){
+ if(withGround){const tx=new THREE.TextureLoader().load('mp.jpg');tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;const g=new THREE.Mesh(new THREE.PlaneGeometry(1,ASP),new THREE.MeshStandardMaterial({map:tx,roughness:1}));g.receiveShadow=true;root.add(g)}
+ root.add(new THREE.HemisphereLight(0xfff8ee,0x8a8f84,1.9));root.add(new THREE.AmbientLight(0xffffff,.45));const sun=new THREE.DirectionalLight(0xfff1dc,2.4);sun.position.set(.45,-.55,.75);
+ if(withGround){sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const c=sun.shadow.camera;c.left=-.6;c.right=.6;c.top=.45;c.bottom=-.45;c.near=.05;c.far=2.5;sun.shadow.bias=-.0004}root.add(sun);root.add(sun.target);
+ BLDS=[];B.forEach(([id,ty,x,y,rot,lv,open,lab])=>{const [X,Y]=px(x,y),tint=open?0xffffff:0xd3d6d2,h=lv*LV+LV*.6;
+  const wrap=new THREE.Group();wrap.position.set(X,Y,0);wrap.rotation.x=Math.PI/2;const g=new THREE.Group();g.rotation.y=-rot*Math.PI/180;wrap.add(g);
+  if(ty==='B')block(g,FW*.62,FW*.78,lv,0,0,tint);else{block(g,FW*.5,FW*.6,lv,-FW*.2,-FW*.12,tint);block(g,FW*.5,FW*.6,lv,FW*.2,FW*.12,tint)}
+  wrap.userData={id:lab||id,ty,open:!!open,lv,h};g.scale.y=.001;root.add(wrap);
+  if(open){const ring=new THREE.Mesh(new THREE.RingGeometry(FW*.68,FW*.8,48),new THREE.MeshBasicMaterial({color:0xe7cf96,transparent:true,opacity:.9,depthWrite:false}));ring.position.set(X,Y,.0008);root.add(ring);wrap.userData.ringM=ring;
+   const L=label(lab||id,{bg:'#0a3a33',fg:'#f0d999',st:'#e7cf96',big:1});L.position.set(X,Y,h+.012);L.visible=false;root.add(L);wrap.userData.lab=L}
+  g.traverse(o=>{if(o.isMesh){o.userData.w=wrap;if(!/^x/.test(id))PICK.push(o)}});BLDS.push(wrap)});
+ LM.forEach(([t,x,y])=>{const [X,Y]=px(x,y),L=label(t,{bg:'rgba(255,255,255,.92)',fg:'#0f5c52'});L.position.set(X,Y,.022);root.add(L)})}
+/* العماير بتطلع من الورقة */
+let T0=0;function rise(){T0=performance.now();BLDS.forEach(w=>{w.children[0].scale.y=.001;if(w.userData.lab)w.userData.lab.visible=false})}
+function tick(t){const e=(t-T0)/1000;BLDS.forEach((w,i)=>{const d=.12+i*.035+(w.userData.open?0:.25),k=Math.max(0,Math.min(1,(e-d)/1.1)),ez=k<1?1+2.7*Math.pow(k-1,3)+1.7*Math.pow(k-1,2):1;w.children[0].scale.y=Math.max(.001,ez);
+  if(w.userData.lab){w.userData.lab.visible=k>.95;w.userData.lab.position.z=w.userData.h*1+.012+Math.sin(t/400+i)*.002}
+  if(w.userData.ringM){const s=1+.25*((t/1200+i*.2)%1);w.userData.ringM.scale.set(s,s,1);w.userData.ringM.material.opacity=.9*(1-((t/1200+i*.2)%1))}})}
+
+/* ---------- المتاح الحي من شيت المبيعات ---------- */
+const LIVE_ID='1ggym9zId0hcWslyb3kFkxzSmQeQIyVyTn6dL7ggacZM',LIVE_GID='870853918';let AV=null;
+function live(){if(AV)return Promise.resolve(AV);return new Promise(res=>{const cb='arL'+Date.now(),sc=document.createElement('script');let done=0;
+ window[cb]=d=>{done=1;delete window[cb];sc.remove();const T={};((d.table&&d.table.rows)||[]).forEach(r=>{const c=r.c||[],g=i=>c[i]?(c[i].v!=null?c[i].v:c[i].f):null,code=String(g(1)||'').trim().toUpperCase();if(!/^[A-Z]-\d{2}-\d{2}-[A-Z0-9]+$/.test(code))return;
+  const st=String(g(3)||'').trim().toLowerCase();if(st!=='available')return;const b=code.split('-')[1],sp=String(g(6)||''),ra=+g(15)||0,ga=+g(13)||0;const k=ra>0?'ph':/studio/i.test(sp)?'st':(sp.match(/(\d)\s*BED/i)||[])[1]||'?';
+  T[b]=T[b]||{n:0};T[b].n++;T[b][k]=(T[b][k]||0)+1;if(ga>0)T[b].g=(T[b].g||0)+1});AV=T;res(T)};
+ sc.onerror=()=>{if(!done)res(null)};setTimeout(()=>{if(!done)res(null)},9000);sc.src='https://docs.google.com/spreadsheets/d/'+LIVE_ID+'/gviz/tq?gid='+LIVE_GID+'&tqx=out:json;responseHandler:'+cb+'&_='+Date.now();document.head.appendChild(sc)})}
+const card=document.getElementById('card');
+function show(u){const id=u.id,num=id.replace(/\D/g,'');card.classList.add('on');document.getElementById('hint').classList.remove('on');try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
+ const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+ if(!u.open){card.innerHTML='<div class="hd"><div class="num">'+num+'</div><h2>عمارة '+num+'<small>'+(u.lv-1)+' أدوار + أرضي</small></h2><button class="x" type="button">✕</button></div><p class="msg">العمارة دي لسه مش مطروحة للبيع – هتنزل قريب. سيب رقمك ونكلّمك أول ما تتطرح 🌴</p><a class="wa" target="_blank" rel="noopener" href="'+wa('أهلًا، عاوز أعرف أول ما عمارة '+num+' في بالميرا تتطرح للبيع')+'">💬 بلّغني أول ما تنزل</a>';bind();return}
+ card.innerHTML='<div class="hd"><div class="num">'+num+'</div><h2>عمارة '+num+'<small>مطروحة للبيع • '+(u.lv-1)+' أدوار + أرضي</small></h2><button class="x" type="button">✕</button></div><div class="ld">⏳ بنشوف المتاح دلوقتي…</div><a class="wa" target="_blank" rel="noopener" href="'+wa('أهلًا، شفت عمارة '+num+' في بالميرا من البروشور 3D وعاوز أعرف تفاصيل الوحدات المتاحة')+'">💬 كلّم المبيعات عن عمارة '+num+'</a>';bind();
+ live().then(T=>{const ld=card.querySelector('.ld');if(!ld)return;const a=T&&T[num];if(!T){ld.textContent='كلّمنا ونقولك المتاح بالظبط 👇';return}
+  if(!a||!a.n){ld.outerHTML='<p class="msg">عمارة '+num+' اتباعت تقريبًا كلها 🔥 – كلّمنا ونشوفلك أقرب بديل.</p>';return}
+  const it=[['st','استوديو'],['1','غرفة'],['2','غرفتين'],['3','3 غرف'],['ph','بنتهاوس بروف'],['g','بجاردن']];
+  ld.outerHTML='<p class="msg" style="margin:10px 0 0"><b style="font-size:18px;color:#0f5c52">'+a.n+' وحدة متاحة دلوقتي</b></p><div class="ty">'+it.map(([k,t])=>'<div class="'+(a[k]?'':'z')+'"><b>'+(a[k]||0)+'</b><span>'+t+'</span></div>').join('')+'</div>'})}
+function bind(){const x=card.querySelector('.x');if(x)x.onclick=()=>card.classList.remove('on')}
+function tapper(el,cam){const rc=new THREE.Raycaster(),v=new THREE.Vector2();let sx=0,sy=0;
+ el.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY},{passive:true});
+ el.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)return;const r=el.getBoundingClientRect();v.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(v,cam);
+  const h=rc.intersectObjects(PICK,false);if(h.length)show(h[0].object.userData.w.userData)})}
+const $=id=>document.getElementById(id),err=m=>{const e=$('err');e.innerHTML=m;e.classList.add('on')};
+function chrome(on){['top','lgd'].forEach(i=>$(i).classList.toggle('on',on));$('home').classList.toggle('out',on)}
+
+/* ---------- وضع الكاميرا (AR) ---------- */
+let stopFn=null;
+$('goAR').onclick=async()=>{$('goAR').textContent='⏳ بنفتح الكاميرا…';
+ try{const {MindARThree}=await import('./vendor/mindar-image-three.prod.js');
+  const ar=new MindARThree({container:$('stage'),imageTargetSrc:'targets.mind',uiLoading:'no',uiScanning:'no',uiError:'no',filterMinCF:.0001,filterBeta:.004,warmupTolerance:3,missTolerance:6});
+  const {renderer,scene,camera}=ar,an=ar.addAnchor(0);build(an.group,false);
+  an.onTargetFound=()=>{$('scan').classList.remove('on');rise();$('hint').classList.add('on');$('topT').textContent='دوس على أي عمارة 👆';try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(e){}};
+  an.onTargetLost=()=>{$('scan').classList.add('on');$('hint').classList.remove('on')};
+  await ar.start();chrome(true);$('scan').classList.add('on');$('topT').textContent='وجّه الكاميرا على الماستر بلان';
+  renderer.setAnimationLoop(t=>{tick(t);renderer.render(scene,camera)});tapper(renderer.domElement,camera);
+  stopFn=()=>{renderer.setAnimationLoop(null);ar.stop();$('stage').innerHTML=''};live()}
+ catch(e){console.error(e);$('goAR').textContent='📷 افتح الكاميرا';err('⚠️ مقدرناش نفتح الكاميرا. اسمح للمتصفح يستخدم الكاميرا، أو افتح اللينك من Chrome / Safari.<br><button class="btn s" style="margin-top:10px;color:#14302b;border-color:#ccc" onclick="document.getElementById(\'go3D\').click();this.parentNode.classList.remove(\'on\')">🧊 شوفه 3D بدل الكاميرا</button>')}};
+
+/* ---------- وضع الـ 3D من غير ورقة ---------- */
+$('go3D').onclick=()=>{const st=$('stage'),r=new THREE.WebGLRenderer({antialias:true,alpha:false});r.setPixelRatio(Math.min(2,devicePixelRatio));r.setSize(innerWidth,innerHeight);r.outputColorSpace=THREE.SRGBColorSpace;r.shadowMap.enabled=true;st.appendChild(r.domElement);
+ const sc=new THREE.Scene();sc.background=new THREE.Color(0x0a2e29);sc.fog=new THREE.Fog(0x0a2e29,2.2,4.2);const cam=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.01,10);cam.up.set(0,0,1);
+ const root=new THREE.Group();sc.add(root);build(root,true);const base=new THREE.Mesh(new THREE.BoxGeometry(1.04,ASP+.04,.02),new THREE.MeshStandardMaterial({color:0x0f5c52}));base.position.z=-.0101;root.add(base);
+ cam.position.set(.05,-.78,.5);const oc=new OrbitControls(cam,r.domElement);oc.target.set(0,0,0);oc.enableDamping=true;oc.autoRotate=true;oc.autoRotateSpeed=.6;oc.minDistance=.25;oc.maxDistance=2;oc.maxPolarAngle=Math.PI*.47;
+ r.domElement.addEventListener('pointerdown',()=>{oc.autoRotate=false},{passive:true});
+ onresize=()=>{r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};
+ chrome(true);rise();setTimeout(()=>$('hint').classList.add('on'),2200);tapper(r.domElement,cam);
+ r.setAnimationLoop(t=>{tick(t);oc.update();r.render(sc,cam)});stopFn=()=>{r.setAnimationLoop(null);r.dispose();st.innerHTML=''};live()};
+
+$('back').onclick=()=>{try{stopFn&&stopFn()}catch(e){}stopFn=null;PICK.length=0;BLDS=[];chrome(false);['scan','hint'].forEach(i=>$(i).classList.remove('on'));card.classList.remove('on');$('goAR').textContent='📷 افتح الكاميرا'};
+$('replay').onclick=()=>{rise();card.classList.remove('on')};
+if(new URLSearchParams(location.search).get('m')==='3d')setTimeout(()=>$('go3D').click(),300);
+</script>
+</body>
+</html>
