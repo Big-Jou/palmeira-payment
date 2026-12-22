@@ -883,7 +883,7 @@ function reform(img){if(rm||img._busy||Date.now()-(img._t||0)<2200)return;const 
   if(t<END)requestAnimationFrame(fr);else{img.style.opacity='';cv.style.transition='opacity .3s';cv.style.opacity=0;setTimeout(()=>cv.remove(),320);img._busy=0;sparks(r,10)}})(T0)}
 function sparks(r,n){for(let i=0;i<n;i++){const s=D.createElement('div');s.className='hv-sp';s.style.left=(r.left+Math.random()*r.width)+'px';s.style.top=(r.top+Math.random()*r.height)+'px';L.appendChild(s);
  s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate('+((Math.random()-.5)*80-50)+'%,'+(-60-Math.random()*90)+'px) scale(0)',opacity:0}],{duration:700+Math.random()*400,easing:'ease-out'}).onfinish=()=>s.remove()}}
-const LOGOSEL='.hero .logo,.prepLogo,.jlogo';
+const LOGOSEL='.jlogo';/* لوجو المعمرون وبالميرا بقى ليهم «زوم مغناطيسي» بدل الاختفاء – شوف lgMag تحت */
 D.addEventListener('mouseover',e=>{const im=e.target.closest&&e.target.closest(LOGOSEL);if(im&&!(e.relatedTarget&&im.contains(e.relatedTarget)))reform(im)},{passive:true});
 D.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const im=e.target.closest&&e.target.closest(LOGOSEL);if(im)reform(im)},{passive:true});
 /* ---- كشاف البانلز ---- */
@@ -896,6 +896,32 @@ D.addEventListener('mouseover',e=>{if(pm()||rm)return;const el=e.target.closest&
 })();
 </script>
 
+<!-- ===== لوجو المعمرون وبالميرا: زوم مغناطيسي بيتحرك مع الماوس طول ما هو في نفس المنطقة ===== -->
+<script>
+(function(){
+const SEL='.hero .logo,.prepLogo',PAD=46,SC=1.28,PULL=.32,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const st=document.createElement('style');st.textContent='.lgMagOn{transition:transform .18s cubic-bezier(.2,.8,.3,1),filter .3s!important;will-change:transform;position:relative;z-index:3}'+
+ '.lgMagOff{transition:transform .7s cubic-bezier(.2,1.7,.35,1),filter .4s!important}'+
+ ':root:not([data-theme=dark]) .lgMagOn{filter:drop-shadow(0 10px 18px rgba(15,92,82,.35))}:root[data-theme=dark] .lgMagOn{filter:brightness(0) invert(1) drop-shadow(0 0 14px rgba(217,189,128,.75))!important}';
+document.head.appendChild(st);
+let act=new Set(),raf=0,mx=0,my=0;
+function on(im){if(act.has(im))return;act.add(im);im.classList.remove('lgMagOff');im.classList.add('lgMagOn')}
+function off(im){act.delete(im);im._mg={x:0,y:0};im.classList.remove('lgMagOn');im.classList.add('lgMagOff');im.style.transform='';setTimeout(()=>{if(!act.has(im))im.classList.remove('lgMagOff')},750)}
+function tick(){raf=0;document.querySelectorAll(SEL).forEach(im=>{if(!im.offsetParent)return;const r=im.getBoundingClientRect(),t=im._mg||{x:0,y:0},
+ cx=r.left+r.width/2-t.x,cy=r.top+r.height/2-t.y,w=im.offsetWidth,h=im.offsetHeight;/* المنطقة ثابتة مكان اللوجو الأصلي – مش بتجري ورا الماوس */
+ const inZone=Math.abs(mx-cx)<w/2+PAD&&Math.abs(my-cy)<h/2+PAD;
+ if(!inZone){if(act.has(im)){im._mg={x:0,y:0};off(im)}return}on(im);
+ const dx=(mx-cx)*PULL,dy=(my-cy)*PULL,rot=Math.max(-8,Math.min(8,(mx-cx)/w*10));im._mg={x:dx,y:dy};
+ im.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale('+SC+') rotate('+rot.toFixed(1)+'deg)'})}
+if(!rm&&matchMedia('(pointer:fine)').matches){
+ document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+ document.addEventListener('mouseleave',()=>{act.forEach(off)});window.addEventListener('blur',()=>{act.forEach(off)});
+ window.addEventListener('scroll',()=>{if(act.size&&!raf)raf=requestAnimationFrame(tick)},{passive:true})}
+/* موبايل: لمسة = زوم ونطّة صغيرة */
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||rm)return;const im=e.target.closest&&e.target.closest(SEL);if(!im)return;
+ im.animate([{transform:'scale(1)'},{transform:'scale(1.32) rotate(-3deg)',offset:.35},{transform:'scale(.96)',offset:.7},{transform:'scale(1)'}],{duration:650,easing:'cubic-bezier(.2,1.3,.4,1)'})},{passive:true});
+})();
+</script>
 <!-- ===== تطوير زرار المفاجأة ===== -->
 <style>
 .sxov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:auto;background:rgba(6,8,22,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:16px;animation:spFade .4s both;font-family:'Cairo',sans-serif;color:#fff;text-align:center}
@@ -1565,7 +1591,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
 <script>(function(){function vName(v){var m=String(v||"").match(/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})/);return m?"نسخة "+(+m[3])+"/"+(+m[2])+" – "+m[4]+":"+m[5]:String(v||"")}
-var V="20261221-111210";window.PP_VER=V;window.ppVerName=function(){return vName(V)};
+var V="20261222-091248";window.PP_VER=V;window.ppVerName=function(){return vName(V)};
 function paintV(){[].forEach.call(document.querySelectorAll(".vName"),function(e){e.textContent=vName(V)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paintV);else paintV();setTimeout(paintV,1500);
 /* زرار «تحديث»: بيمسح النسخة المحفوظة على الجهاز ويجيب آخر نسخة من الموقع على طول */
 window.ppUpdate=function(btn){if(btn){btn.disabled=true;btn.innerHTML="⏳ جاري التحديث…"}
