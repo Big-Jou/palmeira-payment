@@ -3,6 +3,12 @@
 const st=document.createElement('style');st.textContent=`
 #lkOv{position:fixed;inset:0;z-index:100003;background:rgba(5,25,22,.6);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;font-family:'Cairo',Tahoma,sans-serif}
 @media (min-width:700px){#lkOv{align-items:center}}
+#lkOv .vo{display:flex;align-items:center;gap:10px;border:1.5px dashed #c9a85f;border-radius:16px;padding:10px 12px;margin:4px 0 10px;background:#fffaf0;flex-wrap:wrap}
+#lkOv .vo .rec{border:0;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#e0453a,#b3261e);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 18px -8px #b3261e;flex:0 0 auto}
+#lkOv .vo .rec.on{animation:voP 1s ease-in-out infinite;background:#1b1b1b}@keyframes voP{50%{box-shadow:0 0 0 10px rgba(224,69,58,.18)}}
+#lkOv .vo .vt{flex:1;min-width:150px;font-size:13px;line-height:1.6;color:#5a4a2a}#lkOv .vo .vt b{display:block;font-size:14.5px;color:#14302b}
+#lkOv .vo canvas{width:100%;height:30px;display:block}
+#lkOv .vo .va{display:flex;gap:6px;width:100%}#lkOv .vo .va button{flex:1;border:0;border-radius:11px;padding:8px;font:700 13px Cairo,Tahoma,sans-serif;cursor:pointer;background:#efe7d3;color:#3a2c10;min-height:40px}
 #lkOv .bx{background:#fff;color:#14302b;width:min(460px,100%);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));direction:rtl;animation:lkUp .28s cubic-bezier(.2,1.2,.35,1) both;max-height:92vh;overflow:auto;box-sizing:border-box}
 @media (min-width:700px){#lkOv .bx{border-radius:22px}}
 @keyframes lkUp{from{transform:translateY(40px);opacity:0}}
@@ -57,6 +63,29 @@ const newId=()=>{const a=new Uint8Array(9);crypto.getRandomValues(a);return b64u
 async function reg(id,unit,system,data){try{if(!apiUrl()||!sesOk())return false;const L=JSON.parse(LS('pp-lk-mine')||'[]');L.push({id,unit,t:Date.now()});LS('pp-lk-mine',JSON.stringify(L.slice(-200)));
  const r=await Promise.race([apiCall({action:'linkNew',token:SES.token,id,unit,system,rep:rn(),email:em(),data}),new Promise(z=>setTimeout(()=>z(null),8000))]);return !!(r&&r.ok&&r.short)}catch(e){return false}}
 window.lkReg=reg;window.lkNewId=newId;
+/* ===== 🎙️ رسالة صوتية جوه اللينك – لحد 30 ثانية، صوت مضغوط (Opus) علشان اللينك يفضل خفيف ===== */
+const VO={b64:'',m:'',s:0,url:''};
+function voUI(el,rebuild){if(!el)return;const can=!!(navigator.mediaDevices&&window.MediaRecorder);let mr=null,st=null,chunks=[],t0=0,tm=0,ac=null,an=null,raf=0;
+ const paint=()=>{if(!can){el.innerHTML='<div class="vt">الموبايل ده مش بيدعم تسجيل الصوت من المتصفح – جرّب Chrome</div>';return}
+  if(mr&&mr.state==='recording'){el.innerHTML='<button type="button" class="rec on" aria-label="وقف التسجيل">⏹</button><div class="vt"><b>🔴 بيسجّل… <span id="voS">0</span> / 30 ث</b><canvas id="voC"></canvas></div>';el.querySelector('.rec').onclick=stop;wave();return}
+  if(VO.b64){el.innerHTML='<div class="vt"><b>✅ رسالتك جاهزة • '+VO.s+' ثانية</b><audio controls preload="metadata" src="'+VO.url+'" style="width:100%;height:36px;margin-top:4px"></audio></div><div class="va"><button type="button" data-a="re">🔁 سجّل تاني</button><button type="button" data-a="rm">🗑️ امسحها</button></div>';
+   el.querySelector('[data-a=re]').onclick=start;el.querySelector('[data-a=rm]').onclick=()=>{clr();paint();rebuild()};return}
+  el.innerHTML='<button type="button" class="rec" aria-label="سجّل رسالة">🎙️</button><div class="vt"><b>سجّل للعميل بصوتك</b>«أستاذ أحمد، دي الشقة اللي اتكلمنا عليها… بص على نظام 8 سنين» – العميل هيسمعها أول ما يفتح اللينك</div>';el.querySelector('.rec').onclick=start};
+ const clr=()=>{if(VO.url)URL.revokeObjectURL(VO.url);VO.b64='';VO.m='';VO.s=0;VO.url='';VO.ok=false};
+ async function start(){try{st=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){el.innerHTML='<div class="vt"><b>⚠️ محتاج إذن الميكروفون</b>اسمح للمتصفح يستخدم الميكروفون وجرّب تاني</div>';setTimeout(paint,3500);return}
+  const types=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4;codecs=mp4a.40.2','audio/mp4'],mt=types.find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
+  chunks=[];try{mr=new MediaRecorder(st,mt?{mimeType:mt,audioBitsPerSecond:/opus/.test(mt)?14000:24000}:{audioBitsPerSecond:16000})}catch(e){mr=new MediaRecorder(st)}
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};mr.onstop=done;mr.start(250);t0=Date.now();
+  try{ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=256;ac.createMediaStreamSource(st).connect(an)}catch(e){an=null}
+  tm=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000),x=document.getElementById('voS');if(x)x.textContent=s;if(s>=30)stop()},250);paint();try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}}
+ function wave(){const c=document.getElementById('voC');if(!c||!an){return}const x=c.getContext('2d'),W=c.width=c.clientWidth*2,H=c.height=60,d=new Uint8Array(an.frequencyBinCount);
+  (function fr(){if(!mr||mr.state!=='recording')return;an.getByteFrequencyData(d);x.clearRect(0,0,W,H);const n=32,bw=W/n;for(let i=0;i<n;i++){const v=d[i*2]/255,h=Math.max(4,v*H);x.fillStyle='rgba(179,38,30,'+(.35+v*.65)+')';x.beginPath();x.roundRect(i*bw+2,(H-h)/2,bw-4,h,3);x.fill()}raf=requestAnimationFrame(fr)})()}
+ function stop(){if(mr&&mr.state==='recording')mr.stop();clearInterval(tm)}
+ async function done(){cancelAnimationFrame(raf);try{st.getTracks().forEach(t=>t.stop())}catch(e){}try{ac&&ac.close()}catch(e){}
+  const secs=Math.max(1,Math.round((Date.now()-t0)/1000)),blob=new Blob(chunks,{type:(mr&&mr.mimeType)||'audio/webm'});if(secs<2||blob.size<800){paint();return}
+  if(blob.size>240000){el.innerHTML='<div class="vt"><b>⚠️ الرسالة كبيرة</b>سجّل رسالة أقصر</div>';setTimeout(paint,3000);return}
+  clr();const b=new Uint8Array(await blob.arrayBuffer());VO.b64=b64u(b);VO.m=(blob.type||'audio/webm').split(';')[0];VO.s=secs;VO.url=URL.createObjectURL(blob);paint();rebuild()}
+ paint()}
 window.clientLink=async function(){const I=unitInfo();if(!I){alert('اختار الوحدة الأول');return}
  const old=document.getElementById('lkOv');if(old)old.remove();
  const o=document.createElement('div');o.id='lkOv';o.setAttribute('data-noi18n','');
@@ -64,7 +93,7 @@ window.clientLink=async function(){const I=unitInfo();if(!I){alert('اختار �
  o.innerHTML='<div class="bx" role="dialog" aria-modal="true"><h3>🔗 لينك البيمنت للعميل</h3><p>العميل بيفتحه من أي موبايل: خطة السداد، رسمة الوحدة، صور المشروع، وزرار يكلّمك. وأول ما يفتحه هيجيلك إشعار 🔔</p>'+
   '<label>العميل يشوف إيه؟</label><div class="seg"><button type="button" data-s="one">النظام ده بس</button><button type="button" data-s="all">كل الأنظمة</button></div>'+
   '<label>رقمك (علشان العميل يكلّمك من اللينك)</label><input id="lkPh" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" value="'+String(ph).replace(/"/g,'')+'">'+(typeof ownIdentBox==='function'?ownIdentBox():'')+
-  '<div class="lk" id="lkUrl">⏳ بيتعمل…</div><div class="ok" id="lkOk"></div>'+
+  '<label>🎙️ رسالة صوتية للعميل (اختياري)</label><div class="vo" id="lkVo"></div>'+'<div class="lk" id="lkUrl">⏳ بيتعمل…</div><div class="ok" id="lkOk"></div>'+
   '<div class="bt"><a class="wa dis" id="lkWa" target="_blank" rel="noopener">💬 ابعته للعميل واتساب</a><button type="button" class="cp dis" id="lkCp">📋 انسخ اللينك</button><a class="pv dis" id="lkPv" target="_blank" rel="noopener">👁️ شوفه زي العميل</a>'+(navigator.share?'<button type="button" class="sh dis" id="lkSh">📤 مشاركة</button>':'')+'<button type="button" class="no" id="lkNo">قفل</button></div></div>';
  document.body.appendChild(o);const q=s=>o.querySelector(s),ok=q('#lkOk');let URL_='',ID='',SYS='',busy=0;
  const close=()=>o.remove();q('#lkNo').onclick=close;o.addEventListener('click',e=>{if(e.target===o)close()});
@@ -73,8 +102,12 @@ window.clientLink=async function(){const I=unitInfo();if(!I){alert('اختار �
   q('#lkUrl').textContent=URL_||'⏳ بيتعمل…';o.querySelectorAll('.bt .dis').forEach(x=>{if(URL_)x.classList.remove('dis')});
   if(URL_){q('#lkWa').href='https://wa.me/?text='+encodeURIComponent(msg());q('#lkPv').href=URL_.indexOf('p.html?i=')>0?URL_.replace('p.html?i=','p.html?pv=1&i='):URL_.replace('p.html#','p.html?pv=1#')}};
  const build=async()=>{const my=++busy;URL_='';paint();LS(phK(),q('#lkPh').value.trim());ID=newId();const P=await payload(scope,ID);if(my!==busy||!P)return;SYS=scope==='all'?'كل الأنظمة':((P.s[P.si]||{}).nm||'');
-  const nm=P.n,root=location.origin+location.pathname.replace(/[^\/]*$/,'')+'p.html';P.n='';const data=await enc(P);if(my!==busy)return;
+  const nm=P.n,root=location.origin+location.pathname.replace(/[^\/]*$/,'')+'p.html';P.n='';const V=VO.b64?VO:null,CH=36000,nCh=V?Math.ceil(V.b64.length/CH):0;
+  if(V&&apiUrl()&&sesOk())P.vo={n:nCh,m:V.m,s:V.s};const data=await enc(P);if(my!==busy)return;
   const short=await reg(ID,I.u.code,SYS,data);if(my!==busy)return;
+  if(short&&V){q('#lkUrl').textContent='🎙️ بنرفع الرسالة الصوتية…';const ups=[];for(let k=0;k<nCh;k++)ups.push(apiCall({action:'linkNew',token:SES.token,id:ID+'v'+k,unit:I.u.code,system:'🎙️ صوت '+(k+1)+'/'+nCh,rep:rn(),email:em(),data:V.b64.slice(k*CH,(k+1)*CH)}).catch(()=>null));const rr=await Promise.all(ups);if(my!==busy)return;
+   VO.ok=rr.every(x=>x&&x.ok);if(!VO.ok)ok.textContent='⚠️ الرسالة الصوتية ماترفعتش – جرّب تاني أو ابعت من غيرها';else ok.textContent='✅ اللينك فيه رسالتك الصوتية ('+V.s+' ث)'}
+  if(!short&&V){delete P.vo;if(V.b64.length<60000)P.vo={m:V.m,s:V.s,b:V.b64}}
   if(short)URL_=root+'?i='+ID+(nm?'#n='+b64u(new TextEncoder().encode(nm)):'');else{P.n=nm;URL_=root+'#'+(await enc(P))}
   if(my!==busy)return;paint();try{window.offSaveNow&&offSaveNow()}catch(e){}};
  o.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{if(scope===b.dataset.s)return;scope=b.dataset.s;LS('pp-lk-scope',scope);build()});
@@ -83,6 +116,7 @@ window.clientLink=async function(){const I=unitInfo();if(!I){alert('اختار �
  q('#lkWa').addEventListener('click',()=>logIt('whatsapp'));
  q('#lkCp').onclick=async()=>{let done=false;try{await navigator.clipboard.writeText(URL_);done=true}catch(e){}if(!done){const t=document.createElement('textarea');t.value=URL_;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,99999);try{done=document.execCommand('copy')}catch(e){}t.remove()}ok.textContent=done?'✅ اللينك اتنسخ':'انسخه من فوق';logIt('copy')};
  const sh=q('#lkSh');if(sh)sh.onclick=()=>{logIt('share');navigator.share({title:'عرض سعر '+I.u.code,text:msg().replace(URL_,'').trim(),url:URL_}).catch(()=>{})};
+ voUI(q('#lkVo'),()=>build());
  await build()};
 /* 🔔 إشعار لما العميل يفتح اللينك – بيشيّك كل دقيقة والبرنامج مفتوح (ولما OneSignal يتفعّل هيوصل والبرنامج مقفول كمان) */
 const E2=x=>String(x).replace(/[<>&"']/g,'');

@@ -43,7 +43,7 @@ function match(F){let R=units();
 /* أسماء العملاء: من آخر البيمنتات والمتابعات على الجهاز ده */
 function people(raw){if(!raw||raw.length<2||/\d/.test(raw))return [];const out=[];
  try{(recGet()||[]).forEach((x,i)=>{if(x.name&&norm(x.name).indexOf(raw)>=0)out.push({k:'rec',i,n:x.name,s:x.unit+' • '+x.sys})})}catch(e){}
- try{const em=((SES&&SES.email)||'').trim().toLowerCase()||'local';JSON.parse(localStorage.getItem('pp-fu:'+em)||'[]').forEach(x=>{if(x.name&&norm(x.name).indexOf(raw)>=0)out.push({k:'fu',n:x.name,s:(x.unit||'')+(x.phone?' • '+x.phone:'')+' • متابعة'})})}catch(e){}
+ try{[].forEach(x=>{if(x.name&&norm(x.name).indexOf(raw)>=0)out.push({k:'fu',n:x.name,s:(x.unit||'')+(x.phone?' • '+x.phone:'')+' • متابعة'})})}catch(e){}
  return out.slice(0,6)}
 const stC={Available:['متاح','#0f7a4a','#e3f6ec'],Hold:['Hold','#8a5a00','#fff0cc'],Sold:['Sold','#a12a22','#fde4e1']};
 function css(){if(document.getElementById('srCss'))return;const s=document.createElement('style');s.id='srCss';s.textContent=

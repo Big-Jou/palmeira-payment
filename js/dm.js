@@ -40,7 +40,7 @@ function brokerText(s){const day=plan(s),d=desc(day.unit),N=pool().length,ph=rph
  return BT[(day.bt+(day.bv||0))%BT.length](d,N,sig)}
 
 /* ---------- المهام ---------- */
-function fuDue(){try{const a=JSON.parse(localStorage.getItem('pp-fu:'+email())||'[]'),t=today();return a.filter(x=>x.st!=='done'&&x.st!=='no'&&!x.closed&&x.due&&x.due<=t).length}catch(e){return 0}}
+function fuDue(){return 0;/* ميزة متابعة العملاء اتشالت 22/12 */try{const a=JSON.parse(localStorage.getItem('pp-fu:'+email())||'[]'),t=today();return a.filter(x=>x.st!=='done'&&x.st!=='no'&&!x.closed&&x.due&&x.due<=t).length}catch(e){return 0}}
 function missions(s){const day=plan(s),d=day.unit?desc(day.unit):null,n=fuDue();if(!(s.fuMode&&s.fuMode.date===today())){s.fuMode={date:today(),due:n>0};store(s)}
  return[
   {id:'story',ic:'📱',xp:20,title:'ستوري النهارده',sub:d?d.kind+' '+d.area+' م² • '+d.fl+' • عمارة '+d.bld:'اعمل صورة إعلانية لأي وحدة متاحة',cta:d?'افتح الستوري جاهز':'اختار وحدة',unit:day.unit,t:day.t},
