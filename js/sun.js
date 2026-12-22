@@ -2,7 +2,7 @@
    محاكاة حقيقية لمكان الشمس فوق بالميرا (العلمين الجديدة 30.83°N, 28.95°E) بالساعة والموسم،
    والماستر بلان الحقيقي متلفّ على الشمال الحقيقي، وضل العمارة بيتحرك، وواجهة الشقة بتنوّر لما الشمس تخبط فيها.
    الاتجاهات من الماستر بلان + صورة جوجل ماب: «فوق» الماستر بلان = اتجاه 210° (جنوب جنوب غرب) تقريبًا.
-   حاليًا للأونر بس. */
+   متاحة لكل الفريق – ظبط الاتجاه وحفظ الواجهات للأونر بس. */
 (function(){
 const LAT=30.83,LON=28.95,MAPROT=210,H_M=28;/* ارتفاع العمارة التقريبي بالمتر (أرضي + 8) */
 /* مكان العمارة على الماستر بلان (% من الصورة 1600×969) ولفّتها على الصورة بالدرجات (موجب = مع عقارب الساعة) */
@@ -116,7 +116,7 @@ function hit(ev){const cv=S.cv,r=cv.getBoundingClientRect(),W=r.width,c=W/2,px=e
  const ang=rad(bRot(S.b)+MAPROT),lx=px*Math.cos(-ang)-py*Math.sin(-ang),ly=px*Math.sin(-ang)+py*Math.cos(-ang);const f=Math.abs(lx)>Math.abs(ly)?(lx>0?'r':'l'):(ly>0?'d':'u');setFace(f,false);try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
 let loop=0;function anim(){if(!document.getElementById('sunOv')){loop=0;return}if(S.play){S.min+=3;if(S.min>1230)S.min=270;const r=document.getElementById('sunT');if(r)r.value=S.min;clk()}draw();loop=requestAnimationFrame(anim)}
 function clk(){const b=document.getElementById('sunClk');if(b)b.textContent=hm(S.min);if(S.face&&S.play){const s=document.querySelector('#sunInfo .bar s');if(s)s.style.left=((S.min-240)/1020*100).toFixed(2)+'%'}}
-window.sunOpen=function(){if(!(typeof isOwner==='function'&&isOwner()))return;let I=null;try{I=unitInfo()}catch(e){}if(!I||!I.u){say&&say('اختار الوحدة الأول');return}
+window.sunOpen=function(){let I=null;try{I=unitInfo()}catch(e){}if(!I||!I.u){say&&say('اختار الوحدة الأول');return}
  const u=I.u,b=String(u.code).split('-').slice(0,2).join('-');if(!BLD[b]){say&&say('العمارة دي لسه مش متحددة على الماستر بلان');return}
  css();S.u=u;S.b=b;S.D=today();S.min=Math.max(420,Math.min(1080,new Date(Date.now()+tzOff(S.D.y,S.D.m,S.D.d)*36e5).getUTCHours()*60));S.face=faces()[modelKey(u)]||null;S.play=0;
  if(!S.img){S.img=new Image();S.img.onload=()=>draw();S.img.src='media/masterplan.jpg'}
