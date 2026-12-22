@@ -359,11 +359,15 @@ const LSg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSs=(k,v
 function hi(v){const h=document.querySelector('.hero .hello');if(h&&v)h.textContent='أهلًا '+String(v).split(' ')[0]+' 👋'}
 /* PMB:vo – 🎙️ رسالة صوتية من المستشار: بتشتغل أول ما العميل يدخل (بعد ما يكتب اسمه) */
 let VOA=null,VOW=0;
-async function voGet(){const v=D.vo;if(!v)return null;let b64='';
- if(v.b)b64=v.b;else if(D._srv&&v.n>0&&v.n<12){const rs=await Promise.all(Array.from({length:v.n},(_,k)=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'linkGet',id:D.id+'v'+k,pv:1})}).then(x=>x.json()).catch(()=>null)));
-  if(rs.some(r=>!r||!r.ok||!r.data))return null;b64=rs.map(r=>r.data).join('')}
+async function voGet(){const v=D.vo||{};let b64='';const G=id=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'linkGet',id,pv:1})}).then(x=>x.json()).catch(()=>null);
+ if(v.b)b64=v.b;
+ else if(D._srv&&v.n>0&&v.n<12){const rs=await Promise.all(Array.from({length:v.n},(_,k)=>G(D.id+'v'+k)));if(rs.some(r=>!r||!r.ok||!r.data))return null;b64=rs.map(r=>r.data).join('')}
+ else if(D._srv){const r0=await G(D.id+'v0');const m=r0&&r0.ok&&typeof r0.data==='string'&&r0.data.match(/^PV1\|([^|]*)\|(\d+)\|(\d+)\|/);if(!m)return null;
+  const n=Math.min(11,+m[3]||1);v.m=m[1];v.s=+m[2];D.vo=v;let parts=[r0.data.slice(m[0].length)];
+  if(n>1){const rs=await Promise.all(Array.from({length:n-1},(_,k)=>G(D.id+'v'+(k+1))));if(rs.some(r=>!r||!r.ok||!r.data))return null;parts=parts.concat(rs.map(r=>r.data))}b64=parts.join('')}
  if(!b64)return null;return URL.createObjectURL(new Blob([b64d(b64)],{type:v.m||'audio/webm'}))}
-function voInit(){if(!D.vo)return;const R=D.r||{},rep=String(R.n||'').trim().split(' ')[0]||'المستشار',ini=(rep[0]||'م');
+function voInit(){if(!D.vo&&!D._srv)return;VOW=voGet().then(u=>{if(u)voCard(u);return u}).catch(()=>null)}
+function voCard(u){const R=D.r||{},rep=String(R.n||'').trim().split(' ')[0]||'المستشار',ini=(rep[0]||'م');
  const st=document.createElement('style');st.textContent='#voC{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:140;max-width:520px;margin:0 auto;background:linear-gradient(135deg,#0f5c52,#0a4038);color:#fff;border-radius:22px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .55s cubic-bezier(.2,1.3,.4,1);direction:rtl;font-family:Cairo,Tahoma,sans-serif}'+
  '#voC.on{transform:none}#voC .av{position:relative;flex:0 0 50px;height:50px;border-radius:50%;background:#d9bd80;color:#2a1a00;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:21px}'+
  '#voC .av:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(217,189,128,.7);opacity:0}#voC.pl .av:after{animation:voR 1.2s ease-out infinite}@keyframes voR{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.35);opacity:0}}'+
@@ -372,16 +376,16 @@ function voInit(){if(!D.vo)return;const R=D.r||{},rep=String(R.n||'').trim().spl
  '#voC .pb{flex:0 0 52px;height:52px;border-radius:50%;border:0;background:#fff;color:#0f5c52;font-size:21px;cursor:pointer;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}#voC .xx{position:absolute;top:-10px;left:-6px;width:28px;height:28px;border-radius:50%;border:0;background:#fff;color:#333;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}';
  document.head.appendChild(st);
  const c=document.createElement('div');c.id='voC';c.setAttribute('role','region');c.setAttribute('aria-label','رسالة صوتية');
- c.innerHTML='<button type="button" class="xx" aria-label="اقفل">✕</button><div class="av">'+E(ini)+'</div><div class="tx"><b>🎙️ رسالة صوتية من '+E(rep)+'</b><small id="voT">'+(+D.vo.s||'')+' ثانية • اسمعها</small><div class="wv">'+Array.from({length:26},()=>'<i></i>').join('')+'</div></div><button type="button" class="pb" aria-label="تشغيل">▶</button>';
+ c.innerHTML='<button type="button" class="xx" aria-label="اقفل">✕</button><div class="av">'+E(ini)+'</div><div class="tx"><b>🎙️ رسالة صوتية من '+E(rep)+'</b><small id="voT">'+(+(D.vo||{}).s||'')+' ثانية • اسمعها</small><div class="wv">'+Array.from({length:26},()=>'<i></i>').join('')+'</div></div><button type="button" class="pb" aria-label="تشغيل">▶</button>';
  document.body.appendChild(c);const bars=[...c.querySelectorAll('.wv i')],seed=bars.map((_,i)=>.25+.75*Math.abs(Math.sin(i*1.7)*Math.cos(i*.6)));bars.forEach((b,i)=>b.style.height=(seed[i]*100)+'%');
  c.querySelector('.xx').onclick=()=>{try{VOA&&VOA.pause()}catch(e){}c.classList.remove('on');setTimeout(()=>c.remove(),600)};
  c.querySelector('.pb').onclick=()=>voPlay(0);
- VOW=voGet().then(u=>{if(!u){c.remove();return null}VOA=new Audio(u);VOA.preload='auto';
-  VOA.ontimeupdate=()=>{const p=VOA.duration&&isFinite(VOA.duration)?VOA.currentTime/VOA.duration:VOA.currentTime/(+D.vo.s||20);bars.forEach((b,i)=>b.classList.toggle('d',i/bars.length<=p));const t=document.getElementById('voT');if(t)t.textContent=Math.max(0,Math.round((+D.vo.s||0)-VOA.currentTime))+' ثانية'};
+ (u=>{VOA=new Audio(u);VOA.preload='auto';
+  VOA.ontimeupdate=()=>{const p=VOA.duration&&isFinite(VOA.duration)?VOA.currentTime/VOA.duration:VOA.currentTime/(+(D.vo||{}).s||20);bars.forEach((b,i)=>b.classList.toggle('d',i/bars.length<=p));const t=document.getElementById('voT');if(t)t.textContent=Math.max(0,Math.round((+(D.vo||{}).s||0)-VOA.currentTime))+' ثانية'};
   VOA.onplay=()=>{c.classList.add('pl');c.querySelector('.pb').textContent='⏸';(function an(){if(!VOA||VOA.paused)return;bars.forEach((b,i)=>{if(!b.classList.contains('d'))return;b.style.height=Math.round((.3+.7*Math.random())*seed[i]*100)+'%'});setTimeout(an,110)})()};
   VOA.onpause=VOA.onended=()=>{c.classList.remove('pl');c.querySelector('.pb').textContent='▶';bars.forEach((b,i)=>b.style.height=(seed[i]*100)+'%')};
-  setTimeout(()=>c.classList.add('on'),document.getElementById('whoG')?50:900);return u}).catch(()=>{c.remove();return null})}
-function voPlay(auto){if(!D||!D.vo)return;const go=()=>{if(!VOA)return;if(!auto&&!VOA.paused){VOA.pause();return}const c=document.getElementById('voC');if(c)c.classList.add('on');VOA.play().catch(()=>{})};
+  setTimeout(()=>{c.classList.add('on');if(VOQ)voPlay(1)},document.getElementById('whoG')?50:900)})(u)}
+let VOQ=0;function voPlay(auto){if(!D)return;if(!VOA){VOQ=1;return}const go=()=>{if(!VOA)return;if(!auto&&!VOA.paused){VOA.pause();return}const c=document.getElementById('voC');if(c)c.classList.add('on');VOA.play().catch(()=>{})};
  if(VOA)go();else if(VOW)VOW.then(go)}
 function gate(){const saved=(LSg('pp-who')||'').trim();
  const g=document.createElement('div');g.id='whoG';
