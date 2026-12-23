@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>نسخ صور البوست</title>
+<style>body{font-family:system-ui;background:#0b1f3a;color:#fff;padding:20px}button{font-size:22px;margin:6px;padding:14px 22px;border-radius:12px;border:0;background:#dcc48f;cursor:pointer}#s{margin-top:16px;font-size:18px}</style>
+</head><body>
+<h2>انسخ الصورة</h2>
+<div id="b"></div><div id="s">-</div>
+<script>
+const b=document.getElementById('b'),s=document.getElementById('s');
+const list=(new URLSearchParams(location.search).get('set')||'post-2').split(',');
+const n=+(new URLSearchParams(location.search).get('n')||6);
+for(let i=1;i<=n;i++){const x=document.createElement('button');x.id='c'+i;x.textContent=i;x.onclick=()=>copy(i);b.appendChild(x)}
+async function png(i){const im=new Image();im.src=list[0]+'-'+i+'.jpg';await im.decode();const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);return await new Promise(r=>c.toBlob(r,'image/png'))}
+async function copy(i){try{await navigator.clipboard.write([new ClipboardItem({'image/png':png(i)})]);s.textContent='copied '+i}catch(e){s.textContent='ERR '+e.message}}
+</script></body></html>
