@@ -362,8 +362,11 @@ let VOA=null,VOW=0;
 async function voGet(){const v=D.vo||{};let b64='';const G=id=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'linkGet',id,pv:1})}).then(x=>x.json()).catch(()=>null);
  if(v.b)b64=v.b;
  else if(D._srv&&v.n>0&&v.n<12){const rs=await Promise.all(Array.from({length:v.n},(_,k)=>G(D.id+'v'+k)));if(rs.some(r=>!r||!r.ok||!r.data))return null;b64=rs.map(r=>r.data).join('')}
- else if(D._srv){const r0=await G(D.id+'v0');const m=r0&&r0.ok&&typeof r0.data==='string'&&r0.data.match(/^PV1\|([^|]*)\|(\d+)\|(\d+)\|/);if(!m)return null;
-  const n=Math.min(11,+m[3]||1);v.m=m[1];v.s=+m[2];D.vo=v;let parts=[r0.data.slice(m[0].length)];
+ else if(D._srv){const r0=await G(D.id+'v0');const t=r0&&r0.ok&&typeof r0.data==='string'?r0.data:'';let m,n=0,cut=0;const MT={m4:'audio/mp4',og:'audio/ogg',wb:'audio/webm'};
+  if((m=t.match(/^PV2(m4|og|wb)(\d\d)(\d\d)/))){v.m=MT[m[1]];v.s=+m[2];n=+m[3];cut=9}
+  else if((m=t.match(/^PV1\|([^|]*)\|(\d+)\|(\d+)\|/))){v.m=m[1];v.s=+m[2];n=+m[3];cut=m[0].length}
+  else if((m=t.match(/^PV1audio(mp4|webm|ogg)(\d+)/))){v.m='audio/'+m[1];const d=m[2];n=+d.slice(-1);v.s=+d.slice(0,-1);if(d.length>2&&+d.slice(-2)<=11&&+d.slice(0,-2)>=1&&+d.slice(0,-2)<=30&&!(v.s<=30)){n=+d.slice(-2);v.s=+d.slice(0,-2)}cut=m[0].length}/* لينكات اتعملت قبل التصليح */
+  if(!cut)return null;n=Math.max(1,Math.min(11,n));D.vo=v;let parts=[t.slice(cut)];
   if(n>1){const rs=await Promise.all(Array.from({length:n-1},(_,k)=>G(D.id+'v'+(k+1))));if(rs.some(r=>!r||!r.ok||!r.data))return null;parts=parts.concat(rs.map(r=>r.data))}b64=parts.join('')}
  if(!b64)return null;return URL.createObjectURL(new Blob([b64d(b64)],{type:v.m||'audio/webm'}))}
 function voInit(){if(!D.vo&&!D._srv)return;VOW=voGet().then(u=>{if(u)voCard(u);return u}).catch(()=>null)}

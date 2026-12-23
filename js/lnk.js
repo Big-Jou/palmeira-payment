@@ -110,7 +110,8 @@ window.clientLink=async function(){const I=unitInfo();if(!I){alert('اختار �
  /* الرسالة الصوتية بتترفع على نفس رقم اللينك (id+v0..) – فاللينك اللي اتنسخ قبل التسجيل برضه بيوصله الصوت */
  const lock=on=>{o.querySelectorAll('.bt a,.bt button:not(.no)').forEach(x=>x.classList.toggle('dis',!!on||!URL_))};
  const upVoice=async my=>{if(!VO.b64||!SHORT||VO.at===ID)return;const id0=ID,CH=36000,b=VO.b64,n=Math.ceil(b.length/CH);lock(1);ok.textContent='🎙️ بنضيف رسالتك الصوتية على اللينك… استنى ثانية';
-  const ups=[];for(let k=0;k<n;k++)ups.push(apiCall({action:'linkNew',token:SES.token,id:id0+'v'+k,unit:I.u.code,system:'🎙️ صوت '+(k+1)+'/'+n,rep:rn(),email:em(),data:(k?'':'PV1|'+VO.m+'|'+VO.s+'|'+n+'|')+b.slice(k*CH,(k+1)*CH)}).catch(()=>null));
+  /* السيرفر بيشيل أي رمز غير حروف وأرقام و-_ ، فالهيدر ثابت الطول: PV2 + نوع(2) + ثواني(2) + عدد الأجزاء(2) */const hdr='PV2'+(/mp4|aac|m4a/.test(VO.m)?'m4':/ogg/.test(VO.m)?'og':'wb')+String(Math.min(99,VO.s)).padStart(2,'0')+String(n).padStart(2,'0');
+  const ups=[];for(let k=0;k<n;k++)ups.push(apiCall({action:'linkNew',token:SES.token,id:id0+'v'+k,unit:I.u.code,system:'🎙️ صوت '+(k+1)+'/'+n,rep:rn(),email:em(),data:(k?'':hdr)+b.slice(k*CH,(k+1)*CH)}).catch(()=>null));
   const rr=await Promise.all(ups);if(id0!==ID)return;lock(0);VO.ok=rr.every(x=>x&&x.ok);if(VO.ok)VO.at=id0;
   ok.textContent=VO.ok?'✅ رسالتك الصوتية ('+VO.s+' ث) اتضافت على اللينك – ابعته':'⚠️ الرسالة الصوتية ماترفعتش – جرّب تاني'};
  let SHORT=false;
