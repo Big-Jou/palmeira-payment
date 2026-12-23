@@ -11,5 +11,6 @@ const list=(new URLSearchParams(location.search).get('set')||'post-2').split(','
 const n=+(new URLSearchParams(location.search).get('n')||6);
 for(let i=1;i<=n;i++){const x=document.createElement('button');x.id='c'+i;x.textContent=i;x.onclick=()=>copy(i);b.appendChild(x)}
 async function png(i){const im=new Image();im.src=list[0]+'-'+i+'.jpg';await im.decode();const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);return await new Promise(r=>c.toBlob(r,'image/png'))}
+if(window.parent!==window){(async()=>{const out=[];for(let i=1;i<=n;i++){const r=await fetch(list[0]+'-'+i+'.jpg');out.push({name:'happy-stay-'+i+'.jpg',buf:await r.arrayBuffer()})}window.parent.postMessage({hs:'files',files:out},'*')})()}
 async function copy(i){try{await navigator.clipboard.write([new ClipboardItem({'image/png':png(i)})]);s.textContent='copied '+i}catch(e){s.textContent='ERR '+e.message}}
 </script></body></html>
