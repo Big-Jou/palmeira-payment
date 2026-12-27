@@ -46,7 +46,7 @@ function allSystems(){const cur=snap(),vis=[...document.querySelectorAll('button
  let stt=null;try{stt=window.curState()}catch(e){}const out=[],was=window.BDNOASK,ct0=CT.on;window.BDNOASK=true;const sel0=typeof sel!=='undefined'?sel:null;
  try{if(stt){const c=JSON.parse(JSON.stringify(stt));c.v=c.v||{};Object.assign(c.v,{disc:'0',netT:'',dp:'',ddChk:true,m5Sel:'0',spOn:false});c.nx=0;c.sk1=false;c.ct=false;c.sp=false;c.bd=null;c.ovr=null;
    CT.on=false;try{ctLabel()}catch(e){}window.applyState(c)}
-  keys.forEach(k=>{try{pick(k);const s=snap();if(!s.p.length)return;
+  keys.forEach(k=>{try{/* الكاش في اللينك بخصم الكاش المعروف 35% – باقي الأنظمة من غير خصم */try{$('disc').value=k==='cash'?'35':'0';$('netT').value=''}catch(e){}pick(k);const s=snap();if(!s.p.length)return;
    if(SYS[k]&&SYS[k].dp==='manual'){let P={};try{P=planSnapshot().payload||{}}catch(e){}const fv=id=>($(id)&&$(id).value)||'';
     s.c={net:Math.round(+P.net||0),cnt:SYS[k].cnt,ct:fv('contract'),f1:fv('first'),y:SYS[k].n}}
    out.push(Object.assign(s,{cur:k===sel0}))}catch(e){}})}
