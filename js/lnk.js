@@ -17,6 +17,7 @@ const st=document.createElement('style');st.textContent=`
 #lkOv input{width:100%;box-sizing:border-box;height:44px;border:1px solid #d9d2c0;border-radius:12px;padding:0 12px;font:inherit;font-size:15px;direction:ltr;text-align:right;background:#fbf9f4;color:#14302b}
 #lkOv .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f1ece0;border-radius:13px;padding:4px}
 #lkOv .seg button{height:40px;border:0;border-radius:10px;background:transparent;font:inherit;font-weight:800;font-size:13.5px;color:#56655f;cursor:pointer}
+#lkOv .shw{display:grid;grid-template-columns:1fr 1fr;gap:6px}#lkOv .shw label{margin:0;display:flex;align-items:center;gap:8px;justify-content:center;height:44px;border-radius:12px;background:#f1ece0;cursor:pointer;font-size:14px;font-weight:800;color:#56655f}#lkOv .shw label:has(input:checked){background:#e3f1ec;color:#0f5c52;box-shadow:inset 0 0 0 1.5px #0f5c52}#lkOv .shw input{width:18px;height:18px;accent-color:#0f5c52;margin:0}
 #lkOv .seg button.on{background:#fff;color:#0f5c52;box-shadow:0 2px 8px -3px rgba(0,0,0,.25)}
 #lkOv .lk{direction:ltr;font-size:12px;color:#0f5c52;background:#f2f7f5;border:1px dashed #9cc4ba;border-radius:12px;padding:8px 10px;word-break:break-all;max-height:44px;overflow:hidden;margin-top:12px}
 #lkOv .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
@@ -57,7 +58,7 @@ async function payload(scope,id){const I=unitInfo();if(!I)return null;const u=I.
  let d='';try{const b=drawBase(u);if(typeof b==='string'&&(/^media\//.test(b)||/^https:\/\/drive\.google\.com\/thumbnail/.test(b)))d=b}catch(e){}
  let t='';try{t=typeAr(u)}catch(e){}const fl=parseInt(q[2],10),g=(+u.ga||0)+(+u.ra||0);
  const S=scope==='all'?allSystems():[snap()],ci=Math.max(0,S.findIndex(x=>x.cur));
- return {v:2,id,c:u.code,n:($('name')&&$('name').value.trim())||'',t,a:String(u.ua||''),b:'عمارة '+q[0]+'-'+q[1],f:isFinite(fl)?(fl===0?'الأرضي':'الدور '+fl):'',g:g>0?g+' م²':'',d,s:S.map(x=>x.c?{nm:x.nm,k:x.k,p:x.p,c:x.c}:{nm:x.nm,k:x.k,p:x.p}),si:ci,r:(typeof repPub==='function'?repPub(rn(),LS(phK())||''):{n:rn(),p:LS(phK())||''}),ref:(S[ci]||S[0]).ref,dt:new Date().toLocaleDateString('en-GB')}}
+ return {v:2,id,c:u.code,n:($('name')&&$('name').value.trim())||'',t,a:String(u.ua||''),b:'عمارة '+q[0]+'-'+q[1],f:isFinite(fl)?(fl===0?'الأرضي':'الدور '+fl):'',g:g>0?g+' م²':'',d,s:S.map(x=>x.c?{nm:x.nm,k:x.k,p:x.p,c:x.c}:{nm:x.nm,k:x.k,p:x.p}),si:ci,r:(()=>{const R=typeof repPub==='function'?repPub(rn(),LS(phK())||''):{n:rn(),p:LS(phK())||''};return {n:LS('pp-lk-shn')==='0'?'':R.n,p:LS('pp-lk-shp')==='0'?'':R.p}})(),ref:(S[ci]||S[0]).ref,dt:new Date().toLocaleDateString('en-GB')}}
 const newId=()=>{const a=new Uint8Array(9);crypto.getRandomValues(a);return b64u(a)};
 /* بيسجّل اللينك على السيرفر ويحفظ أرقامه هناك (من غير اسم العميل) – فاللينك بيبقى قصير. لو السيرفر مش جاهز بيرجع اللينك الطويل */
 async function reg(id,unit,system,data){try{if(!apiUrl()||!sesOk())return false;const L=JSON.parse(LS('pp-lk-mine')||'[]');L.push({id,unit,t:Date.now()});LS('pp-lk-mine',JSON.stringify(L.slice(-200)));
@@ -92,7 +93,7 @@ window.clientLink=async function(){const I=unitInfo();if(!I){alert('اختار �
  const ph=LS(phK())||'';let scope=LS('pp-lk-scope')||'one';
  o.innerHTML='<div class="bx" role="dialog" aria-modal="true"><h3>🔗 لينك البيمنت للعميل</h3><p>العميل بيفتحه من أي موبايل: خطة السداد، رسمة الوحدة، صور المشروع، وزرار يكلّمك. وأول ما يفتحه هيجيلك إشعار 🔔</p>'+
   '<label>العميل يشوف إيه؟</label><div class="seg"><button type="button" data-s="one">النظام ده بس</button><button type="button" data-s="all">كل الأنظمة</button></div>'+
-  '<label>رقمك (علشان العميل يكلّمك من اللينك)</label><input id="lkPh" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" value="'+String(ph).replace(/"/g,'')+'">'+(typeof ownIdentBox==='function'?ownIdentBox():'')+
+  '<label>بياناتك اللي تظهر للعميل</label><div class="shw"><label><input type="checkbox" id="lkShN"'+(LS('pp-lk-shn')==='0'?'':' checked')+'><span>👤 اسمي</span></label><label><input type="checkbox" id="lkShP"'+(LS('pp-lk-shp')==='0'?'':' checked')+'><span>📞 رقمي</span></label></div>'+'<label id="lkPhL">رقمك (علشان العميل يكلّمك من اللينك)</label><input id="lkPh" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" value="'+String(ph).replace(/"/g,'')+'">'+(typeof ownIdentBox==='function'?ownIdentBox():'')+
   '<label>🎙️ رسالة صوتية للعميل (اختياري)</label><div class="vo" id="lkVo"></div>'+'<div class="lk" id="lkUrl">⏳ بيتعمل…</div><div class="ok" id="lkOk"></div>'+
   '<div class="bt"><a class="wa dis" id="lkWa" target="_blank" rel="noopener">💬 ابعته للعميل واتساب</a><button type="button" class="cp dis" id="lkCp">📋 انسخ اللينك</button><a class="pv dis" id="lkPv" target="_blank" rel="noopener">👁️ شوفه زي العميل</a>'+(navigator.share?'<button type="button" class="sh dis" id="lkSh">📤 مشاركة</button>':'')+'<button type="button" class="no" id="lkNo">قفل</button></div></div>';
  document.body.appendChild(o);const q=s=>o.querySelector(s),ok=q('#lkOk');let URL_='',ID='',SYS='',busy=0;
@@ -117,7 +118,7 @@ window.clientLink=async function(){const I=unitInfo();if(!I){alert('اختار �
  let SHORT=false;
 
  o.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{if(scope===b.dataset.s)return;scope=b.dataset.s;LS('pp-lk-scope',scope);build()});
- q('#lkPh').addEventListener('change',build);{const oi=o.querySelector('[data-oi]');if(oi)oi.addEventListener('change',()=>setTimeout(build,0))}
+ q('#lkPh').addEventListener('change',build);{const shw=()=>{const on=q('#lkShP').checked;q('#lkPh').style.display=q('#lkPhL').style.display=on?'':'none'};shw();q('#lkShN').onchange=()=>{LS('pp-lk-shn',q('#lkShN').checked?'1':'0');build()};q('#lkShP').onchange=()=>{LS('pp-lk-shp',q('#lkShP').checked?'1':'0');shw();build()}}{const oi=o.querySelector('[data-oi]');if(oi)oi.addEventListener('change',()=>setTimeout(build,0))}
  const logIt=how=>{try{sendLog({event:'client_link',clientTime:new Date().toISOString(),unit:I.u.code,system:SYS,client:'',note:how})}catch(e){}};
  q('#lkWa').addEventListener('click',()=>logIt('whatsapp'));
  q('#lkCp').onclick=async()=>{let done=false;try{await navigator.clipboard.writeText(URL_);done=true}catch(e){}if(!done){const t=document.createElement('textarea');t.value=URL_;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,99999);try{done=document.execCommand('copy')}catch(e){}t.remove()}ok.textContent=done?'✅ اللينك اتنسخ':'انسخه من فوق';logIt('copy')};
