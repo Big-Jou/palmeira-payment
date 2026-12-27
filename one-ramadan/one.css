@@ -1,0 +1,8 @@
+/* هوية وان: زيبرا وأسود وأحمر */
+@font-face{font-family:Lalezar;src:url(fonts/alexandria-arabic-800-normal.woff2);unicode-range:U+600-6FF,U+750-77F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;font-display:swap}
+@font-face{font-family:Lalezar;src:url(fonts/alexandria-latin-800-normal.woff2);unicode-range:U+0-FF,U+2013-2014;font-display:swap}
+:root{--night:#161616;--night2:#2C2C2C;--red:#D40000;--sun:#E60000;--teal:#161616;--paper:#EDEDED;--ink:#161616;--mute:#5E5E5E;--line:#D2D2D2;--soft:#D4D4D4}
+#top{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}#top img{height:38px}#top a.tl{border-color:var(--ink)}
+#demo{color:#fff}h1{font-size:25px}h2{font-size:19px}h3{font-size:16px}.tent h1{font-size:clamp(27px,7.6vw,44px)}
+.cd b{font-size:27px}.sc{font-size:21px}.m .k{font-size:16px}.sb .sc{font-size:44px}.lead .v{font-size:46px;color:#fff}.lead b{font-size:19px}.pl .v,.st b{font-size:21px}.fc h1{font-size:23px}.fc .st b{color:#fff}.champ p{color:var(--soft)}
+.pp em{color:#fff}.pp i{font-size:12px}.pp em{font-size:10px}.pw{font-size:31px}.bm b{font-size:16px}#by b{font-size:18px}.stp b{font-size:32px}

@@ -1,4 +1,5 @@
 (function(){
+const B=window.BRAND,K0=B.id==='ma'?'':B.id+'_';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const {GR,GN,FORM,isGoal,slotText}=Core;
@@ -20,7 +21,7 @@ const day=(d,o)=>d?new Intl.DateTimeFormat('ar-EG-u-nu-latn',o||{weekday:'long',
 const toast=t=>{const x=$('#toast');x.textContent=t;x.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>x.classList.remove('on'),3200)};
 const T=i=>C.T[i],P=i=>C.P[i],pn=i=>P(i)?P(i).name:'لاعب غير محدد';
 const label=m=>m.group?`المجموعة ${GN[m.group]}، الجولة ${m.round}`:m.stage;
-const ss={get:k=>{try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ss={get:k=>{try{return JSON.parse(sessionStorage.getItem(K0+k))}catch(e){return null}},set:(k,v)=>{try{v==null?sessionStorage.removeItem(K0+k):sessionStorage.setItem(K0+k,JSON.stringify(v))}catch(e){}}};
 /* بيانات */
 async function api(b){
   if(DEMO)return demoApi(b);
@@ -42,15 +43,15 @@ async function demoApi(b){
 function use(d){D=d;D.players.sort((a,b)=>(a.ord||9)-(b.ord||9));C=Core.compute(D)}
 async function load(force){
   if(DEMO){if(!D)use(makeDemo());else use(D);return true}
-  let t;try{const r=await fetch(window.API+(force?'?t='+Date.now():''));t=await r.text();const j=JSON.parse(t);if(!j.ok)throw 0;if(t===raw)return false;raw=t;use(j);try{localStorage.setItem('ramadan1',t)}catch(e){}return true}
-  catch(e){if(D)return false;try{const s=localStorage.getItem('ramadan1');if(s){use(JSON.parse(s));toast('مفيش اتصال. دي آخر بيانات محفوظة عندك.');return true}}catch(x){}throw e}
+  let t;try{const r=await fetch(window.API+(force?'?t='+Date.now():''));t=await r.text();const j=JSON.parse(t);if(!j.ok)throw 0;if(t===raw)return false;raw=t;use(j);try{localStorage.setItem(K0+'ramadan1',t)}catch(e){}return true}
+  catch(e){if(D)return false;try{const s=localStorage.getItem(K0+'ramadan1');if(s){use(JSON.parse(s));toast('مفيش اتصال. دي آخر بيانات محفوظة عندك.');return true}}catch(x){}throw e}
 }
 /* قطع مشتركة */
 function side(m,k){const t=T(k==='h'?m.ht:m.at);return`<div class="t ${k==='a'?'b':''}">${bdg(t)}${t?`<span>${E(t.name)}</span>`:`<span class="tbd">${slotText(m[k])}</span>`}</div>`}
 function mrow(m,sd){const pl=m.hs!=null&&m.status!=='soon';return`<a class="m" href="#/match/${m.id}">${side(m,'h')}<div class="c">${pl?`<div class="sc">${m.hs} - ${m.as}</div>`:`<div class="k">${tm12(m.time)||'قريبًا'}</div>`}${m.status==='live'?'<span class="live">مباشر</span>':''}${m.hp!=null&&m.ap!=null?`<small>ترجيح ${m.hp} - ${m.ap}</small>`:''}<small>${sd&&m.date?day(m.date,{day:'numeric',month:'long'})+'<br>':''}${m.group?'مجموعة '+GN[m.group]:E(m.stage)}</small></div>${side(m,'a')}</a>`}
 const mlist=(a,sd)=>`<div class="ml">${a.map(m=>mrow(m,sd)).join('')}</div>`;
 const head=(h,p)=>`<div class="band" style="background-image:url(&quot;${Cards.url}&quot;)"></div><div class="head" style="padding-top:0"><h1>${h}</h1>${p?`<p>${p}</p>`:''}</div>`;
-const val=`<svg class="val" viewBox="0 0 390 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#F2B632" d="M0 0H390V4H0z"/>${Array.from({length:13},(_,i)=>`<path fill="${['#B3262E','#1B7F79','#fff'][i%3]}" d="M${i*30} 4L${i*30+15} 26L${i*30+30} 4z"/>`).join('')}</svg>`;
+const val=`<svg class="val" viewBox="0 0 390 26" preserveAspectRatio="none" aria-hidden="true"><path fill="${B.sun||'#F2B632'}" d="M0 0H390V4H0z"/>${Array.from({length:13},(_,i)=>`<path fill="${(B.flags||['#B3262E','#1B7F79','#fff'])[i%3]}" d="M${i*30} 4L${i*30+15} 26L${i*30+30} 4z"/>`).join('')}</svg>`;
 const empty=t=>`<div class="empty">${t}</div>`;
 function top3(key,n){return Object.values(C.S).filter(s=>s[key]>0).sort((a,b)=>b[key]-a[key]||(key==='g'?a.pen-b.pen||b.a-a.a:b.g-a.g)||a.id.localeCompare(b.id)).slice(0,n||999)}
 function leaders(list,key,unit,none){if(!list.length)return empty(none);const f=list[0],p=P(f.id);
@@ -138,7 +139,7 @@ let dr=null;
 V.draw=()=>{if(!adm)return V.admin();if(!dr)dr={left:D.teams.map(t=>t.id),map:{},last:null};const n=Object.keys(dr.map).length,tot=D.teams.length;const by={};Object.keys(dr.map).forEach(t=>by[dr.map[t]]=t);
 return head('قرعة المجموعات',tot<20?`مسجل ${tot} من 20 فريق. الأفضل تستنى العدد يكمل.`:'20 فريق على 5 مجموعات')+`<div class="drw">${dr.last?`<div class="pop">${bdg(T(dr.last),'xl').replace('class="bdg','style="margin:auto" class="bdg')}</div><h2>${E(T(dr.last).name)}</h2><p>المجموعة ${GN[dr.map[dr.last][0]]}</p>`:`<h2>جاهزين للسحب</h2><p>كل ضغطة بتسحب فريق عشوائي</p>`}</div><div class="row">${n<tot?`<button class="btn" data-a="drawOne">اسحب فريق</button><button class="btn s" data-a="drawAll">اسحب الباقي كله</button>`:`<button class="btn" data-a="drawSave">اعتماد القرعة</button>`}<button class="btn s" data-a="drawReset">من الأول</button></div><div class="fe"></div><div class="dg">${GR.map(g=>`<div class="bx"><h3>المجموعة ${GN[g]}</h3><ul>${[1,2,3,4].map(i=>`<li>${by[g+i]?E(T(by[g+i]).name):''}</li>`).join('')}</ul></div>`).join('')}</div>`};
 /* التسجيل */
-const RK='ramadanReg';
+const RK=K0+'ramadanReg';
 function newReg(){let s;try{s=JSON.parse(localStorage.getItem(RK))}catch(e){}return s||{name:'',en:'',code:'',company:'',manager:'',phone:'',wa:'',email:'',c1:'#B3262E',c2:'#FFFFFF',cap:0,players:Array.from({length:8},(_,i)=>({name:'',shirt:'',num:'',pos:i===0?'حارس':'',phone:'',wa:'',size:'',photo:''}))}}
 const saveReg=()=>{try{localStorage.setItem(RK,JSON.stringify(reg))}catch(e){}};
 V.register=()=>{if(V.register.done){const r=V.register.done;return head('تم تسجيل '+E(r.name))+`<div class="bx"><h3>كلمة سر الفريق</h3><p>احفظها دلوقتي. بيها تغيّر التشكيلة من التطبيق.</p><div class="pw">${E(r.password)}</div><div class="row"><button class="btn" data-a="copyPw">نسخ كلمة السر</button><a class="btn s" href="#/captain">رتّب التشكيلة</a></div></div>`}
@@ -158,7 +159,7 @@ function render(keep){const r=route();if(r.v==='admin'&&r.a[0]==='match'){r.v='a
   if(!V[r.v]||typeof V[r.v]!=='function')r.v='home';if(r.v!=='adminMatch')draftM=null;if(r.q.get('k'))ss.set('regk',r.q.get('k'));
   const open=keep?$$('details[open]').map(d=>d.dataset.k):[],y=scrollY;app.innerHTML=V[r.v](...r.a);
   if(keep){$$('details[data-k]').forEach(d=>{if(open.includes(d.dataset.k))d.open=true});scrollTo(0,y)}
-  $('#top').innerHTML=`<a href="#/" aria-label="الرئيسية"><img src="logo_ma_white.png" alt="المعمرون العرب" width="121" height="32"></a><a class="tl" href="${adm?'#/admin':'#/captain'}">${adm?'الإدارة':cap?'تشكيلتي':'دخول الفرق'}</a>`;
+  $('#top').innerHTML=`<a href="#/" aria-label="الرئيسية"><img src="${B.logo}" alt="${B.alt}"></a><a class="tl" href="${adm?'#/admin':'#/captain'}">${adm?'الإدارة':cap?'تشكيلتي':'دخول الفرق'}</a>`;
   $('#nav').innerHTML=NV.map(n=>`<a href="#/${n[0]==='home'?'':n[0]}" ${(PAR[r.v]||r.v)===n[0]?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${I[n[0]]}</svg>${n[1]}</a>`).join('');
   tick();const s=$('.seg [aria-current]');if(s&&s.scrollIntoView&&!keep)s.scrollIntoView({block:'nearest',inline:'center'});
   const cv=$('#cv');if(cv)inviteCard(cv.dataset.inv).then(c=>{c.setAttribute('role','img');c.setAttribute('aria-label','دعوة رسمية إلى '+pn(cv.dataset.inv));cv.replaceChildren(c)});
@@ -180,7 +181,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
   else if(d.ms){draftM.status=d.ms;render(1)}
   else if(d.st){draftM[d.st]=Math.max(0,draftM[d.st]+ +d.d);render(1)}
   else if(d.rm!=null){const x=draftM.events.splice(+d.rm,1)[0];if(isGoal(x)){const m=C.M[draftM.id],k=x.t===m.ht?'hs':'as';draftM[k]=Math.max(0,draftM[k]-1)}render(1)}
-  else if(d.wa){const p=P(d.wa),x=adm.phones[p.id],u=location.origin+location.pathname+'#/invite/'+p.id;const tx=`السلام عليكم ${p.name}\nيسعد شركة المعمرون العرب دعوتك رسميًا للمشاركة في ${D.settings.name} مع فريق ${T(p.t).name}.\nكارت الدعوة بتاعك:\n${u}`;window.open('https://wa.me/2'+x.wa+'?text='+encodeURIComponent(tx),'_blank','noopener');x.inv='1';api({action:'invited',pw:adm.pw,pid:p.id}).catch(()=>{});render(1)}
+  else if(d.wa){const p=P(d.wa),x=adm.phones[p.id],u=location.origin+location.pathname+'#/invite/'+p.id;const tx=`السلام عليكم ${p.name}\nيسعد ${B.company} دعوتك رسميًا للمشاركة في ${D.settings.name} مع فريق ${T(p.t).name}.\nكارت الدعوة بتاعك:\n${u}`;window.open('https://wa.me/2'+x.wa+'?text='+encodeURIComponent(tx),'_blank','noopener');x.inv='1';api({action:'invited',pw:adm.pw,pid:p.id}).catch(()=>{});render(1)}
   else if(d.a)A[d.a]&&A[d.a](b)});
 const A={
   capOut(){cap=null;L=null;ss.set('cap',null);render()},admOut(){adm=null;dr=null;ss.set('adm',null);location.hash='#/'},
@@ -189,7 +190,7 @@ const A={
   saveM(b){busy(b,async()=>{const d=draftM,m=C.M[d.id],st=d.status;if(st==='done'&&!m.group&&d.hs===d.as&&(d.hp==null||d.ap==null||d.hp===d.ap))throw new Error('الماتش إقصائي وانتهى بالتعادل. اكتب نتيجة ضربات الترجيح.');const tie=!m.group&&d.hs===d.as;
     await api({action:'saveMatch',pw:adm.pw,id:d.id,hs:st==='soon'?'':d.hs,as:st==='soon'?'':d.as,hp:tie&&st!=='soon'?d.hp??'':'',ap:tie&&st!=='soon'?d.ap??'':'',status:st,motm:d.motm,video:d.video,events:st==='soon'?[]:d.events});draftM=null;await refresh();render(1);toast('اتحفظ الماتش')},$('#saveErr'))},
   shareM(b){busy(b,async()=>{const m=C.M[route().a[0]],h=T(m.ht),a=T(m.at),g=t=>m.ev.filter(e=>isGoal(e)&&e.t===t).map(e=>(P(e.p)?P(e.p).shirt||P(e.p).name:'هدف')+(e.type==='og'?' (عكسي)':'')+(e.min?' '+e.min+"'":''));const c=await Cards.result({...m,label:label(m)},h,a,D.settings,[g(h.id),g(a.id)]);await Cards.share(c,'match-'+m.id,`${h.name} ${m.hs} - ${m.as} ${a.name}`)})},
-  shareI(b){busy(b,async()=>Cards.share(await inviteCard(b.dataset.id),'invite-'+b.dataset.id,'دعوة رسمية من شركة المعمرون العرب'))},
+  shareI(b){busy(b,async()=>Cards.share(await inviteCard(b.dataset.id),'invite-'+b.dataset.id,'دعوة رسمية من '+B.company))},
   regLink(){const u=location.origin+location.pathname+(DEMO&&window.API?'?demo':'')+'#/register?k='+encodeURIComponent(adm.regKey);navigator.clipboard.writeText(u).then(()=>toast('اتنسخ لينك التسجيل'),()=>prompt('انسخ لينك التسجيل',u))},
   copyPw(){navigator.clipboard.writeText(V.register.done.password).then(()=>toast('اتنسخت كلمة السر'),()=>toast('حدد كلمة السر وانسخها'))},
   drawOne(){one();render(1)},drawAll(){while(dr.left.length)one();render(1)},drawReset(){dr=null;render(1)},
