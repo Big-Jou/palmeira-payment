@@ -519,6 +519,7 @@ body.m-winter{--mdEmo:"☕"}body.m-isra{--mdEmo:"✨"}body.m-ramadan{--mdEmo:"�
 <div id="nxBox" class="nxbox"><div class="nxl"><b>➕➖ تعديل عدد الكوارترات</b><span>زوّد أو نقّص لغاية 12 كوارتر على النظام – والباقي بيتوزع على الأقساط بالتساوي</span></div><div class="nxc"><button type="button" class="nxb" id="nxM" aria-label="نقص كوارتر">−</button><select id="nxSel"></select><button type="button" class="nxb" id="nxP" aria-label="زود كوارتر">+</button><button type="button" class="nxr" id="nxR">رجوع للنظام</button></div></div>
 <div id="nxNote" class="hint" style="display:none"></div>
 <label id="m5W" class="sk1W m5W" hidden><span><b>⏱️ دفعة الـ 5% اللي بعد 6 شهور</b> – لو العميل عاوز يأخرها: <select id="m5Sel"><option value="0">بعد 6 شهور (عادي)</option><option value="1">بعد 9 شهور</option><option value="2">بعد سنة</option></select><br><small>مكانها بيبقى كوارتر عادي، وعدد الأقساط والإجمالي زي ما هم</small></span></label>
+<label id="haSpW" class="sk1W" hidden><input type="checkbox" id="haSp" onchange="window.HSPL=this.checked;render()"> <span><b>✂️ قسّم دفعة السنة ودفعة الاستلام</b> – كل دفعة تتقسم نصين: دفعة السنة بعد سنة وشهر وسنة وشهرين، ودفعة الاستلام بعد سنتين و10 شهور وسنتين و11 شهر</span></label>
 <label id="sk1W" class="sk1W" style="display:none"><input type="checkbox" id="sk1"> <span><b>⏭️ شيل أول كوارتر</b> – العميل مش هيدفعه وبيبدأ يدفع بعد 6 شهور، ومبلغه بيتوزع على باقي الأقساط (أو الدفعات السنوية لو الأقساط ثابتة)</span></label>
 </section>
 
@@ -604,7 +605,7 @@ body.m-winter{--mdEmo:"☕"}body.m-isra{--mdEmo:"✨"}body.m-ramadan{--mdEmo:"�
 </div>
 
 <script src="data/logos.72a66f2b.js"></script>
-<script src="js/core.js?h=2c3c2034"></script>
+<script src="js/core.js?h=dcb0d58a"></script>
 <script>
 const OFFER_URL='media/offer.5aebd409.html';
 function planBlob(u){const base=drawBase(u);if(!base)return Promise.reject(new Error('nodraw'));
@@ -1590,7 +1591,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <div id="verBan" data-noi18n role="status" aria-live="polite"><div class="vbIc"><img src="media/icon-192.png" alt=""><i></i></div><div class="vbTx"><small>PALMEIRA · NEW VERSION</small><b>نسخة جديدة جاهزة ✨</b><span>فيه إضافات وتحسينات جديدة مستنياك.</span></div><button type="button" class="vbGo">تحديث الآن</button><button type="button" class="vbX" aria-label="بعدين" title="فكرني بعدين">✕</button></div>
 <script>(function(){function vName(v){var m=String(v||"").match(/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})/);return m?"نسخة "+(+m[3])+"/"+(+m[2])+" – "+m[4]+":"+m[5]:String(v||"")}
-var V="20261228-194049";window.PP_VER=V;window.ppVerName=function(){return vName(V)};
+var V="20261228-194347";window.PP_VER=V;window.ppVerName=function(){return vName(V)};
 function paintV(){[].forEach.call(document.querySelectorAll(".vName"),function(e){e.textContent=vName(V)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paintV);else paintV();setTimeout(paintV,1500);
 /* زرار «تحديث»: بيمسح النسخة المحفوظة على الجهاز ويجيب آخر نسخة من الموقع على طول */
 window.ppUpdate=function(btn){if(btn){btn.disabled=true;btn.innerHTML="⏳ جاري التحديث…"}
