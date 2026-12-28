@@ -66,9 +66,9 @@ const SYS={
 };
 /* ===== بالك ديل جمعية الإسكان – عمارة 41 (هولد كلها للجمعية). مفتوح للأونر والحسابات (donia, mv) ورانيا بس ===== */
 const HA_EMAILS=['donia','mv','raniaa'],haAllowed=()=>{try{return isOwner()||(typeof SES!=='undefined'&&!!SES&&SES.vf===1&&HA_EMAILS.includes(String(SES.email||'').trim().toLowerCase()))}catch(e){return false}},isHA=u=>!!u&&/^A-41-/i.test(u.code)&&u.st==='Hold',haOn=()=>{try{if(typeof AU!=='undefined'&&AU.on)return false;if(window.A41N&&!window.HAM)return false;/* زرار «بالك ديل جمعية» اتقفل على وحدة في عمارة 41 = عميل عادي */const c=(document.getElementById('code')||{}).value||'';return haAllowed()&&(window.HAM||isHA(BY[c.trim().toUpperCase()]))}catch(e){return false}},haDK=k=>1-.75*(1-((SYS[k]&&SYS[k].hx)||0));
-function haCalc(k,net){const S=SYS[k],dp=net*S.dp,p1=net*.05,del=net*S.dl,fo=bdFO(),end=12*S.n,rows=[],rd=[],rl=[];let n=0;
+function haCalc(k,net,dpIn){const S=SYS[k],dp0=net*S.dp,dp=dpIn>0?Math.min(+dpIn,net):dp0,p1=net*.05,del=net*S.dl,fo=bdFO(),end=12*S.n,rows=[],rd=[],rl=[];let n=0;
  for(let r=0;fo+r<=end;r+=3){rows.push(0);rd.push(r);rl.push('');n++}
- const A=(net-dp-p1-del)/Math.max(1,n);for(let i=0;i<rows.length;i++)rows[i]=A;
+ /* مقدم مكتوب يدوي: لو أقل من المعتاد الفرق بيتضاف على أول كوارتر، ولو أكتر الزيادة بتتوزع على الكوارترات */const A=(net-Math.max(dp,dp0)-p1-del)/Math.max(1,n);for(let i=0;i<rows.length;i++)rows[i]=A;if(dp<dp0&&rows.length)rows[0]+=dp0-dp;
  if(window.HSPL){/* اختيار إضافي: دفعة السنة ودفعة الاستلام كل واحدة على دفعتين – بعد شهر وبعد شهرين من ميعادها */rows.push(p1/2,p1/2);rd.push(13-fo,14-fo);rl.push('s1a','s1b');rows.push(del/2,del/2);rd.push(34-fo,35-fo);rl.push('sda','sdb')}else{rows.push(p1);rd.push(12-fo);rl.push('s');rows.push(del);rd.push(33-fo);rl.push('sd')}
  const o=rd.map((d,i)=>i).sort((a,b)=>rd[a]-rd[b]||(rl[a][0]==='s'?1:-1));return{dp,rows:o.map(i=>rows[i]),rd:o.map(i=>rd[i]),rl:o.map(i=>rl[i]),ye:[],yd:[],del:0,rem:net-dp,bd:true,ha:true}}
 function haBlockHTML(u){return`<div class="appr noprint err" style="flex-direction:column;align-items:flex-start;gap:12px"><div style="font-size:19px;font-weight:800">🏘️ الوحدة دي محجوزة لجمعية الإسكان</div><div style="font-weight:700">مش متاحة للبيع – ممنوع تتعمل لها بيمنت</div><div>عمارة 41 كلها هولد لبالك ديل جمعية الإسكان. الوحدة <b><bdi>${u.code}</bdi></b> – اختار وحدة تانية.</div><div class="bar" style="margin:0"><button class="btn" onclick="pickAnother()">حسنًا، هختار وحدة تانية</button><button class="btn gold" onclick="invOpen()">🏢 شوف الوحدات المتاحة</button></div></div>`}
@@ -402,7 +402,7 @@ function calc(k,net,dpIn){net=flr(net);let o=calc0(k,net,dpIn);if(SKIP1&&!NONX&&
 function calc0(k,net,dpIn){
  const S=SYS[k],rows=[];let dp=S.dp==='manual'?Math.min(dpIn,net):(dpIn>0?Math.min(dpIn,net):net*S.dp);
  if(S.cash)return{dp:0,rows:[net],del:0,rem:net};
-  if(S.h8)return haCalc(k,net);
+  if(S.h8)return haCalc(k,net,dpIn);
   if(S.dsplit){const o=calc0(10,net,dpIn),d1=Math.ceil(o.dp/2/100)*100,d2=o.dp-d1;return{dp:d1,rows:[d2].concat(o.rows),rd:[0].concat(o.rows.map((_,i)=>3*i)),rl:['d2'].concat(o.rows.map(()=>'')),del:o.del,rem:net-d1,dsplit:true}}/* 10 سنين – المقدم على دفعتين (أونر بس) */
   if(bdK(k)&&!SYS[k].cash)return bdCalc(k,net);
  if(S.adm){const N=S.cnt+AU.extra,six=net*.05,del=net*.10,ra=(net-dp-six-del)/N;for(let i=0;i<N;i++)rows.push(ra);return{dp,rows,six,del,rem:net-dp}}
@@ -527,7 +527,7 @@ function render0(){
  {const dv=Math.max(0,+$('disc').value||0),bad=bdD()===null&&!discOK(sel,dv),h=$('discHint');h.className='hint'+(bad?' bad':'');h.innerHTML=(AU.on?'الخصومات واقفة حاليًا. أي خصم على الوحدات الإدارية على مسؤوليتك.':'الخصومات واقفة حاليًا: الخصم الوحيد المتاح هو خصم الكاش <b>35%</b>. أي خصم تاني على مسؤوليتك.')+(bad?' الخصم الحالي ('+(+dv.toFixed(2))+'%) مش متاح.':'')+NETT_MSG}
  const I=unitInfo(),disc=bdD()!==null?bdD():Math.max(0,+$('disc').value||0)/100,dpIn=bdK(sel)?0:dpGet();
  ovSync(I);
- $('dpBox').style.display=(sel&&!SYS[sel].cash&&!SYS[sel].h8)?'block':'none';{const mdp=!!(sel&&SYS[sel].dp==='manual'&&!bdK(sel)),dw=$('ddW');if(dw)dw.style.display=(mdp&&!SYS[sel].nodd&&(ddAuth()||haOn()))?'flex':'none';const sw=$('spDdW');if(sw){sw.style.display=(mdp&&ddAuth()&&CT.on&&spAct())?'flex':'none';$('spDdChk').checked=$('ddChk').checked}}$('dpLbl').textContent=(sel&&SYS[sel].dp==='manual')?(ddWant()?'دفعة المقدم (جنيه) – بياخد خصم بنفس نسبتها على المتبقي':'دفعة المقدم (جنيه) – من غير خصم على المتبقي'):'مقدم مخصص (جنيه) – اختياري، سيبه 0 للمقدم المعتاد';
+ $('dpBox').style.display=(sel&&!SYS[sel].cash&&(!SYS[sel].h8||haOn()))?'block':'none';{const mdp=!!(sel&&SYS[sel].dp==='manual'&&!bdK(sel)),dw=$('ddW');if(dw)dw.style.display=(mdp&&!SYS[sel].nodd&&(ddAuth()||haOn()))?'flex':'none';const sw=$('spDdW');if(sw){sw.style.display=(mdp&&ddAuth()&&CT.on&&spAct())?'flex':'none';$('spDdChk').checked=$('ddChk').checked}}$('dpLbl').textContent=(sel&&SYS[sel].dp==='manual')?(ddWant()?'دفعة المقدم (جنيه) – بياخد خصم بنفس نسبتها على المتبقي':'دفعة المقدم (جنيه) – من غير خصم على المتبقي'):((sel&&SYS[sel].h8)?'مقدم مخصص (جنيه) – سيبه 0 للمقدم المعتاد • لو أقل، الفرق بيتضاف على أول كوارتر':'مقدم مخصص (جنيه) – اختياري، سيبه 0 للمقدم المعتاد');
  // chips
  const ch=$('chips');ch.innerHTML='';
  if(I&&I.au){const u=I.u;[`${AUTY[u.type][0]} • ${AUFL[u.fl][0]}`,`المساحة ${I.tArea} م²`,`الإجمالي ${fmt(I.gross)}`,`سعر المتر ${fmt(u.pm)}`].forEach(x=>ch.insertAdjacentHTML('beforeend',`<span class="chip">${x}</span>`));
