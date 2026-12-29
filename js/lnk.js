@@ -43,11 +43,12 @@ function snap(){let S={};try{S=planSnapshot().payload||{}}catch(e){}const sys=St
    (من غير خصم إضافي، كوارترات زيادة، شيل كوارتر، تأجيل الـ5%، اسبشيل أو بيمنت عقد) – وبعدين نرجّع البيمنت زي ما كانت بالظبط */
 const OFFICIAL=['cash','3','5','8','10','adm'];
 function allSystems(){const cur=snap(),vis=[...document.querySelectorAll('button.card[onclick^="pick("]')].map(b=>(b.getAttribute('onclick').match(/pick\('([^']+)'\)/)||[])[1]).filter(Boolean);
- const bdNow=typeof bdOn==='function'&&bdOn(),keys=bdNow?vis.filter(k=>OFFICIAL.includes(k)||bdK(k)):OFFICIAL.filter(k=>vis.includes(k));if(!keys.length)return [cur];
+ const bdNow=typeof bdOn==='function'&&bdOn(),haNow=typeof haOn==='function'&&haOn(),keys=(bdNow||haNow)?vis.filter(k=>OFFICIAL.includes(k)||(bdNow&&bdK(k))||(haNow&&SYS[k]&&SYS[k].ha)):OFFICIAL.filter(k=>vis.includes(k));if(!keys.length)return [cur];
  let stt=null;try{stt=window.curState()}catch(e){}const out=[],was=window.BDNOASK,ct0=CT.on;window.BDNOASK=true;const sel0=typeof sel!=='undefined'?sel:null;
- try{if(stt){const c=JSON.parse(JSON.stringify(stt));c.v=c.v||{};Object.assign(c.v,{disc:'0',netT:'',dp:'',ddChk:true,m5Sel:'0',spOn:false});c.nx=0;c.sk1=false;c.ct=false;c.sp=false;/* لو عرض (بالك ديل القضاء/الشرطة) متفعّل، اللينك يطلع بنفس العرض وخصمه */if(!(stt.bd&&typeof bdOn==='function'&&bdOn()))c.bd=null;c.ovr=null;
+ try{if(stt){const c=JSON.parse(JSON.stringify(stt));c.v=c.v||{};Object.assign(c.v,{disc:'0',netT:'',dp:haNow?(c.v.dp||''):'',ddChk:true,m5Sel:'0',spOn:false});c.nx=0;c.sk1=false;c.ct=false;c.sp=false;/* لو عرض (بالك ديل القضاء/الشرطة) متفعّل، اللينك يطلع بنفس العرض وخصمه */if(!(stt.bd&&typeof bdOn==='function'&&bdOn()))c.bd=null;c.ovr=null;
    CT.on=false;try{ctLabel()}catch(e){}window.applyState(c)}
-  keys.forEach(k=>{try{/* الكاش في اللينك بخصم الكاش المعروف 35% – باقي الأنظمة من غير خصم */try{$('disc').value=k==='cash'?'35':'0';$('netT').value=''}catch(e){}pick(k);const s=snap();if(!s.p.length)return;
+  keys.forEach(k=>{try{/* الكاش في اللينك بخصم الكاش المعروف 35% – باقي الأنظمة من غير خصم */try{$('disc').value=k==='cash'?'35':'0';$('netT').value=''}catch(e){}/* بالك ديل الشرطة: الأنظمة اللي السيلز ماحددش تفاصيلها تاخد افتراضي علشان تظهر في اللينك */if(bdNow&&typeof polOn==='function'&&polOn()){const I=unitInfo(),net=I?netOf(I.gross,.25):0;if(k=='8'&&!BD.pf)BD.pf='q';if(k=='5'&&!(BD.pdp>=0&&BD.pdp!==null)&&net)BD.pdp=Math.ceil(net*.1/1000)*1000;if(k=='p8'&&!(BD.pq>0)&&net)BD.pq=Math.floor(net*.85/32/100)*100}
+   pick(k);const s=snap();if(!s.p.length)return;
    if(SYS[k]&&SYS[k].dp==='manual'){let P={};try{P=planSnapshot().payload||{}}catch(e){}const fv=id=>($(id)&&$(id).value)||'';
     s.c={net:Math.round(+P.net||0),cnt:SYS[k].cnt,ct:fv('contract'),f1:fv('first'),y:SYS[k].n}}
    out.push(Object.assign(s,{cur:k===sel0}))}catch(e){}})}
