@@ -61,7 +61,8 @@ window.ctwInner=function(P,meta){P=P||window.PLAN_X;meta=meta||{};const rows=bui
 <div><b>اسم العميل</b><span>${esc(meta.name||'—')}</span></div><div><b>كود الوحدة</b><span dir="ltr">${esc(meta.code||'')}</span></div><div><b>تاريخ التعاقد</b><span>${dA(P.c0)}</span></div>
 <div><b>الإجمالي بعد الخصم</b><span>${nA(net)} جنيه</span></div><div><b>عدد الأقساط</b><span>${nA(nI)} قسط</span></div><div><b>Ref. No.</b><span dir="ltr">${esc(meta.ref||'—')}</span></div>
 </div>
-${dp>0?`<h2>المقدم (بيتكتب في بند الثمن – مش من ضمن جدول الأقساط)</h2><div class="dp"><span class="v">${nA(dp)} جنيه</span><span>${fq(dp)}</span><span>تاريخ السداد: <b>${dA(P.c0)}</b></span></div>`:''}
+<h2>التفقيط – للعقد <small style="font-weight:700;font-size:12px">(المقدم بيتدفع يوم التعاقد ${dA(P.c0)} وبيتكتب في بند الثمن – مش من ضمن جدول الأقساط)</small></h2><table class="tq"><tbody>${[['إجمالي سعر الوحدة بعد الخصم',net],['المقدم (Down Payment)',dp],['المتبقي للتقسيط (السعر – المقدم)',net-dp]].map(([t,v])=>`<tr><th>${t}</th><td class="c nb">${nA(v)}<small>جنيه</small></td><td class="w">${typeof tqMoney==='function'?tqMoney(v):fq(v)}</td></tr>`).join('')}</tbody></table>
+
 <h2>جدول الأقساط – انقله زي ما هو في العقد</h2>
 <table><thead><tr><th colspan="2">عدد الأقساط</th><th rowspan="2">نوع القسط</th><th colspan="2">قيمة القسط</th><th rowspan="2">الإجمالي</th><th rowspan="2">تاريخ استحقاق القسط</th></tr>
 <tr><th>بالأرقام</th><th>بالحروف</th><th>بالأرقام</th><th>بالحروف</th></tr></thead><tbody>${tr}</tbody></table>
@@ -73,57 +74,59 @@ ${dp>0?`<h2>المقدم (بيتكتب في بند الثمن – مش من ضم
 <div class="ft"><span>اتعملت من برنامج بيمنت بالميرا • ${dA(new Date())}</span><span>Designed by JORA</span></div>
 </div>`};
 window.ctwCSS=`.ctwP,.ctwP *{box-sizing:border-box}.ctwP{direction:rtl;text-align:right;font-family:Cairo,'Segoe UI',Tahoma,sans-serif;color:#000;margin:0;background:#fff;font-size:15px}
-.ctwP .pg{max-width:190mm;margin:0 auto;padding:6mm 0}
+.ctwP .pg{max-width:190mm;margin:0 auto;padding:0}
 .ctwP .hd{display:flex;align-items:center;justify-content:space-between;border-bottom:3px double #000;padding-bottom:8px}
 .ctwP .hd img{height:42px}.ctwP .hd h1{margin:0;font-size:23px;font-weight:900;text-align:center;flex:1}
 .ctwP .hd h1 small{display:block;font-size:13px;font-weight:700;color:#333}
 .ctwP .tag{display:inline-block;border:2px solid #000;border-radius:999px;padding:1px 12px;font-size:12px;font-weight:800;margin-top:4px}
-.ctwP .info{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid #000;margin:12px 0;border-radius:6px;overflow:hidden}
+.ctwP .info{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid #000;margin:8px 0;border-radius:6px;overflow:hidden}
 .ctwP .info div{padding:6px 10px;border-left:1px solid #000;border-bottom:1px solid #000;font-size:14px}.ctwP .info div:nth-child(3n){border-left:0}
 .ctwP .info b{display:block;font-size:11px;color:#333;font-weight:700}.ctwP .info span{font-weight:900;font-size:16px}
-.ctwP h2{font-size:17px;margin:14px 0 6px;font-weight:900;border-right:6px solid #000;padding-right:8px}
+.ctwP h2{font-size:16px;margin:10px 0 5px;font-weight:900;border-right:6px solid #000;padding-right:8px}
 .ctwP .dp{border:2px solid #000;border-radius:6px;padding:8px 12px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:15px}
 .ctwP .dp .v{font-weight:900;font-size:20px}
 .ctwP table{width:100%;border-collapse:collapse;border:2.5px solid #000}
-.ctwP th,.ctwP td{border:1.5px solid #000;padding:7px 6px;vertical-align:middle}
+.ctwP th,.ctwP td{border:1.5px solid #000;padding:5px 6px;vertical-align:middle}
 .ctwP th{background:#e6e6e6;font-weight:900;font-size:14px}
 .ctwP td{font-size:15px;font-weight:700}
 .ctwP .c{text-align:center}.ctwP .nb{font-weight:900;font-size:17px;white-space:nowrap}.ctwP .nb small{display:block;font-size:11px;font-weight:700}
-.ctwP .w{font-size:14.5px;line-height:1.7}
+.ctwP .w{font-size:14px;line-height:1.5}
 .ctwP .nt{font-size:11px;font-weight:600;color:#333;border-top:1px dashed #777;margin-top:4px;padding-top:2px}
 .ctwP .dash{font-weight:900}
+.ctwP table.tq{margin-bottom:4px}.ctwP table.tq th{width:30%;text-align:right;font-size:14px}.ctwP table.tq td.nb{width:18%}.ctwP table.tq td.w{font-size:14px}
 .ctwP .tt{border:2.5px solid #000;border-top:0;padding:10px 12px;font-size:16px;font-weight:900;line-height:1.8}
-.ctwP .ck{margin-top:12px;border:2px dashed #000;border-radius:6px;padding:8px 12px;font-size:13.5px;line-height:1.9}
+.ctwP .ck{margin-top:8px;border:2px dashed #000;border-radius:6px;padding:8px 12px;font-size:13.5px;line-height:1.9}
 .ctwP .ck b{font-weight:900}.ctwP .ok:before{content:'✔ '}.ctwP .bad:before{content:'✖ '}.ctwP .bad{font-weight:900;text-decoration:underline}
-.ctwP .ft{display:flex;justify-content:space-between;margin-top:10px;font-size:10.5px;color:#444}`;
+.ctwP .ft{display:flex;justify-content:space-between;margin-top:4px;font-size:10.5px;color:#444}`;
 window.ctwHTML=function(P,meta){return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap"><title>ورقة كاتب العقود – ${esc(meta.code||'')}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box}body{font-family:Cairo,'Segoe UI',Tahoma,sans-serif;color:#000;margin:0;background:#fff;font-size:15px}
-.pg{max-width:190mm;margin:0 auto;padding:6mm 0}
+.pg{max-width:190mm;margin:0 auto;padding:0}
 .hd{display:flex;align-items:center;justify-content:space-between;border-bottom:3px double #000;padding-bottom:8px}
 .hd img{height:42px}.hd h1{margin:0;font-size:23px;font-weight:900;text-align:center;flex:1}
 .hd h1 small{display:block;font-size:13px;font-weight:700;color:#333}
 .tag{display:inline-block;border:2px solid #000;border-radius:999px;padding:1px 12px;font-size:12px;font-weight:800;margin-top:4px}
-.info{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid #000;margin:12px 0;border-radius:6px;overflow:hidden}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid #000;margin:8px 0;border-radius:6px;overflow:hidden}
 .info div{padding:6px 10px;border-left:1px solid #000;border-bottom:1px solid #000;font-size:14px}.info div:nth-child(3n){border-left:0}
 .info b{display:block;font-size:11px;color:#333;font-weight:700}.info span{font-weight:900;font-size:16px}
-h2{font-size:17px;margin:14px 0 6px;font-weight:900;border-right:6px solid #000;padding-right:8px}
+h2{font-size:16px;margin:10px 0 5px;font-weight:900;border-right:6px solid #000;padding-right:8px}
 .dp{border:2px solid #000;border-radius:6px;padding:8px 12px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:15px}
 .dp .v{font-weight:900;font-size:20px}
 table{width:100%;border-collapse:collapse;border:2.5px solid #000}
-th,td{border:1.5px solid #000;padding:7px 6px;vertical-align:middle}
+th,td{border:1.5px solid #000;padding:5px 6px;vertical-align:middle}
 th{background:#e6e6e6;font-weight:900;font-size:14px}
 td{font-size:15px;font-weight:700}
 .c{text-align:center}.nb{font-weight:900;font-size:17px;white-space:nowrap}.nb small{display:block;font-size:11px;font-weight:700}
-.w{font-size:14.5px;line-height:1.7}
+.w{font-size:14px;line-height:1.5}
 .nt{font-size:11px;font-weight:600;color:#333;border-top:1px dashed #777;margin-top:4px;padding-top:2px}
 .dash{font-weight:900}
+table.tq{margin-bottom:4px}table.tq th{width:30%;text-align:right;font-size:14px}table.tq td.nb{width:18%}table.tq td.w{font-size:14px}
 .tt{border:2.5px solid #000;border-top:0;padding:10px 12px;font-size:16px;font-weight:900;line-height:1.8}
-.ck{margin-top:12px;border:2px dashed #000;border-radius:6px;padding:8px 12px;font-size:13.5px;line-height:1.9}
+.ck{margin-top:8px;border:2px dashed #000;border-radius:6px;padding:8px 12px;font-size:13.5px;line-height:1.9}
 .ck b{font-weight:900}.ok:before{content:'✔ '}.bad:before{content:'✖ '}.bad{font-weight:900;text-decoration:underline}
-.ft{display:flex;justify-content:space-between;margin-top:10px;font-size:10.5px;color:#444}
+.ft{display:flex;justify-content:space-between;margin-top:4px;font-size:10.5px;color:#444}
 .bar{position:sticky;top:0;background:#0b3d36;color:#fff;padding:10px;text-align:center;font-weight:800}
 .bar button{font:inherit;background:#fff;color:#0b3d36;border:0;border-radius:10px;padding:8px 18px;margin:0 6px;cursor:pointer;font-weight:900}
 @media print{.bar{display:none}.pg{padding:0}}
