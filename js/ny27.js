@@ -166,26 +166,32 @@ const st3=document.createElement('style');st3.textContent=`#nyKit{position:fixed
 #nyKit .nt{font-size:12.5px;color:#6b7a75;margin-top:8px;line-height:1.6}`;document.head.appendChild(st3);
 const kitMsg=()=>{let n='';try{n=(window.SES&&SES.name)||''}catch(e){}return `🎆 كل سنة وحضراتكم طيبين\n\nشركاءنا الأعزاء،\nبمناسبة العام الجديد ٢٠٢٧ بنتقدم لحضراتكم بخالص التهاني، وبنشكركم على ثقتكم وشراكتكم معانا طول ٢٠٢٦ في مشروع بالميرا ريزيدنس – العلمين الجديدة.\n\nنتمنى إن ٢٠٢٧ تكون سنة نجاح أكبر وصفقات أكتر لينا ولكم 🤝\nكل عام وأنتم بخير 🌴\n\n${n?n+'\n':''}المعمرون العرب للاستثمار العقاري والتنمية`};
 const KF=[['post','media/ny27_greet_post.jpg','تهنئة-2027-بوست.jpg','image/jpeg'],['story','media/ny27_greet_story.jpg','تهنئة-2027-ستوري.jpg','image/jpeg'],['video','media/ny27_greet.mp4','تهنئة-2027-فيديو.mp4','video/mp4']];
-async function fileOf(k){const f=KF.find(x=>x[0]===k);const r=await fetch(f[1]);const bl=await r.blob();return new File([bl],f[2],{type:f[3]})}
+const FC={};function pre(k){if(FC[k])return FC[k];const f=KF.find(x=>x[0]===k);FC[k]=fetch(f[1]).then(r=>r.blob()).then(bl=>{const F=new File([bl],f[2],{type:f[3]});FC[k+'_f']=F;return F});return FC[k]}
+async function fileOf(k){return FC[k+'_f']||await pre(k)}
+async function copyT(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}}
+/* بنبعت الملف لوحده (واتساب بيسقط الصورة لو معاها كلام) – والرسالة بتتنسخ تلصقها */
+async function sendFile(k,txt){const F=FC[k+'_f'];if(txt)await copyT(txt);
+ if(F&&navigator.canShare&&navigator.canShare({files:[F]})){try{await navigator.share({files:[F]});if(txt)try{say('📋 الرسالة اتنسخت – الصقها في الشات بعد الصورة')}catch(e){}return}catch(e){if(e&&e.name==='AbortError')return}}
+ dl(k);try{say(txt?'⬇ اتحمّل الملف والرسالة اتنسخت – ابعتهم من واتساب':'⬇ اتحمّل الملف')}catch(e){}}
 function dl(k){const f=KF.find(x=>x[0]===k);const a=document.createElement('a');a.href=f[1];a.download=f[2];document.body.appendChild(a);a.click();a.remove()}
 window.nyKit=function(){if(document.getElementById('nyKit'))return;const o=document.createElement('div');o.id='nyKit';o.setAttribute('data-noi18n','');
  o.innerHTML=`<div class="k" role="dialog" aria-modal="true"><div class="hd"><span style="font-size:28px">🎁</span><div><b>برجاء إرسال تهنئة العام الجديد لشركات البروكر</b><small>الصورة والفيديو والرسالة جاهزين – ابعتهم من هنا</small></div><button class="xx" type="button" aria-label="قفل">✕</button></div>
  <div class="bd"><div class="pv"><div><img src="media/ny27_greet_post.jpg" alt=""><span>بوست</span></div><div><img src="media/ny27_greet_story.jpg" alt=""><span>ستوري</span></div><div><video src="media/ny27_greet.mp4" poster="media/ny27_greet_story.jpg" muted playsinline loop preload="none"></video><span>▶ فيديو</span></div></div>
  <label class="l">✍️ الرسالة (تقدر تعدّل فيها وتكتب اسم الشركة)</label><textarea id="nyKm"></textarea>
- <div class="row"><button class="b sh" type="button" data-a="share">📤 ابعت الصورة والرسالة مع بعض</button>
+ <div class="row"><button class="b sh" type="button" data-a="share">📤 ابعت البوست (والرسالة بتتنسخ تلصقها)</button>
  <a class="b wa" id="nyKw" target="_blank" rel="noopener">🟢 الرسالة على واتساب</a><button class="b" type="button" data-a="copy">📋 انسخ الرسالة</button>
- <button class="b" type="button" data-a="post">⬇ البوست</button><button class="b" type="button" data-a="story">⬇ الستوري</button>
- <button class="b" type="button" data-a="video" style="grid-column:1/-1">⬇ الفيديو (14 ثانية بالمزيكا)</button>
+ <button class="b" type="button" data-a="post">🖼️ ابعت / احفظ البوست</button><button class="b" type="button" data-a="story">📱 ابعت / احفظ الستوري</button>
+ <button class="b" type="button" data-a="video" style="grid-column:1/-1">🎬 ابعت / احفظ الفيديو (14 ثانية بالمزيكا)</button>
  <button class="b ok" type="button" data-a="done">✅ بعتها للبروكرز – متفكرنيش تاني</button></div>
- <div class="nt">💡 على الموبايل «ابعت الصورة والرسالة مع بعض» بيفتحلك واتساب أو أي برنامج والصورة والكلام جاهزين. ولو عايز تبعت الفيديو: حمّله وابعته من الجاليري.</div></div></div>`;
- document.body.appendChild(o);const q=x=>o.querySelector(x),ta=q('#nyKm');ta.value=kitMsg();const wa=()=>{q('#nyKw').href='https://wa.me/?text='+encodeURIComponent(ta.value)};wa();ta.oninput=wa;
+ <div class="nt">💡 أي زرار «ابعت» بيفتحلك قايمة المشاركة: اختار واتساب وابعت الصورة أو الفيديو، وبعدها الصق الرسالة (بتتنسخ لوحدها). ولو عايز تحفظه اختار «حفظ الصورة/الفيديو».</div></div></div>`;
+ document.body.appendChild(o);['post','story','video'].forEach(k=>pre(k).catch(()=>{}));const q=x=>o.querySelector(x),ta=q('#nyKm');ta.value=kitMsg();const wa=()=>{q('#nyKw').href='https://wa.me/?text='+encodeURIComponent(ta.value)};wa();ta.oninput=wa;
  const close=()=>{o.remove();try{sessionStorage.setItem('pp-nykit-s','1')}catch(e){}};q('.xx').onclick=close;o.addEventListener('click',e=>{if(e.target===o)close()});
  const v=q('video');v&&v.parentNode.addEventListener('click',()=>{v.muted=false;v.controls=true;v.play().catch(()=>{})});
  o.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a;
   if(a==='copy'){try{await navigator.clipboard.writeText(ta.value)}catch(e){const t=document.createElement('textarea');t.value=ta.value;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}t.remove()}b.textContent='✓ اتنسخت';setTimeout(()=>b.textContent='📋 انسخ الرسالة',1600)}
-  else if(a==='share'){try{const f=await fileOf('post');if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:ta.value});}else{try{await navigator.clipboard.writeText(ta.value)}catch(e){}dl('post');try{say('حمّلت الصورة ونسخت الرسالة – ابعتهم في واتساب')}catch(e){}}}catch(e){}}
+  else if(a==='share')sendFile('post',ta.value);
   else if(a==='done'){try{localStorage.setItem('pp-nykit-done','1')}catch(e){}o.remove();try{say('🙏 شكرًا! كل سنة وانت طيب')}catch(e){}}
-  else dl(a)})};
+  else sendFile(a,'')})};
 function kitAuto(){if(CL)return;try{if(localStorage.getItem('pp-nykit-done')||sessionStorage.getItem('pp-nykit-s'))return}catch(e){}
  let n=0;const w=()=>{if(++n>80)return;if(document.getElementById('nyOv')||document.getElementById('wnOv')||blocked()){setTimeout(w,1500);return}setTimeout(()=>{if(!document.getElementById('nyOv')&&!document.getElementById('wnOv'))nyKit();else setTimeout(w,1500)},1800)};w()}
 function boot(){deco();try{if(pref()&&!/^✦/.test(document.title))document.title='✦ '+document.title}catch(e){}if(CL){let k=0;const t=setInterval(()=>{heroDeco();if(document.querySelector('.nyEd')||++k>40)clearInterval(t)},400)}let done=false;try{done=localStorage.getItem(CL?'pp-ny27-cl':'pp-ny27-done')==='1'}catch(e){}
