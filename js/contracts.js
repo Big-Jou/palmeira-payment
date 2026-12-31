@@ -12,9 +12,9 @@ function money(n){n=+n;if(!isFinite(n)||n===''||n===null)return '';try{return fm
 function dt(t){var d=new Date(t);if(isNaN(d))return '';return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()}
 /* حالة البيمنت الحالية بالكامل (علشان يتفتح تاني بالظبط) */
 function curState(){var v={};RECF.forEach(function(id){v[id]=fv(id)});var I=null;try{I=unitInfo()}catch(e){}var code=I&&I.u0?I.u0.code:String($('code').value||'').trim().toUpperCase();
- return{t:Date.now(),unit:code,sel:sel,name:($('name').value||'').trim(),au:AU.on,nx:NX,sk1:SKIP1,ft:firstTouched,sp:!!(SP.ok&&SP.on),bd:bdOn()?{amt:BD.amt,freq:BD.freq,kind:BD.kind,pf:BD.pf,pdp:BD.pdp,pq:BD.pq}:null,ct:!!CT.on,v:v,ovr:(code&&OVR[code])?OVR[code]:null}}
+ return{t:Date.now(),unit:code,sel:sel,name:($('name').value||'').trim(),au:AU.on,nx:NX,sk1:SKIP1,ft:firstTouched,sp:!!(SP.ok&&SP.on),bd:bdOn()?{amt:BD.amt,freq:BD.freq,kind:BD.kind,pf:BD.pf,pdp:BD.pdp,pq:BD.pq}:null,ct:!!CT.on,v:v,ovr:(code&&OVR[code])?OVR[code]:null,cu:(sel==='cu'&&window.CU)?JSON.parse(JSON.stringify(window.CU)):null}}
 function applyState(x){recBusy=true;try{
- setUnitMode(x.au?'adm':'res');recFill(x.v);
+ setUnitMode(x.au?'adm':'res');recFill(x.v);if(x.cu)try{window.CU=x.cu;window.cuDraw&&setTimeout(cuDraw,0)}catch(e){}
  if((x.sp||x.bd)&&!SP.ok){var v=$('spOn').checked;spUnlock();$('spOn').checked=v}
  if(x.bd&&(x.bd.kind!=='p'||polAllowed())){BD.on=true;BD.amt=x.bd.amt;BD.freq=x.bd.freq;BD.kind=x.bd.kind||'c';BD.pf=x.bd.pf||'';BD.pdp=x.bd.pdp===undefined?null:x.bd.pdp;BD.pq=+x.bd.pq||0}else BD.on=false;
  if(!x.au)syncSel();NX=x.nx||0;SKIP1=!!x.sk1;$('nxSel').value=NX;firstTouched=!!x.ft;unlocked=null;
