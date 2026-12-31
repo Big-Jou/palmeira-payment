@@ -86,7 +86,7 @@ function account(){let o=document.getElementById('acOv');if(o)o.remove();o=docum
   '<h4>🕘 آخر بيمنتات عملتها</h4><div class="acC">'+(rec.length?rec.map((x,i)=>'<div class="acL"><div><b>'+E(x.unit||'')+'</b><small>'+E(x.sys||'')+(x.name?' • '+E(x.name):'')+'</small></div><button type="button" data-r="'+i+'">↩ افتح</button></div>').join(''):'<small>لسه مفيش بيمنتات على الجهاز ده.</small>')+'</div>'+
   '<h4>⚙️ الإعدادات</h4><div class="acC"><small>الشكل</small><div class="acRow">'+[['light','☀️ فاتح'],['dark','🌙 غامق']].map(t=>'<button type="button" data-t="'+t[0]+'"'+(th===t[0]?' class="on"':'')+'>'+t[1]+'</button>').join('')+'</div>'+
   '<small>النسخة</small><div class="acRow"><button type="button" id="acUpd" data-noi18n style="background:#0f5c52;color:#fff;border-color:#0f5c52">🔄 تحديث لآخر نسخة • '+E(window.ppVerName?ppVerName():'')+'</button></div>'+
-  '<div class="acRow"><button type="button" id="acSnd">'+(typeof SND!=='undefined'&&SND?'🔊 الصوت شغال':'🔇 الصوت مقفول')+'</button><button type="button" id="acGame">🕹️ مغامرة</button></div>'+
+  (window.ny27Active?'<small>احتفال السنة الجديدة</small><div class="acRow"><button type="button" id="acNy">'+(ny27On()?'✨ احتفال 2027 شغال':'✨ احتفال 2027 مقفول')+'</button>'+(ny27On()?'<button type="button" id="acNyS">🎆 اتفرج عليه تاني</button>':'')+'</div>':'')+'<div class="acRow"><button type="button" id="acSnd">'+(typeof SND!=='undefined'&&SND?'🔊 الصوت شغال':'🔇 الصوت مقفول')+'</button><button type="button" id="acGame">🕹️ مغامرة</button></div>'+
   '<div class="acRow"><button type="button" id="acKp" style="background:#0f4f45;color:#fff;border-color:#0f4f45">📊 تقرير الشغل</button><button type="button" id="acRf" style="background:#17324d;color:#fff;border-color:#17324d">🧾 طلب استرداد</button></div>'+'<div class="acRow"><button type="button" id="acTour">❓ شرح البرنامج</button><button type="button" id="acSurp">🎁 مفاجأة</button></div>'+
   '<div class="acRow"><button type="button" id="acInst" class="pwaChip" style="background:#0f5c52;color:#fff;border-color:#0f5c52">📲 ثبّت التطبيق</button>'+(noMis()?'':'<button type="button" id="acNot">🔔 التذكيرات</button>')+'</div></div>'+
   '<button type="button" class="acOut" id="acOut">تسجيل خروج</button></div>';
@@ -97,7 +97,7 @@ function account(){let o=document.getElementById('acOv');if(o)o.remove();o=docum
  o.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{o.remove();setTab('home');try{recOpen(+b.dataset.r)}catch(e){}});
  o.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{try{setTheme(b.dataset.t)}catch(e){}account()});
  o.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{try{setLang(b.dataset.l)}catch(e){}account()});
- q('#acSnd').onclick=()=>{try{sndToggle()}catch(e){}account()};
+ q('#acSnd').onclick=()=>{try{sndToggle()}catch(e){}account()};if(q('#acNy'))q('#acNy').onclick=()=>{try{ny27Toggle()}catch(e){}account()};if(q('#acNyS'))q('#acNyS').onclick=()=>{close();setTimeout(()=>{try{ny27Show()}catch(e){}},200)};
  q('#acGame').onclick=()=>{o.remove();setTab('home');try{pmToggle()}catch(e){}};
  q('#acInst').onclick=()=>{try{pwaInstall()}catch(e){}};
  q('#acTour').onclick=()=>{o.remove();try{startTour()}catch(e){}};
