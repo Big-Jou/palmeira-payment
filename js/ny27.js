@@ -142,7 +142,53 @@ const deco=()=>{document.body.classList.toggle('ny27',pref());heroDeco();paperDe
 window.ny27Toggle=()=>{try{pref()?localStorage.setItem('pp-ny27b','0'):localStorage.removeItem('pp-ny27b')}catch(e){}deco();if(!pref())close(true)};
 function blocked(){if(CL){const g=document.getElementById('whoG');return !document.querySelector('.hero')||!!(g&&g.offsetParent!==null)}return ['loginOv','welcome','lock','ryAsk'].some(id=>{const e=document.getElementById(id);return e&&e.offsetParent!==null})}
 function hello(){if(CL)return;try{if(localStorage.getItem('pp-ny27-hi'))return;localStorage.setItem('pp-ny27-hi','1');const n=(window.SES&&(SES.name||'')).split(' ')[0];setTimeout(()=>{try{say('🎆 كل سنة وانت طيب'+(n?' يا '+n:'')+' – ٢٠٢٧ سنة الخير والتارجت المكسور ✨')}catch(e){}},2600)}catch(e){}}
+
+/* 🎁 شنطة تهنئة البروكرز: بوست + ستوري + فيديو + رسالة جاهزة باسم السيلز */
+const st3=document.createElement('style');st3.textContent=`#nyKit{position:fixed;inset:0;z-index:2147482500;background:#03080799;backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;font-family:Cairo,system-ui,sans-serif;direction:rtl}
+@media (min-width:760px){#nyKit{align-items:center}}
+#nyKit .k{width:min(560px,100%);max-height:92vh;overflow:auto;background:#fbfaf6;color:#14302b;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px #0007;position:relative}
+@media (min-width:760px){#nyKit .k{border-radius:22px}}
+#nyKit .hd{position:sticky;top:0;z-index:2;background:linear-gradient(135deg,#0b2b25,#123d35);color:#fff;padding:16px 18px 14px;display:flex;align-items:center;gap:12px;box-shadow:inset 0 -2px 0 #e9c77b}
+#nyKit .hd b{display:block;font-size:17px}#nyKit .hd small{display:block;color:#e9c77b;font-size:12.5px;font-weight:700}
+#nyKit .hd .xx{margin-inline-start:auto;width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:#ffffff1a;color:#fff;font-size:18px;cursor:pointer;flex:none}
+#nyKit .bd{padding:14px 16px 18px}
+#nyKit .pv{display:grid;grid-template-columns:1.25fr .9fr 1fr;gap:8px;margin-bottom:12px}
+#nyKit .pv>div{border-radius:12px;overflow:hidden;background:#000;position:relative;aspect-ratio:4/5}
+#nyKit .pv>div:nth-child(2),#nyKit .pv>div:nth-child(3){aspect-ratio:9/16}
+#nyKit .pv img,#nyKit .pv video{width:100%;height:100%;object-fit:cover;display:block}
+#nyKit .pv span{position:absolute;bottom:6px;right:6px;background:#000b;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px}
+#nyKit textarea{width:100%;box-sizing:border-box;min-height:190px;border:1.5px solid #cfc6b2;border-radius:14px;padding:12px;font:600 15px/1.75 Cairo,system-ui,sans-serif;color:#14302b;background:#fff;resize:vertical}
+#nyKit label.l{display:block;font-weight:800;font-size:13px;color:#56655f;margin:4px 0 6px}
+#nyKit .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#nyKit button.b,#nyKit a.b{display:flex;align-items:center;justify-content:center;gap:6px;height:48px;border-radius:13px;border:1.5px solid #d8d0bf;background:#fff;color:#14302b;font:800 14.5px Cairo,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+#nyKit .b.wa{background:#1fa855;border-color:#1fa855;color:#fff}#nyKit .b.sh{background:#0f5c52;border-color:#0f5c52;color:#fff;grid-column:1/-1;height:54px;font-size:16px}
+#nyKit .b.ok{grid-column:1/-1;background:#e3f1ec;border-color:#0f5c52;color:#0f5c52}
+#nyKit .nt{font-size:12.5px;color:#6b7a75;margin-top:8px;line-height:1.6}`;document.head.appendChild(st3);
+const kitMsg=()=>{let n='';try{n=(window.SES&&SES.name)||''}catch(e){}return `🎆 كل سنة وحضراتكم طيبين\n\nشركاءنا الأعزاء،\nبمناسبة العام الجديد ٢٠٢٧ بنتقدم لحضراتكم بخالص التهاني، وبنشكركم على ثقتكم وشراكتكم معانا طول ٢٠٢٦ في مشروع بالميرا ريزيدنس – العلمين الجديدة.\n\nنتمنى إن ٢٠٢٧ تكون سنة نجاح أكبر وصفقات أكتر لينا ولكم 🤝\nكل عام وأنتم بخير 🌴\n\n${n?n+'\n':''}المعمرون العرب للاستثمار العقاري والتنمية`};
+const KF=[['post','media/ny27_greet_post.jpg','تهنئة-2027-بوست.jpg','image/jpeg'],['story','media/ny27_greet_story.jpg','تهنئة-2027-ستوري.jpg','image/jpeg'],['video','media/ny27_greet.mp4','تهنئة-2027-فيديو.mp4','video/mp4']];
+async function fileOf(k){const f=KF.find(x=>x[0]===k);const r=await fetch(f[1]);const bl=await r.blob();return new File([bl],f[2],{type:f[3]})}
+function dl(k){const f=KF.find(x=>x[0]===k);const a=document.createElement('a');a.href=f[1];a.download=f[2];document.body.appendChild(a);a.click();a.remove()}
+window.nyKit=function(){if(document.getElementById('nyKit'))return;const o=document.createElement('div');o.id='nyKit';o.setAttribute('data-noi18n','');
+ o.innerHTML=`<div class="k" role="dialog" aria-modal="true"><div class="hd"><span style="font-size:28px">🎁</span><div><b>برجاء إرسال تهنئة العام الجديد لشركات البروكر</b><small>الصورة والفيديو والرسالة جاهزين – ابعتهم من هنا</small></div><button class="xx" type="button" aria-label="قفل">✕</button></div>
+ <div class="bd"><div class="pv"><div><img src="media/ny27_greet_post.jpg" alt=""><span>بوست</span></div><div><img src="media/ny27_greet_story.jpg" alt=""><span>ستوري</span></div><div><video src="media/ny27_greet.mp4" poster="media/ny27_greet_story.jpg" muted playsinline loop preload="none"></video><span>▶ فيديو</span></div></div>
+ <label class="l">✍️ الرسالة (تقدر تعدّل فيها وتكتب اسم الشركة)</label><textarea id="nyKm"></textarea>
+ <div class="row"><button class="b sh" type="button" data-a="share">📤 ابعت الصورة والرسالة مع بعض</button>
+ <a class="b wa" id="nyKw" target="_blank" rel="noopener">🟢 الرسالة على واتساب</a><button class="b" type="button" data-a="copy">📋 انسخ الرسالة</button>
+ <button class="b" type="button" data-a="post">⬇ البوست</button><button class="b" type="button" data-a="story">⬇ الستوري</button>
+ <button class="b" type="button" data-a="video" style="grid-column:1/-1">⬇ الفيديو (14 ثانية بالمزيكا)</button>
+ <button class="b ok" type="button" data-a="done">✅ بعتها للبروكرز – متفكرنيش تاني</button></div>
+ <div class="nt">💡 على الموبايل «ابعت الصورة والرسالة مع بعض» بيفتحلك واتساب أو أي برنامج والصورة والكلام جاهزين. ولو عايز تبعت الفيديو: حمّله وابعته من الجاليري.</div></div></div>`;
+ document.body.appendChild(o);const q=x=>o.querySelector(x),ta=q('#nyKm');ta.value=kitMsg();const wa=()=>{q('#nyKw').href='https://wa.me/?text='+encodeURIComponent(ta.value)};wa();ta.oninput=wa;
+ const close=()=>{o.remove();try{sessionStorage.setItem('pp-nykit-s','1')}catch(e){}};q('.xx').onclick=close;o.addEventListener('click',e=>{if(e.target===o)close()});
+ const v=q('video');v&&v.parentNode.addEventListener('click',()=>{v.muted=false;v.controls=true;v.play().catch(()=>{})});
+ o.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a;
+  if(a==='copy'){try{await navigator.clipboard.writeText(ta.value)}catch(e){const t=document.createElement('textarea');t.value=ta.value;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}t.remove()}b.textContent='✓ اتنسخت';setTimeout(()=>b.textContent='📋 انسخ الرسالة',1600)}
+  else if(a==='share'){try{const f=await fileOf('post');if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:ta.value});}else{try{await navigator.clipboard.writeText(ta.value)}catch(e){}dl('post');try{say('حمّلت الصورة ونسخت الرسالة – ابعتهم في واتساب')}catch(e){}}}catch(e){}}
+  else if(a==='done'){try{localStorage.setItem('pp-nykit-done','1')}catch(e){}o.remove();try{say('🙏 شكرًا! كل سنة وانت طيب')}catch(e){}}
+  else dl(a)})};
+function kitAuto(){if(CL)return;try{if(localStorage.getItem('pp-nykit-done')||sessionStorage.getItem('pp-nykit-s'))return}catch(e){}
+ let n=0;const w=()=>{if(++n>80)return;if(document.getElementById('nyOv')||document.getElementById('wnOv')||blocked()){setTimeout(w,1500);return}setTimeout(()=>{if(!document.getElementById('nyOv')&&!document.getElementById('wnOv'))nyKit();else setTimeout(w,1500)},1800)};w()}
 function boot(){deco();try{if(pref()&&!/^✦/.test(document.title))document.title='✦ '+document.title}catch(e){}if(CL){let k=0;const t=setInterval(()=>{heroDeco();if(document.querySelector('.nyEd')||++k>40)clearInterval(t)},400)}let done=false;try{done=localStorage.getItem(CL?'pp-ny27-cl':'pp-ny27-done')==='1'}catch(e){}
  const want=q==='show'||(pref()&&(CL?!done:true));/* البرنامج: كل ما يتفتح • لينك العميل: مرة واحدة */const go=n=>{if(blocked()&&n<60){setTimeout(()=>go(n+1),1500);return}if(want)show()};setTimeout(()=>go(0),900)}
-if(document.readyState==='complete')boot();else addEventListener('load',boot);
+if(document.readyState==='complete'){boot();kitAuto()}else addEventListener('load',()=>{boot();kitAuto()});
 })();
