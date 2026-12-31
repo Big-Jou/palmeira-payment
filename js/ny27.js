@@ -8,13 +8,18 @@ const q=(location.search.match(/[?&]ny=(\w+)/)||[])[1];
 const now=new Date(),END=new Date(2027,0,11).getTime(),START=new Date(2026,11,31,12).getTime();
 if(!(q||(now.getTime()>=START&&now.getTime()<END)))return;
 window.ny27Active=true;
-const pref=()=>{try{return localStorage.getItem('pp-ny27')!=='0'}catch(e){return true}};
+const pref=()=>{try{return localStorage.getItem('pp-ny27b')!=='0'}catch(e){return true}};
 window.ny27On=pref;
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const G='#e9c77b';
 const css=document.createElement('style');css.textContent=`
 #nyOv{position:fixed;inset:0;z-index:2147483000;overflow:hidden;font-family:Cairo,system-ui,sans-serif;color:#fff;background:#040908;opacity:0;transition:opacity .9s ease}
 #nyOv.on{opacity:1}#nyOv.out{opacity:0;transition:opacity 1s ease}
+#nyOv.zoom .yr{animation:none;opacity:1;transform:scale(34)!important;transition:transform 1.7s cubic-bezier(.65,0,.3,1)}
+#nyOv.zoom .tg,#nyOv.zoom .nyLogo,#nyOv.zoom .ey,#nyOv.zoom .ln,#nyOv.zoom .x,#nyOv.zoom .jr{opacity:0!important;transition:opacity .4s}
+#nyOv.zoom .bg{filter:blur(2px) brightness(.9);transition:filter 1.4s}
+body.nyIn .hero,body.nyIn main,body.nyIn .wrap{animation:nyLand 1.4s cubic-bezier(.2,.7,.2,1)}
+@keyframes nyLand{from{transform:scale(1.06);filter:blur(6px);opacity:.3}to{transform:none;filter:none;opacity:1}}
 #nyOv .bg{position:absolute;inset:-6%;background:url(media/ny27_bg.jpg) center/cover;filter:blur(14px) saturate(1.1) brightness(.42);transform:scale(1.08);animation:nyKb 26s ease-in-out infinite alternate}
 @keyframes nyKb{to{transform:scale(1.2) translate(-2%,-1%)}}
 #nyOv .vg{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%,transparent 0,#040908cc 70%,#040908 100%)}
@@ -50,6 +55,29 @@ const css=document.createElement('style');css.textContent=`
 @keyframes nyUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 body.ny27:before{content:'';position:fixed;top:0;left:0;right:0;height:3px;z-index:9001;pointer-events:none;background:linear-gradient(90deg,transparent,${G},#fff6d8,${G},transparent);background-size:200% 100%;animation:nyHl 6s linear infinite}
 @keyframes nyHl{to{background-position:-200% 0}}
+/* ✦ لمسات 2027 على البرنامج نفسه (على الشاشة بس – مش بتطلع في الطباعة) */
+.nyEd{display:none}
+body.ny27 .nyEd{display:inline-flex;align-items:center;gap:10px;margin:8px 0 2px;padding:5px 16px 5px 14px;border-radius:999px;background:linear-gradient(135deg,#0b2b25,#123d35);box-shadow:inset 0 0 0 1px #e9c77b88,0 8px 22px -12px #0b2b25;direction:ltr;position:relative;overflow:hidden}
+body.ny27 .nyEd small{font:800 9.5px/1 Cairo,system-ui,sans-serif;letter-spacing:.32em;color:#e9c77b;opacity:.9}
+body.ny27 .nyEd b{font:900 19px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;background:linear-gradient(90deg,#fff6d8,#e9c77b 40%,#fff6d8 60%,#e9c77b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nyHl 4.5s linear infinite}
+body.ny27 .nyEd i{font-style:normal;color:#e9c77b;font-size:10px}
+body.ny27 .nyEd:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#ffffff40 50%,transparent 60%);transform:translateX(-120%);animation:nySw2 5s 1s ease-in-out infinite}
+@keyframes nySw2{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+body.ny27 #planBody .paper{position:relative}
+.nyPx{display:none}
+body.ny27 .nyPx{display:block;position:absolute;pointer-events:none;z-index:2}
+body.ny27 .nyPx.c{width:34px;height:34px;border-color:#c9a24a;border-style:solid;border-width:0}
+body.ny27 .nyPx.tl{top:7px;left:7px;border-top-width:2px;border-left-width:2px}body.ny27 .nyPx.tr{top:7px;right:7px;border-top-width:2px;border-right-width:2px}
+body.ny27 .nyPx.bl{bottom:7px;left:7px;border-bottom-width:2px;border-left-width:2px}body.ny27 .nyPx.br{bottom:7px;right:7px;border-bottom-width:2px;border-right-width:2px}
+body.ny27 .nyPx.c:after{content:'';position:absolute;width:5px;height:5px;background:#c9a24a;transform:rotate(45deg)}
+body.ny27 .nyPx.tl:after{top:5px;left:5px}body.ny27 .nyPx.tr:after{top:5px;right:5px}body.ny27 .nyPx.bl:after{bottom:5px;left:5px}body.ny27 .nyPx.br:after{bottom:5px;right:5px}
+body.ny27 .nyPx.sl{top:10px;left:50%;margin-left:-29px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#1d5a4f,#0b2b25 70%);box-shadow:0 0 0 2px #e9c77b,0 0 0 5px #0b2b25,0 0 0 6px #e9c77b88,0 10px 24px -8px #0008;transform:rotate(-8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+body.ny27 .nyPx.sl b{font:900 23px/1 'Cormorant Garamond',Georgia,serif;background:linear-gradient(180deg,#fff6d8,#e9c77b 60%,#b88a35);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:2px}
+body.ny27 .nyPx.sl small{font:800 6.5px/1 Cairo,system-ui,sans-serif;letter-spacing:.28em;color:#e9c77b;margin-top:2px}
+body.ny27 .nyPx.sl:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff55 50%,transparent 65%);transform:translateX(-130%);animation:nySw2 6s 2s ease-in-out infinite}
+body.ny27 .card.sel{box-shadow:0 0 0 2px #e9c77b,0 14px 34px -14px #c9a24acc!important}
+@media (max-width:700px){body.ny27 .nyPx.sl{width:44px;height:44px;top:6px;margin-left:-22px}body.ny27 .nyPx.sl b{font-size:17px}body.ny27 .nyPx.sl small{font-size:5px}body.ny27 .nyPx.c{width:22px;height:22px}}
+@media print{.nyEd,.nyPx{display:none!important}}
 @media (max-width:700px){#nyOv .nyLogo{height:36px}#nyOv .ey{letter-spacing:.32em}}
 @media print{#nyOv{display:none!important}body.ny27:before{display:none}}`;
 document.head.appendChild(css);
@@ -77,14 +105,20 @@ function show(){close(true);const o=document.createElement('div');o.id='nyOv';o.
  F=fx(o.querySelector('canvas'));o.querySelector('.x').onclick=()=>close();o.querySelector('.go2').onclick=()=>close();
  setTimeout(()=>{const r=o.querySelector('#nyRl');if(r)r.classList.add('go')},2300);
  setTimeout(()=>{const y=o.querySelector('#nyYr');if(y)y.classList.add('lit');if(F)F.burst()},3800);
- setTimeout(()=>{const t=o.querySelector('#nyTg');if(t)t.classList.add('on')},4300);
- try{localStorage.setItem('pp-ny27-day',new Date().toDateString())}catch(e){}}
-function close(now){const o=document.getElementById('nyOv');if(!o)return;if(F){const f=F;F=null;setTimeout(()=>f.stop(),now?0:1000)}if(now){o.remove();return}o.classList.add('out');setTimeout(()=>o.remove(),1000)}
+ setTimeout(()=>{const t=o.querySelector('#nyTg');if(t)t.classList.add('on')},4300);autoT=setTimeout(()=>close(),11000);
+ try{localStorage.setItem('pp-ny27-done','1')}catch(e){}}
+let autoT=null;
+function close(now){clearTimeout(autoT);const o=document.getElementById('nyOv');if(!o||o.dataset.closing)return;if(now){if(F){F.stop();F=null}o.remove();return}o.dataset.closing='1';
+ const y=o.querySelector('#nyYr'),z=y&&y.querySelectorAll('.ch')[1];
+ if(y&&z&&!RM){const a=y.getBoundingClientRect(),b=z.getBoundingClientRect();y.style.transformOrigin=((b.left+b.width/2)-a.left)+'px '+((b.top+b.height*.2)-a.top)+'px';y.style.animation='none';y.style.opacity='1';y.style.transform='scale(1)';void y.offsetWidth;y.style.transform='';o.classList.add('zoom')}
+ setTimeout(()=>o.classList.add('out'),RM?0:1100);setTimeout(()=>{if(F){F.stop();F=null}o.remove();try{document.body.classList.add('nyIn');setTimeout(()=>document.body.classList.remove('nyIn'),1600)}catch(e){}},RM?900:2150)}
 window.ny27Show=show;
-const deco=()=>document.body.classList.toggle('ny27',pref());
-window.ny27Toggle=()=>{try{pref()?localStorage.setItem('pp-ny27','0'):localStorage.removeItem('pp-ny27')}catch(e){}deco();if(!pref())close(true)};
+function paperDeco(){document.querySelectorAll('#planBody .paper').forEach((p,i)=>{if(p.querySelector('.nyPx'))return;['tl','tr','bl','br'].forEach(c=>{const e=document.createElement('i');e.className='nyPx c '+c;e.setAttribute('aria-hidden','true');p.appendChild(e)});if(i===0){const s=document.createElement('i');s.className='nyPx sl';s.setAttribute('aria-hidden','true');s.innerHTML='<b>27</b><small>NEW YEAR</small>';p.appendChild(s)}})}
+function heroDeco(){const r=document.querySelector('.hero .ttl .rule');if(r&&!document.querySelector('.nyEd')){const e=document.createElement('div');e.className='nyEd';e.setAttribute('data-noi18n','');e.innerHTML='<small>EDITION</small><i>✦</i><b>2027</b><i>✦</i>';r.insertAdjacentElement('afterend',e)}}
+const deco=()=>{document.body.classList.toggle('ny27',pref());heroDeco();paperDeco();const pb=document.getElementById('planBody');if(pb&&!pb._nyMo){pb._nyMo=new MutationObserver(()=>paperDeco());pb._nyMo.observe(pb,{childList:true,subtree:true})}};
+window.ny27Toggle=()=>{try{pref()?localStorage.setItem('pp-ny27b','0'):localStorage.removeItem('pp-ny27b')}catch(e){}deco();if(!pref())close(true)};
 function blocked(){return ['loginOv','welcome','lock','ryAsk'].some(id=>{const e=document.getElementById(id);return e&&e.offsetParent!==null})}
-function boot(){deco();let today=false;try{today=localStorage.getItem('pp-ny27-day')===new Date().toDateString()}catch(e){}
- const want=q==='show'||(pref()&&!today);const go=n=>{if(blocked()&&n<60){setTimeout(()=>go(n+1),1500);return}if(want)show()};setTimeout(()=>go(0),900)}
+function boot(){deco();let done=false;try{done=localStorage.getItem('pp-ny27-done')==='1'}catch(e){}
+ const want=q==='show'||(pref()&&!done);const go=n=>{if(blocked()&&n<60){setTimeout(()=>go(n+1),1500);return}if(want)show()};setTimeout(()=>go(0),900)}
 if(document.readyState==='complete')boot();else addEventListener('load',boot);
 })();
