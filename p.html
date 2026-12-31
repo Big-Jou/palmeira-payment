@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head>
+<head><script>window.NY_CLIENT={n:""};</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b4a42">
@@ -246,7 +246,7 @@ async function load(){const qs=new URLSearchParams(location.search),id=(qs.get('
  if(!h)throw new Error('empty');return decode(h)}
 async function main(){
  try{D=await load()}catch(e){fail(e&&e.message==='old'?'المتصفح ده قديم شوية ومش قادر يفتح العرض – افتحه من Chrome أو حدّث الموبايل':e&&e.message==='empty'?'اللينك ده ناقص – اطلبه تاني من المندوب':e&&e.message==='gone'?'العرض ده مش موجود – اطلب لينك جديد من المندوب':'مش قادرين نفتح العرض دلوقتي – اتأكد من النت وجرّب تاني');return}
- const nm=D.n?String(D.n).trim():'',R=D.r||{},ph=digits(R.p),wa=ph.length>=8?(ph.startsWith('+')?ph.slice(1):(ph.startsWith('0')?'2'+ph:ph)):'',img=safeImg(D.d);
+ const nm=D.n?String(D.n).trim():'',R=D.r||{},_ny=(window.NY_CLIENT&&(NY_CLIENT.n=nm)),ph=digits(R.p),wa=ph.length>=8?(ph.startsWith('+')?ph.slice(1):(ph.startsWith('0')?'2'+ph:ph)):'',img=safeImg(D.d);
  document.title='عرض سعر '+(D.c||'')+' – Palmeira';
  if(!Array.isArray(D.s))D.s=[{nm:'',k:D.k||{},p:D.p||[]}];SI=Math.min(Math.max(+D.si||0,0),D.s.length-1);
  let h2='';
@@ -417,5 +417,6 @@ function show(i){SI=i;const S=D.s[i]||D.s[0];const multi=D.s.length>1;
 main();
 })();
 </script>
+<script src="js/ny27.js?h=0a422880"></script>
 </body>
 </html>

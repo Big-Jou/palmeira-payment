@@ -8,7 +8,9 @@ const q=(location.search.match(/[?&]ny=(\w+)/)||[])[1];
 const now=new Date(),END=new Date(2027,0,11).getTime(),START=new Date(2026,11,31,12).getTime();
 if(!(q||(now.getTime()>=START&&now.getTime()<END)))return;
 window.ny27Active=true;
-const pref=()=>{try{return localStorage.getItem('pp-ny27b')!=='0'}catch(e){return true}};
+const CL=!!window.NY_CLIENT;/* لينك العميل */
+const pref=()=>{if(CL)return true;try{return localStorage.getItem('pp-ny27b')!=='0'}catch(e){return true}};
+const ESC2=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 window.ny27On=pref;
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const G='#e9c77b';
@@ -55,6 +57,7 @@ body.nyIn .hero,body.nyIn main,body.nyIn .wrap{animation:nyLand 1.4s cubic-bezie
 @keyframes nyUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 body.ny27:before{content:'';position:fixed;top:0;left:0;right:0;height:3px;z-index:9001;pointer-events:none;background:linear-gradient(90deg,transparent,${G},#fff6d8,${G},transparent);background-size:200% 100%;animation:nyHl 6s linear infinite}
 @keyframes nyHl{to{background-position:-200% 0}}
+body.ny27 .hero .nyEd{margin:12px auto 4px}
 /* ✦ لمسات 2027 على البرنامج نفسه (على الشاشة بس – مش بتطلع في الطباعة) */
 .nyEd{display:none}
 body.ny27 .nyEd{display:inline-flex;align-items:center;gap:10px;margin:8px 0 2px;padding:5px 16px 5px 14px;border-radius:999px;background:linear-gradient(135deg,#0b2b25,#123d35);box-shadow:inset 0 0 0 1px #e9c77b88,0 8px 22px -12px #0b2b25;direction:ltr;position:relative;overflow:hidden}
@@ -99,14 +102,14 @@ function show(){close(true);const o=document.createElement('div');o.id='nyOv';o.
  o.innerHTML=`<div class="bg"></div><div class="vg"></div><canvas></canvas><div class="ln a"></div><div class="ln b"></div><button class="x" type="button" aria-label="قفل">✕</button>
  <div class="bx"><img class="nyLogo" src="media/logo_pal_white.png" alt="Palmeira" onerror="this.style.display='none'"><div class="ey">PALMEIRA RESIDENCE • NEW ALAMEIN</div>
  <div class="yr" id="nyYr"><div class="gl"></div><span class="ch">2</span><span class="ch">0</span><span class="ch">2</span><span class="rl" id="nyRl"><span class="in"><span>6</span><span>7</span></span></span><div class="sw"></div></div>
- <div class="tg" id="nyTg"><h2>سنة جديدة… <em>وحكاية جديدة</em> في بالميرا</h2><p>كل سنة وانت طيب – ٢٠٢٧ سنة الخير والصفقات الكبيرة إن شاء الله ✨</p><button class="go2" type="button">ادخل ٢٠٢٧</button></div></div>
+ <div class="tg" id="nyTg">${CL?(()=>{const n=String((window.NY_CLIENT&&NY_CLIENT.n)||'').trim().split(/\s+/)[0];return `<h2>كل سنة وانت طيب${n?' يا <em>'+ESC2(n)+'</em>':''} ✨</h2><p>فريق بالميرا بيتمنالك ٢٠٢٧ سنة كلها خير… وتبدأها في بيتك الجديد على البحر 🌴</p><button class="go2" type="button">شوف عرضك الخاص</button>`})():`<h2>سنة جديدة… <em>وحكاية جديدة</em> في بالميرا</h2><p>كل سنة وانت طيب – ٢٠٢٧ سنة الخير والصفقات الكبيرة إن شاء الله ✨</p><button class="go2" type="button">ادخل ٢٠٢٧</button>`}</div></div>
  <div class="jr">DESIGNED BY JORA</div>`;
  document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
  F=fx(o.querySelector('canvas'));o.querySelector('.x').onclick=()=>close();o.querySelector('.go2').onclick=()=>close();
  setTimeout(()=>{const r=o.querySelector('#nyRl');if(r)r.classList.add('go')},2300);
  setTimeout(()=>{const y=o.querySelector('#nyYr');if(y)y.classList.add('lit');if(F)F.burst()},3800);
  setTimeout(()=>{const t=o.querySelector('#nyTg');if(t)t.classList.add('on')},4300);autoT=setTimeout(()=>close(),11000);
- try{localStorage.setItem('pp-ny27-done','1')}catch(e){}}
+ try{localStorage.setItem(CL?'pp-ny27-cl':'pp-ny27-done','1')}catch(e){}}
 let autoT=null;
 function close(now){clearTimeout(autoT);const o=document.getElementById('nyOv');if(!o||o.dataset.closing)return;if(now){if(F){F.stop();F=null}o.remove();return}o.dataset.closing='1';
  const y=o.querySelector('#nyYr'),z=y&&y.querySelectorAll('.ch')[1];
@@ -114,11 +117,11 @@ function close(now){clearTimeout(autoT);const o=document.getElementById('nyOv');
  setTimeout(()=>o.classList.add('out'),RM?0:1100);setTimeout(()=>{if(F){F.stop();F=null}o.remove();try{document.body.classList.add('nyIn');setTimeout(()=>document.body.classList.remove('nyIn'),1600)}catch(e){}},RM?900:2150)}
 window.ny27Show=show;
 function paperDeco(){document.querySelectorAll('#planBody .paper').forEach((p,i)=>{if(p.querySelector('.nyPx'))return;['tl','tr','bl','br'].forEach(c=>{const e=document.createElement('i');e.className='nyPx c '+c;e.setAttribute('aria-hidden','true');p.appendChild(e)});if(i===0){const s=document.createElement('i');s.className='nyPx sl';s.setAttribute('aria-hidden','true');s.innerHTML='<b>27</b><small>NEW YEAR</small>';p.appendChild(s)}})}
-function heroDeco(){const r=document.querySelector('.hero .ttl .rule');if(r&&!document.querySelector('.nyEd')){const e=document.createElement('div');e.className='nyEd';e.setAttribute('data-noi18n','');e.innerHTML='<small>EDITION</small><i>✦</i><b>2027</b><i>✦</i>';r.insertAdjacentElement('afterend',e)}}
+function heroDeco(){if(CL){const h=document.querySelector('.hero h1');if(h&&!document.querySelector('.nyEd')){const e=document.createElement('div');e.className='nyEd';e.setAttribute('data-noi18n','');e.innerHTML='<small>NEW YEAR</small><i>✦</i><b>2027</b><i>✦</i>';h.insertAdjacentElement('afterend',e)}return}const r=document.querySelector('.hero .ttl .rule');if(r&&!document.querySelector('.nyEd')){const e=document.createElement('div');e.className='nyEd';e.setAttribute('data-noi18n','');e.innerHTML='<small>EDITION</small><i>✦</i><b>2027</b><i>✦</i>';r.insertAdjacentElement('afterend',e)}}
 const deco=()=>{document.body.classList.toggle('ny27',pref());heroDeco();paperDeco();const pb=document.getElementById('planBody');if(pb&&!pb._nyMo){pb._nyMo=new MutationObserver(()=>paperDeco());pb._nyMo.observe(pb,{childList:true,subtree:true})}};
 window.ny27Toggle=()=>{try{pref()?localStorage.setItem('pp-ny27b','0'):localStorage.removeItem('pp-ny27b')}catch(e){}deco();if(!pref())close(true)};
-function blocked(){return ['loginOv','welcome','lock','ryAsk'].some(id=>{const e=document.getElementById(id);return e&&e.offsetParent!==null})}
-function boot(){deco();let done=false;try{done=localStorage.getItem('pp-ny27-done')==='1'}catch(e){}
+function blocked(){if(CL){const g=document.getElementById('whoG');return !document.querySelector('.hero')||!!(g&&g.offsetParent!==null)}return ['loginOv','welcome','lock','ryAsk'].some(id=>{const e=document.getElementById(id);return e&&e.offsetParent!==null})}
+function boot(){deco();if(CL){let k=0;const t=setInterval(()=>{heroDeco();if(document.querySelector('.nyEd')||++k>40)clearInterval(t)},400)}let done=false;try{done=localStorage.getItem(CL?'pp-ny27-cl':'pp-ny27-done')==='1'}catch(e){}
  const want=q==='show'||(pref()&&!done);const go=n=>{if(blocked()&&n<60){setTimeout(()=>go(n+1),1500);return}if(want)show()};setTimeout(()=>go(0),900)}
 if(document.readyState==='complete')boot();else addEventListener('load',boot);
 })();
