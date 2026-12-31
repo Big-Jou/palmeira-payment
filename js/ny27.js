@@ -16,10 +16,10 @@ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').match
 const G='#e9c77b';
 const css=document.createElement('style');css.textContent=`
 #nyOv{position:fixed;inset:0;z-index:2147483000;overflow:hidden;font-family:Cairo,system-ui,sans-serif;color:#fff;background:#040908;opacity:0;transition:opacity .9s ease}
-#nyOv.on{opacity:1}#nyOv.out{opacity:0;transition:opacity 1s ease}
-#nyOv.zoom .yr{animation:none;opacity:1;transform:scale(34)!important;transition:transform 1.7s cubic-bezier(.65,0,.3,1)}
-#nyOv.zoom .tg,#nyOv.zoom .nyLogo,#nyOv.zoom .ey,#nyOv.zoom .ln,#nyOv.zoom .x,#nyOv.zoom .jr{opacity:0!important;transition:opacity .4s}
-#nyOv.zoom .bg{filter:blur(2px) brightness(.9);transition:filter 1.4s}
+#nyOv.on{opacity:1}#nyOv.out{opacity:0;transition:opacity 1.3s ease}
+#nyOv.zoom .yr{animation:none;opacity:1;transform:scale(30)!important;transition:transform 3.6s cubic-bezier(.55,0,.15,1)}
+#nyOv.zoom .tg,#nyOv.zoom .nyLogo,#nyOv.zoom .ey,#nyOv.zoom .ln,#nyOv.zoom .x,#nyOv.zoom .jr{opacity:0!important;transition:opacity .7s}
+#nyOv.zoom .bg{filter:blur(3px) brightness(.85);transition:filter 3s}
 body.nyIn .hero,body.nyIn main,body.nyIn .wrap{animation:nyLand 1.4s cubic-bezier(.2,.7,.2,1)}
 @keyframes nyLand{from{transform:scale(1.06);filter:blur(6px);opacity:.3}to{transform:none;filter:none;opacity:1}}
 #nyOv .bg{position:absolute;inset:-6%;background:url(media/ny27_bg.jpg) center/cover;filter:blur(14px) saturate(1.1) brightness(.42);transform:scale(1.08);animation:nyKb 26s ease-in-out infinite alternate}
@@ -34,8 +34,8 @@ body.nyIn .hero,body.nyIn main,body.nyIn .wrap{animation:nyLand 1.4s cubic-bezie
 #nyOv .yr{--fs:clamp(100px,27vw,300px);position:relative;display:flex;align-items:flex-start;direction:ltr;margin:clamp(6px,2vh,22px) 0 0;opacity:0;animation:nyUp 1.4s .7s cubic-bezier(.2,.7,.2,1) forwards}
 #nyOv .ch,#nyOv .rl .in span{display:block;font-weight:900;font-size:var(--fs);line-height:1.05;letter-spacing:-.02em;
  background:url(media/ny27_strip.jpg) 0 50%/auto 125% repeat-x;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.2px ${G}cc;
- animation:nyPan 38s linear infinite}
-#nyOv .ch:nth-child(2){animation-delay:-9s}#nyOv .ch:nth-child(3){animation-delay:-18s}#nyOv .rl .in span{animation-delay:-27s}
+ animation:nyPan 24s linear infinite}
+#nyOv .ch:nth-child(2){animation-delay:-6s}#nyOv .ch:nth-child(3){animation-delay:-12s}#nyOv .rl .in span{animation-delay:-18s}
 #nyOv .yr .gl{position:absolute;inset:0;pointer-events:none;filter:blur(30px);background:radial-gradient(50% 50% at 50% 55%,${G}22,transparent 70%)}
 @keyframes nyPan{to{background-position:-4560px 50%}}
 #nyOv .rl{position:relative;overflow:hidden;height:calc(var(--fs) * 1.05)}
@@ -98,7 +98,7 @@ body.ny27 .tafqP h2:after{content:' ✦';color:#c9a24a}
  #nyOv .yr{--fs:min(40vw,30vh);display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:1vw;row-gap:0}
  #nyOv .yr .ch,#nyOv .yr .rl{justify-self:center}
  #nyOv .ln.a{top:9%}#nyOv .ln.b{bottom:9%}
- #nyOv.zoom .yr{transform:scale(11)!important;filter:blur(1.5px);transition:transform 1.5s cubic-bezier(.65,0,.3,1),filter 1.5s}
+ #nyOv.zoom .yr{transform:scale(12)!important;transition:transform 3.6s cubic-bezier(.55,0,.15,1)}
 }
 @media (max-width:700px){#nyOv .nyLogo{height:36px}#nyOv .ey{letter-spacing:.32em}}
 @media print{#nyOv{display:none!important}body.ny27:before{display:none}}`;
@@ -134,7 +134,7 @@ let autoT=null;
 function close(now){clearTimeout(autoT);const o=document.getElementById('nyOv');if(!o||o.dataset.closing)return;if(now){if(F){F.stop();F=null}o.remove();return}o.dataset.closing='1';
  const y=o.querySelector('#nyYr'),z=y&&y.querySelectorAll('.ch')[1];
  if(y&&z&&!RM){const a=y.getBoundingClientRect(),b=z.getBoundingClientRect(),pt=innerHeight>innerWidth*1.25;y.style.transformOrigin=((b.left+b.width/2)-a.left)+'px '+((b.top+b.height*(pt?.5:.2))-a.top)+'px';y.style.animation='none';y.style.opacity='1';y.style.transform='scale(1)';void y.offsetWidth;y.style.transform='';o.classList.add('zoom')}
- const portrait=innerHeight>innerWidth*1.25;setTimeout(()=>o.classList.add('out'),RM?0:(portrait?800:1100));setTimeout(()=>{if(F){F.stop();F=null}o.remove();hello();try{document.body.classList.add('nyIn');setTimeout(()=>document.body.classList.remove('nyIn'),1600)}catch(e){}},RM?900:2150)}
+ setTimeout(()=>o.classList.add('out'),RM?0:2700);setTimeout(()=>{if(F){F.stop();F=null}o.remove();hello();try{document.body.classList.add('nyIn');setTimeout(()=>document.body.classList.remove('nyIn'),1600)}catch(e){}},RM?900:4100)}
 window.ny27Show=show;
 function paperDeco(){/* بيمنت العقد رسمي – من غير أي زينة */if(typeof CT!=='undefined'&&CT.on){document.querySelectorAll('#planBody .nyPx').forEach(e=>e.remove());return}document.querySelectorAll('#planBody .paper').forEach((p,i)=>{if(p.querySelector('.nyPx'))return;['tl','tr','bl','br'].forEach(c=>{const e=document.createElement('i');e.className='nyPx c '+c;e.setAttribute('aria-hidden','true');p.appendChild(e)});if(i===0){const s=document.createElement('i');s.className='nyPx sl';s.setAttribute('aria-hidden','true');s.innerHTML='<b>27</b><small>NEW YEAR</small>';p.appendChild(s)}})}
 function heroDeco(){if(CL){const h=document.querySelector('.hero h1');if(h&&!document.querySelector('.nyEd')){const e=document.createElement('div');e.className='nyEd';e.setAttribute('data-noi18n','');e.innerHTML='<small>NEW YEAR</small><i>✦</i><b>2027</b><i>✦</i>';h.insertAdjacentElement('afterend',e)}return}const r=document.querySelector('.hero .ttl .rule');if(r&&!document.querySelector('.nyEd')){const e=document.createElement('div');e.className='nyEd';e.setAttribute('data-noi18n','');e.innerHTML='<small>EDITION</small><i>✦</i><b>2027</b><i>✦</i>';r.insertAdjacentElement('afterend',e)}}
@@ -143,6 +143,6 @@ window.ny27Toggle=()=>{try{pref()?localStorage.setItem('pp-ny27b','0'):localStor
 function blocked(){if(CL){const g=document.getElementById('whoG');return !document.querySelector('.hero')||!!(g&&g.offsetParent!==null)}return ['loginOv','welcome','lock','ryAsk'].some(id=>{const e=document.getElementById(id);return e&&e.offsetParent!==null})}
 function hello(){if(CL)return;try{if(localStorage.getItem('pp-ny27-hi'))return;localStorage.setItem('pp-ny27-hi','1');const n=(window.SES&&(SES.name||'')).split(' ')[0];setTimeout(()=>{try{say('🎆 كل سنة وانت طيب'+(n?' يا '+n:'')+' – ٢٠٢٧ سنة الخير والتارجت المكسور ✨')}catch(e){}},2600)}catch(e){}}
 function boot(){deco();try{if(pref()&&!/^✦/.test(document.title))document.title='✦ '+document.title}catch(e){}if(CL){let k=0;const t=setInterval(()=>{heroDeco();if(document.querySelector('.nyEd')||++k>40)clearInterval(t)},400)}let done=false;try{done=localStorage.getItem(CL?'pp-ny27-cl':'pp-ny27-done')==='1'}catch(e){}
- const want=q==='show'||(pref()&&!done);const go=n=>{if(blocked()&&n<60){setTimeout(()=>go(n+1),1500);return}if(want)show()};setTimeout(()=>go(0),900)}
+ const want=q==='show'||(pref()&&(CL?!done:true));/* البرنامج: كل ما يتفتح • لينك العميل: مرة واحدة */const go=n=>{if(blocked()&&n<60){setTimeout(()=>go(n+1),1500);return}if(want)show()};setTimeout(()=>go(0),900)}
 if(document.readyState==='complete')boot();else addEventListener('load',boot);
 })();
