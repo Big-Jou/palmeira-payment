@@ -107,6 +107,36 @@ window.cuOK=()=>diff()===0&&CU.rows.length>0;
 let lastNet=-1;
 window.cuAfter=function(){const on=typeof sel!=='undefined'&&sel&&SYS[sel]&&SYS[sel].cu;const b=box();b.style.display=on?'block':'none';if(!on)return;
  if(!b.innerHTML||lastNet!==CU.net){lastNet=CU.net;cuDraw()}else cuFoot()};
+
+/* كل بيمنت مخصص مظبوط بيتسجل لوحده عند الأونر (بعد ما السيلز يبطّل تعديل بشوية) */
+let svT=null;function autoSave(){clearTimeout(svT);svT=setTimeout(()=>{try{if(sel==='cu'&&cuOK()&&window.offSaveNow)offSaveNow()}catch(e){}},12000)}
+const _a=window.cuAfter;window.cuAfter=function(){_a();try{if(sel==='cu'&&cuOK())autoSave()}catch(e){}};
+/* 🧩 لوحة الأونر: كل البيمنتات المخصصة أول بأول */
+const own=()=>typeof isOwner==='function'&&isOwner();
+const ESC=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st2=document.createElement('style');st2.textContent=`#cuOwn h2{cursor:pointer;justify-content:space-between}#cuOwn .bdg{background:#c0392b;color:#fff;border-radius:999px;padding:1px 9px;font-size:13px;margin-inline-start:8px}
+#cuOwn .it{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #e3dccb;border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff;flex-wrap:wrap}
+#cuOwn .it.nw{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.12)}#cuOwn .it small{display:block;color:#6b7a75}
+#cuOwn .it button{border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:800;cursor:pointer;background:#0f5c52;color:#fff;margin-inline-start:4px}#cuOwn .it button.pd{background:#17324d}`;document.head.appendChild(st2);
+let LIST=[],seen=0;try{seen=+localStorage.getItem('pp-cu-seen')||0}catch(e){}
+const tN=v=>{const t=Date.parse(v);return isNaN(t)?0:t};
+function sec(){let x=$('cuOwn');if(x)return x;const a=$('admPanel');if(!a)return null;x=document.createElement('section');x.className='panel noprint';x.id='cuOwn';x.style.display='none';
+ x.innerHTML='<h2 onclick="cuOwnTog()"><span style="display:flex;align-items:center;gap:10px"><span class="hbar"></span>🧩 البيمنتات المخصصة<span class="bdg" id="cuBdg" hidden></span></span><span style="color:var(--gold)" id="cuArr">▾</span></h2><div id="cuOB" style="display:none"><div class="hint" style="margin:0 0 10px">كل بيمنت مخصص السيلز بيعمله بيتسجل هنا لوحده – افتحه في البرنامج أو طلّعه PDF</div><div id="cuOL"><small>جاري التحميل…</small></div></div>';
+ a.parentNode.insertBefore(x,a);return x}
+window.cuOwnTog=function(){const b=$('cuOB');if(!b)return;const on=b.style.display==='none';b.style.display=on?'block':'none';$('cuArr').textContent=on?'▴':'▾';if(on){paint();markSeen()}};
+function markSeen(){const m=LIST.reduce((a,o)=>Math.max(a,tN(o.t)),0);if(m>seen){seen=m;try{localStorage.setItem('pp-cu-seen',String(m))}catch(e){}}badge()}
+function badge(){const n=LIST.filter(o=>tN(o.t)>seen).length,b=$('cuBdg');if(b){b.hidden=!n;b.textContent=n+' جديد'}}
+function paint(){const L=$('cuOL');if(!L)return;if(!LIST.length){L.innerHTML='<small>لسه محدش عمل بيمنت مخصص.</small>';return}
+ L.innerHTML=LIST.slice(0,60).map((o,i)=>{const t=new Date(tN(o.t));return `<div class="it${tN(o.t)>seen?' nw':''}"><div><b>${ESC(o.client||'بدون اسم')}</b> • <bdi>${ESC(o.unit)}</bdi><small>${ESC(o.by||'')} • ${t.toLocaleDateString('ar-EG')} ${t.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})} • ${ESC(String(o.system||'').replace('Custom – ','').replace(' payments',' دفعة'))} • الإجمالي ${Math.round(+o.net||0).toLocaleString('en-US')}</small></div><div><button type="button" data-o="${i}">👁️ افتحه</button><button type="button" class="pd" data-p="${i}">📄 PDF</button></div></div>`}).join('');
+ L.querySelectorAll('[data-o],[data-p]').forEach(b=>b.onclick=()=>openIt(LIST[+(b.dataset.o||b.dataset.p)],!!b.dataset.p,b))}
+async function openIt(o,pdf,b){const t=b.textContent;b.textContent='⏳';try{const g=await apiCall({action:'offGet',token:SES.token,id:o.id});const D=JSON.parse(g.data);if(!D||!D.st)throw 0;applyState(D.st);setTimeout(()=>{try{render();$('plan').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}if(pdf)setTimeout(()=>{try{exportPdfPlan()}catch(e){}},700)},300)}catch(e){try{say('تعذّر فتح البيمنت – جرّب تاني')}catch(x){}}b.textContent=t}
+let first=true;
+async function load(){if(!own()||typeof apiCall!=='function'||!(typeof sesOk==='function'&&sesOk()))return;const x=sec();if(!x)return;x.style.display='';
+ try{const r=await apiCall({action:'offList',token:SES.token});if(!r||!r.ok)return;const L=(r.rows||[]).filter(o=>/^Custom/.test(String(o.system||''))).sort((a,b)=>tN(b.t)-tN(a.t));
+  const nw=L.filter(o=>tN(o.t)>seen&&!LIST.some(p=>p.id===o.id));LIST=L;badge();if($('cuOB')&&$('cuOB').style.display!=='none')paint();
+  if(!first&&nw.length)try{say('🧩 بيمنت مخصص جديد من '+(nw[0].by||'السيلز')+' – '+(nw[0].unit||''))}catch(e){}first=false}catch(e){}}
+window.cuOwnLoad=load;setTimeout(load,4000);setInterval(load,120000);
+try{Object.defineProperty(SYS.cu,'n',{get:()=>+CU.y||5,configurable:true});Object.defineProperty(SYS.cu,'cnt',{get:()=>CU.rows.length||1,configurable:true})}catch(e){}
 /* نلف render علشان اللوحة تتحدّث بعده */
 const _r=window.render;if(typeof _r==='function'){window.render=function(){const o=_r.apply(this,arguments);try{cuAfter()}catch(e){}return o}}
 })();
