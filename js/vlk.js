@@ -18,13 +18,22 @@ function build(){const keep=$('code').value,ctOn=typeof CT!=='undefined'&&CT.on,
    const c=S('cash');row.push(c[0]);['3','5','8','10'].forEach(k=>{try{row.push(S(k))}catch(e){row.push(null)}});out.push(row)})}
  finally{$('code').value=keep;try{if(ctOn)CT.on=true;SKIP1=sk}catch(e){}try{render()}catch(e){}}
  return out}
+/* شكل كل نظام (مواعيد الأقساط والدفعات الخاصة) – بنسحبه من بيمنت حقيقي لوحدة واحدة علشان اللينك يعرض البيمنت كاملة */
+async function templates(){const out={},keepSel=typeof sel!=='undefined'?sel:null,keepCode=$('code').value;const W=t=>new Promise(r=>setTimeout(r,t));
+ try{const u=U.find(u=>u.st==='Available'&&!u.bad&&!(typeof isHA==='function'&&isHA(u))&&!(typeof isBulk==='function'&&isBulk(u)));if(!u)return out;
+  $('code').value=u.code;try{sugPick(u.code)}catch(e){}await W(120);
+  for(const k of ['3','5','8','10']){try{pick(k);render();await W(80);const P=window.PLAN_X;if(!P||!P.ent)continue;const c0=P.c0,mo=d=>(d.getUTCFullYear()-c0.getUTCFullYear())*12+d.getUTCMonth()-c0.getUTCMonth();
+   const E=P.ent.filter(e=>/Installment/.test(String(e.l))),am=E.map(e=>Math.round(e.a)),q=mode(am);
+   out[k]={m:E.map(e=>mo(e.d)),s:E.map((e,i)=>Math.abs(am[i]-q)>q*.02&&i<E.length-1?1:0),del:P.r.del>0?1:0}}catch(e){}}}
+ finally{try{$('code').value=keepCode;if(keepCode)sugPick(keepCode);if(keepSel)pick(keepSel);else render()}catch(e){}}
+ return out}
 async function put(id,data,unit){const r=await Promise.race([apiCall({action:'linkNew',token:SES.token,id,unit,system:'المتاح للبروكر',rep:rn(),email:em(),data}),new Promise(z=>setTimeout(()=>z(null),12000))]);return !!(r&&r.ok)}
 async function make(ph){if(!(typeof apiUrl==='function'&&apiUrl())||!(typeof sesOk==='function'&&sesOk()))throw new Error('offline');
- const rows=build();if(!rows.length)throw new Error('empty');const d=new Date();
+ const tp=await templates();const rows=build();if(!rows.length)throw new Error('empty');const d=new Date();
  const R={...(typeof repPub==='function'?repPub(rn(),ph||''):{n:rn(),p:ph||''}),d:('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()};
  const body=b64(JSON.stringify(rows)),CH=38000,parts=[];for(let i=0;i<body.length;i+=CH)parts.push(body.slice(i,i+CH));
  const id=lkNewId();for(let i=0;i<parts.length;i++){if(!await put(id+'c'+i,parts[i],'chunk'))throw new Error('chunk')}
- if(!await put(id,b64(JSON.stringify({v:1,ch:parts.length,r:R,n:rows.length})),'المتاح للبروكر'))throw new Error('head');
+ if(!await put(id,b64(JSON.stringify({v:2,ch:parts.length,r:R,n:rows.length,tp})),'المتاح للبروكر'))throw new Error('head');
  try{sendLog({event:'avail-link',n:rows.length})}catch(e){}
  return location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'')+'v.html?i='+id}
 const st=document.createElement('style');st.textContent=`#vlOv{position:fixed;inset:0;z-index:9500;background:#0009;display:flex;align-items:flex-end;justify-content:center;font-family:inherit;direction:rtl}

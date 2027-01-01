@@ -107,6 +107,46 @@ img{max-width:100%;display:block}a{color:inherit}
 .u .cash td{background:#fbf6e9}
 .u .ex{font-size:11.5px;color:var(--mut);padding:0 14px 10px;line-height:1.7}
 .u .ask{margin:auto 10px 10px;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:12px;background:#1fa855;color:#fff;font-weight:800;font-size:14px;text-decoration:none}
+
+/* plan modal */
+.u tbody tr{cursor:pointer}.u tbody tr:hover td{background:#f1f7f4}
+.u .op{margin:0 10px 8px;display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:12px;border:1.5px solid var(--em);background:#fff;color:var(--em);font:800 14px Alexandria,sans-serif;cursor:pointer}
+#pm{position:fixed;inset:0;z-index:1500;background:#031512cc;backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:760px){#pm{align-items:center}}
+#pm .k{width:min(720px,100%);max-height:94vh;overflow:auto;background:#fbfaf6;border-radius:24px 24px 0 0;box-shadow:0 -20px 50px #0008}
+@media(min-width:760px){#pm .k{border-radius:24px}}
+#pm .hd{position:sticky;top:0;z-index:2;background:linear-gradient(135deg,#062a25,#0f5c52);color:#fff;padding:14px 16px 0;box-shadow:inset 0 -2px 0 #c9a85f}
+#pm .hd .r1{display:flex;align-items:center;gap:10px}
+#pm .hd b{font-size:17px;font-weight:900}#pm .hd small{display:block;color:var(--g2);font-size:12.5px;font-weight:600}
+#pm .xx{margin-inline-start:auto;width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:#ffffff1a;color:#fff;font-size:18px;cursor:pointer;flex:none}
+#pm .tb{display:flex;gap:6px;overflow-x:auto;padding:12px 0 12px;scrollbar-width:none}#pm .tb::-webkit-scrollbar{display:none}
+#pm .tb button{flex:none;border:1.5px solid #ffffff44;background:transparent;color:#fff;border-radius:99px;padding:7px 16px;font:800 14px Alexandria,sans-serif;cursor:pointer}
+#pm .tb button.on{background:var(--g2);border-color:var(--g2);color:#14302b}
+#pm .bd{padding:14px 16px 20px}
+#pm .tot{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:14px 16px;border-radius:16px;background:#fff;border:1.5px solid var(--ln);margin-bottom:12px}
+#pm .tot small{color:var(--mut);font-weight:700}#pm .tot b{font-size:24px;font-weight:900;color:var(--em)}
+#pm .ex{background:#fff8e6;border:1.5px solid #ecd9a6;border-radius:16px;padding:12px 14px;margin-bottom:12px}
+#pm .ex h4{margin:0 0 6px;font-size:15px}#pm .ex ul{margin:0;padding:0 18px 0 0;line-height:2;font-size:14px}#pm .ex li b{color:var(--em)}
+#pm .say{background:#eef5f2;border-radius:14px;padding:11px 14px;font-size:14px;line-height:1.8;margin-bottom:12px}#pm .say b{color:var(--em)}
+#pm .dd{background:#fff;border:1.5px dashed var(--em);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+#pm .dd label{font-weight:800;font-size:13.5px;display:block;margin-bottom:6px}
+#pm .dd input{width:100%;height:46px;border:1.5px solid var(--ln);border-radius:12px;padding:0 12px;font:800 17px Alexandria,sans-serif;color:var(--ink);direction:ltr;text-align:center}
+#pm .dd .rs{margin-top:8px;font-size:13.5px;line-height:1.9}
+#pm table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1.5px solid var(--ln);font-size:13.5px}
+#pm th{background:var(--d);color:#fff;padding:9px 6px;font-weight:700;font-size:12.5px}
+#pm td{padding:8px 6px;border-bottom:1px solid #eee6d6;text-align:center;font-weight:700}
+#pm td.l{text-align:right}#pm tr.sp td{background:#fbf6e9}#pm tr.dp td{background:#e3f1ec}
+#pm .mt{font-size:12.5px;color:var(--mut);margin:10px 2px;line-height:1.8}
+#pm .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#pm .bt>*{display:flex;align-items:center;justify-content:center;gap:6px;height:50px;border-radius:14px;border:1.5px solid var(--ln);background:#fff;color:var(--ink);font:800 14.5px Alexandria,sans-serif;cursor:pointer;text-decoration:none}
+#pm .bt .wa{background:#1fa855;border-color:#1fa855;color:#fff;grid-column:1/-1;height:54px;font-size:16px}
+.guide{display:grid;gap:10px}
+.guide details{background:#fff;border:1.5px solid var(--ln);border-radius:16px;padding:0 14px}
+.guide summary{cursor:pointer;list-style:none;padding:13px 0;font-weight:900;font-size:15.5px;display:flex;justify-content:space-between;align-items:center}
+.guide summary::-webkit-details-marker{display:none}.guide summary:after{content:'＋';color:var(--g)}.guide details[open] summary:after{content:'－'}
+.guide summary span{font-size:12.5px;color:var(--mut);font-weight:600;margin-inline-start:8px}
+.guide ul{margin:0 0 12px;padding:0 18px 0 0;line-height:2;font-size:14px}.guide .say{background:#eef5f2;border-radius:12px;padding:9px 12px;font-size:13.5px;margin-bottom:12px}
+@media print{body *{visibility:hidden}#pm,#pm *{visibility:visible}#pm{position:absolute;inset:0;background:#fff;display:block}#pm .k{max-height:none;box-shadow:none;width:100%}#pm .hd{background:#fff;color:#000;box-shadow:none;border-bottom:2px solid #000}#pm .hd small{color:#000}#pm .xx,#pm .tb,#pm .bt,#pm .dd,#pm .say{display:none!important}#pm th{background:#000!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#pm .ex{background:#fff;border-color:#000}}
 .empty{padding:40px 10px;text-align:center;color:var(--mut)}
 .note{margin:22px 0;padding:14px 16px;border-radius:16px;background:#fff;border:1px dashed var(--g);font-size:13px;color:var(--mut);line-height:1.9}
 .rep{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:8px;align-items:center;background:var(--d);color:#fff;border-radius:99px;padding:7px 8px 7px 16px;box-shadow:0 12px 30px -10px #000a;max-width:calc(100% - 20px)}
@@ -162,17 +202,85 @@ const WHO=await new Promise(res=>{if(/[?&]pv=1/.test(location.search)){res('');r
 const blds=[...new Set(AV.map(u=>u.bld))].sort((a,b)=>+a-+b);
 const minP=AV.length?Math.min(...AV.map(u=>u.cash||u.gross)):0;
 let F={b:'all',t:'all',q:'',s:'bld'};
+const TP=(H&&H.tp)||{};
+const SN={cash:'كاش',3:'3 سنين',5:'5 سنين',8:'8 سنين',10:'10 سنين'};
+const pct=(a,n)=>n?(Math.round(a/n*1000)/10)+'%':'';
+const addM=(d,m)=>{const x=new Date(d.getFullYear(),d.getMonth()+m,1);x.setDate(Math.min(d.getDate(),new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x};
+const fD=d=>d.toLocaleDateString('en-GB');
+const yT=y=>y===1?'سنة':y===2?'سنتين':y<=10?y+' سنين':y+' سنة',moT=m=>m===1?'شهر':m===2?'شهرين':m+' شهور';
+const mTxt=m=>m===0?'عند التعاقد':m<12?'بعد '+moT(m):'بعد '+yT(Math.floor(m/12))+(m%12?' و'+moT(m%12):'');
+function sched(u,k,W){/* W = مقدم إضافي (خصمك مقدمك) لنظامي 3 و5 */
+ if(k==='cash')return{net:u.cash,rows:[{m:0,t:'دفعة واحدة (كاش)',a:u.cash,c:'dp'}],dp:u.cash,del:0};
+ const s=u['s'+k];if(!s)return null;let [net,dp,q,reg,del,sp,spn]=s;const T=TP[k];
+ let M=T&&T.m&&T.m.length?T.m.slice():Array.from({length:reg+spn},(_,i)=>(k==='3'||k==='5'?0:3)+3*i),SP=T&&T.s?T.s.slice():M.map(()=>0);
+ const rows=[];let ex=0;
+ if(W>0&&(k==='3'||k==='5')){W=Math.min(W,net-1000);ex=Math.floor(W*(net-W)/net/100)*100;const base=net-W-ex,C=M.length;const e=Math.ceil(base/C/100)*100;rows.push({m:0,t:'المقدم',a:W,c:'dp'});let used=0;M.forEach((m,i)=>{const a=i<C-1?e:base-used;used+=a;rows.push({m:m+3,t:'القسط '+(i+1),a})});return{net:net-ex,rows,dp:W,del:0,ex,orig:net}}
+ if(dp>0)rows.push({m:0,t:'المقدم',a:dp,c:'dp'});
+ let used=0,qi=0;M.forEach((m,i)=>{const isS=SP[i]&&sp>0;const a=isS?sp:q;rows.push({m,t:isS?'دفعة '+pct(sp,net)+' '+mTxt(m):'القسط '+(++qi),a,c:isS?'sp':''});used+=a});
+ const want=net-dp-del;if(rows.length){const L=rows[rows.length-1];L.a+=want-used}
+ if(del>0)rows.push({m:null,t:'دفعة الاستلام '+pct(del,net),a:del,c:'sp'});
+ return{net,rows,dp,del}}
+function explain(u,k,S){const L=[],n=S.net;
+ if(k==='cash'){L.push('السعر بعد خصم <b>35%</b>: <b>'+M(u.cash)+'</b> ج – بيتدفع مرة واحدة عند التعاقد');L.push('العميل بيوفّر <b>'+M(u.gross-u.cash)+'</b> ج عن السعر الأساسي');return L}
+ const R=S.rows,I=R.filter(r=>/^القسط/.test(r.t)),sp=R.filter(r=>r.c==='sp'&&r.m!==null),dl=R.find(r=>r.m===null);
+ if(k==='3')L.push('خصم <b>10%</b> على السعر – الإجمالي <b>'+M(n)+'</b> ج بدل '+M(u.gross));
+ if(S.ex)L.push('خصمك مقدمك: دفع مقدم <b>'+M(S.dp)+'</b> فأخد خصم <b>'+M(S.ex)+'</b> ج على المتبقي');
+ if(S.dp>0)L.push('المقدم '+pct(S.dp,S.orig||n)+' = <b>'+M(S.dp)+'</b> ج عند التعاقد');else L.push('<b>من غير مقدم</b> – أول قسط بيتدفع عند التعاقد وهو اللي بيعتبر المقدم');
+ sp.forEach(r=>L.push(r.t+' = <b>'+M(r.a)+'</b> ج'));
+ if(I.length)L.push('<b>'+I.length+'</b> قسط ربع سنوي (كل 3 شهور) ≈ <b>'+M(I[0].a)+'</b> ج'+(I.length>1?' – آخر قسط '+mTxt(I[I.length-1].m):''));
+ if(dl)L.push(dl.t+' = <b>'+M(dl.a)+'</b> ج وبتتدفع عند الاستلام');
+ return L}
+function sayTxt(u,k,S){const I=S.rows.filter(r=>/^القسط/.test(r.t));
+ if(k==='cash')return 'قول للعميل: «لو هتدفع كاش بتاخد خصم 35% – يعني الوحدة بـ <b>'+M(u.cash)+'</b> بدل '+M(u.gross)+'».';
+ if(k==='3')return 'قول للعميل: «3 سنين بخصم 10% ومن غير مقدم – أول قسط <b>'+M(I[0]&&I[0].a)+'</b> عند التعاقد وبعدها نفس القسط كل 3 شهور».';
+ if(k==='5')return 'قول للعميل: «تحجز من غير مقدم – أول قسط <b>'+M(I[0]&&I[0].a)+'</b> عند التعاقد والباقي كل 3 شهور على 5 سنين. ولو دفعت مقدم بتاخد خصم بنفس نسبته (خصمك مقدمك)».';
+ return 'قول للعميل: «تحجز بمقدم <b>'+M(S.dp)+'</b> بس ('+pct(S.dp,S.net)+') وقسط ربع سنوي حوالي <b>'+M(I[0]&&I[0].a)+'</b> على '+SN[k]+'».'}
+function gLines(u,k,S){const n=S.net,L=[];if(k==='cash')return['خصم <b>35%</b> على سعر الوحدة','بيتدفع <b>مرة واحدة</b> عند التعاقد'];
+ const I=S.rows.filter(r=>/^القسط/.test(r.t)),sp=S.rows.filter(r=>r.c==='sp'&&r.m!==null),dl=S.rows.find(r=>r.m===null);
+ if(k==='3')L.push('خصم <b>10%</b> على السعر');
+ if(S.dp>0)L.push('مقدم <b>'+pct(S.dp,n)+'</b> عند التعاقد');else L.push('<b>من غير مقدم</b> – أول قسط بيتدفع عند التعاقد');
+ sp.forEach(r=>L.push('دفعة <b>'+pct(r.a,n)+'</b> '+mTxt(r.m)));
+ if(I.length)L.push('<b>'+I.length+'</b> قسط ربع سنوي متساوي (كل 3 شهور)'+(S.dp>0?' – أول قسط بعد 3 شهور':''));
+ if(dl)L.push('دفعة استلام <b>'+pct(dl.a,n)+'</b> عند الاستلام');
+ if(k==='3'||k==='5')L.push('🎁 <b>خصمك مقدمك</b>: لو العميل دفع مقدم بياخد خصم بنفس نسبته على الباقي');
+ return L}
+const GUIDE=[['cash','كاش','خصم 35%'],['3','3 سنين','خصم 10% • من غير مقدم'],['5','5 سنين','من غير مقدم • خصمك مقدمك'],['8','8 سنين','مقدم 5%'],['10','10 سنين','مقدم 10%']].map(([k,n,sub])=>{const u=AV.find(x=>k==='cash'||x['s'+k]);if(!u)return '';const S=sched(u,k,0);if(!S)return '';
+ return `<details><summary>${n}<span>${sub}</span></summary><ul>${gLines(u,k,S).map(x=>'<li>'+x+'</li>').join('')}</ul><div class="say">${k==='cash'?'💬 «لو جاهز كاش بتاخد خصم 35% – أوفر نظام»':k==='5'||k==='3'?'💬 «تحجز من غير مقدم – وأول قسط هو مقدمك»':'💬 «تحجز بمقدم '+sub.replace('مقدم ','')+' بس والباقي على '+n+'»'}</div></details>`}).join('');
+function pmOpen(code,k){const u=AV.find(x=>x.code===code);if(!u)return;let W=0;const o=document.createElement('div');o.id='pm';document.body.appendChild(o);document.documentElement.style.overflow='hidden';
+ const close=()=>{o.remove();document.documentElement.style.overflow=''};o.addEventListener('click',e=>{if(e.target===o)close()});
+ const draw=()=>{const S=sched(u,k,W);if(!S){close();return}const d0=new Date();
+  const rows=S.rows.map((r,i)=>`<tr class="${r.c||''}"><td>${i+1}</td><td class="l">${r.t}</td><td>${r.m===null?'عند الاستلام':fD(addM(d0,r.m))}</td><td>${M(r.a)}</td><td>${pct(r.a,S.net)}</td></tr>`).join('');
+  o.innerHTML=`<div class="k" role="dialog" aria-modal="true"><div class="hd"><div class="r1"><div><b>${tname(u)} • <span class="ltr">${u.code}</span></b><small>${flN(u.fl)} • ${A(u.ua)} م²${u.ga>0?' + '+(u.k==='ph'?'روف':'جاردن')+' '+A(u.ga)+' م²':''} • سعر الوحدة ${M(u.gross)} ج</small></div><button class="xx" type="button" aria-label="قفل">✕</button></div>
+  <div class="tb">${['cash','3','5','8','10'].filter(x=>x==='cash'||u['s'+x]).map(x=>`<button type="button" data-x="${x}"${x===k?' class="on"':''}>${SN[x]}</button>`).join('')}</div></div>
+  <div class="bd"><div class="tot"><small>إجمالي ${SN[k]}</small><b class="ltr">${M(S.net)} ج</b></div>
+  <div class="ex"><h4>📘 النظام ده ماشي إزاي؟</h4><ul>${explain(u,k,S).map(x=>'<li>'+x+'</li>').join('')}</ul></div>
+  <div class="say">💬 ${sayTxt(u,k,S)}</div>
+  ${k==='3'||k==='5'?`<div class="dd"><label>🎁 خصمك مقدمك – لو العميل عايز يدفع مقدم، اكتبه وشوف الخصم</label><input id="pmW" inputmode="numeric" placeholder="مثلًا 500,000" value="${W?M(W):''}"><div class="rs">${S.ex?'✅ خصم <b>'+M(S.ex)+'</b> ج – الإجمالي بقى <b>'+M(S.net)+'</b> بدل '+M(S.orig):'اكتب المبلغ والبيمنت هتتحسب تاني لوحدها'}</div></div>`:''}
+  <table><thead><tr><th>#</th><th>البيان</th><th>التاريخ</th><th>المبلغ</th><th>النسبة</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="mt">📅 التواريخ محسوبة لو التعاقد النهارده (${fD(d0)}) – بتتحرك مع يوم التعاقد.<br>➕ بيتضاف عند الاستلام: مقايسات وصيانة حسب العقد.<br>📌 الأسعار بتاريخ ${E(R.d||'')} – السعر النهائي وقت التعاقد.</div>
+  <div class="bt"><a class="wa" id="pmWa" target="_blank" rel="noopener">💬 ابعت البيمنت لعميلك واتساب</a><button type="button" id="pmCp">📋 انسخ البيمنت</button><button type="button" id="pmPr">🖨️ اطبع / PDF</button></div></div></div>`;
+  const txt=()=>{const L=['🏠 *بالميرا ريزيدنس – العلمين الجديدة*','الوحدة: '+u.code+' ('+tname(u)+' – '+A(u.ua)+' م²'+(u.ga>0?' + '+A(u.ga)+' م² '+(u.k==='ph'?'روف':'جاردن'):'')+')','النظام: *'+SN[k]+'*','💰 الإجمالي: *'+M(S.net)+' ج*',''];
+   S.rows.forEach(r=>{if(/^القسط/.test(r.t))return;L.push('• '+r.t+': '+M(r.a)+' ج')});const I=S.rows.filter(r=>/^القسط/.test(r.t));if(I.length)L.push('• '+I.length+' قسط ربع سنوي ≈ '+M(I[0].a)+' ج');
+   L.push('+ مقايسات وصيانة عند الاستلام','','للحجز والاستفسار: '+(R.n||'')+(ph?' – '+ph:''));return L.join('\n')};
+  o.querySelector('#pmWa').href='https://wa.me/?text='+encodeURIComponent(txt());
+  o.querySelector('.xx').onclick=close;o.querySelectorAll('.tb button').forEach(b=>b.onclick=()=>{k=b.dataset.x;W=0;draw()});
+  o.querySelector('#pmCp').onclick=async e=>{try{await navigator.clipboard.writeText(txt())}catch(x){}e.target.textContent='✓ اتنسخت';setTimeout(()=>e.target.textContent='📋 انسخ البيمنت',1500)};
+  o.querySelector('#pmPr').onclick=()=>print();
+  const wi=o.querySelector('#pmW');if(wi)wi.onchange=()=>{W=Math.max(0,+String(wi.value).replace(/[^\d]/g,'')||0);draw()}};
+ draw()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-u][data-k]');if(t&&!t.closest('#pm'))pmOpen(t.dataset.u,t.dataset.k)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.getElementById('pm');if(o){o.remove();document.documentElement.style.overflow=''}}});
 function sysRows(u){const r=[];
- r.push(`<tr class="cash"><td>كاش<small>خصم 35%</small></td><td>—</td><td>دفعة واحدة</td><td>${M(u.cash)}</td></tr>`);
+ r.push(`<tr class="cash" data-u="${u.code}" data-k="cash"><td>كاش<small>خصم 35%</small></td><td>—</td><td>دفعة واحدة</td><td>${M(u.cash)}</td></tr>`);
  const L=[['3 سنين',u.s3,'خصم 10%'],['5 سنين',u.s5,'من غير مقدم'],['8 سنين',u.s8,''],['10 سنين',u.s10,'']];
- L.forEach(([n,s,sub])=>{if(!s)return;const [net,dp,q,c]=s;r.push(`<tr><td>${n}${sub?'<small>'+sub+'</small>':''}</td><td>${dp>0?M(dp):'أول قسط'}</td><td>${M(q)}<small>${c} قسط ربع سنوي</small></td><td>${M(net)}</td></tr>`)});
+ L.forEach(([n,s,sub],ix)=>{if(!s)return;const [net,dp,q,c]=s;r.push(`<tr data-u="${u.code}" data-k="${['3','5','8','10'][ix]}"><td>${n}${sub?'<small>'+sub+'</small>':''}</td><td>${dp>0?M(dp):'أول قسط'}</td><td>${M(q)}<small>${c} قسط ربع سنوي</small></td><td>${M(net)}</td></tr>`)});
  return r.join('')}
 function extras(u){const x=[];[['8 سنين',u.s8],['10 سنين',u.s10]].forEach(([n,s])=>{if(!s)return;const p=[];if(s[5]>0)p.push('دفعة '+M(s[5])+(s[6]>1?' ×'+s[6]:''));if(s[4]>0)p.push('دفعة استلام '+M(s[4]));if(p.length)x.push(n+': '+p.join(' + '))});return x.length?'<div class="ex">➕ '+x.join(' • ')+'</div>':''}
 function card(u){const msg='أهلًا، بسأل على الوحدة '+u.code+' ('+tname(u)+' – '+A(u.ua)+' م²) في بالميرا ريزيدنس';
  return `<div class="u"><div class="h"><span class="t">${tname(u)}</span><span class="c">${u.code}</span></div>
  <div class="m">${flN(u.fl)} • مساحة <b>${A(u.ua)} م²</b>${u.ga>0?' + '+(u.k==='ph'?'روف':'جاردن')+' <b>'+A(u.ga)+' م²</b>':''}</div>
  <div class="p"><small>سعر الوحدة</small><b class="ltr">${M(u.gross)} ج</b></div>
- <table><thead><tr><th>النظام</th><th>المقدم</th><th>القسط</th><th>الإجمالي</th></tr></thead><tbody>${sysRows(u)}</tbody></table>${extras(u)}
+ <table><thead><tr><th>النظام</th><th>المقدم</th><th>القسط</th><th>الإجمالي</th></tr></thead><tbody>${sysRows(u)}</tbody></table>${extras(u)}<button class="op" type="button" data-u="${u.code}" data-k="10">📄 شوف البيمنت كاملة وابعتها لعميلك</button>
  ${wa?`<a class="ask" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">💬 اسأل على الوحدة دي</a>`:''}</div>`}
 function list(){let L=AV.filter(u=>(F.b==='all'||u.bld===F.b)&&(F.t==='all'||(F.t==='g'?u.gd:F.t===u.k&&!u.gd))&&(!F.q||u.code.includes(F.q.toUpperCase())||String(A(u.ua)).includes(F.q)));
  const so={bld:(a,b)=>+a.bld-+b.bld||a.fl-b.fl||a.code.localeCompare(b.code),pa:(a,b)=>a.gross-b.gross,pd:(a,b)=>b.gross-a.gross,ar:(a,b)=>a.ua-b.ua}[F.s];L.sort(so);
@@ -192,6 +300,7 @@ $('#app').innerHTML=`<header class="hero"><div class="bg"></div><div class="sh">
  <div class="wrap">
  <section class="sec rv"><h2>جوه بالميرا</h2><div class="gal">${[['aerial7.jpg','الماستر بلان من فوق'],['pool_wide.jpg','7 حمامات سباحة'],['aqua.jpg','أكوا بارك'],['club.jpg','النادي الخاص'],['c_night.jpg','المشروع بالليل'],['c_gym.jpg','جيم وخدمات']].map(g=>`<figure><img src="media/${g[0]}" alt="" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`).join('')}</div></section>
  <section class="sec rv"><h2>ليه بالميرا؟</h2><div class="why">${why}</div></section>
+ <section class="sec rv"><h2>دليلك للأنظمة – تكلّم العميل إزاي</h2><div class="guide">${GUIDE}</div><p style="font-size:13px;color:var(--mut);margin:10px 2px 0">💡 دوس على أي نظام جوه كارت أي وحدة يطلعلك البيمنت كاملة بالتواريخ والمبالغ، وتبعتها لعميلك واتساب أو تطبعها.</p></section>
  <section class="sec rv"><h2>أنظمة السداد</h2><div class="sys"><div><b>كاش</b><span>خصم 35% على السعر</span></div><div><b>3 سنين</b><span>خصم 10% • 12 قسط ربع سنوي</span></div><div><b>5 سنين</b><span>من غير مقدم • 20 قسط</span></div><div><b>8 سنين</b><span>مقدم 5% • 33 قسط</span></div><div><b>10 سنين</b><span>مقدم 10% • 41 قسط</span></div></div></section>
  </div>
  <div class="fl"><div class="wrap"><div class="chips" id="cb"><button data-b="all" class="on">كل العماير<small>${AV.length}</small></button>${blds.map(b=>`<button data-b="${b}">عمارة ${b}<small>${AV.filter(u=>u.bld===b).length}</small></button>`).join('')}</div>
