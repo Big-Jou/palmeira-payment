@@ -33,7 +33,7 @@ async function make(ph){if(!(typeof apiUrl==='function'&&apiUrl())||!(typeof ses
  const R={...(typeof repPub==='function'?repPub(rn(),ph||''):{n:rn(),p:ph||''}),d:('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()};
  const body=b64(JSON.stringify(rows)),CH=38000,parts=[];for(let i=0;i<body.length;i+=CH)parts.push(body.slice(i,i+CH));
  const id=lkNewId();for(let i=0;i<parts.length;i++){if(!await put(id+'c'+i,parts[i],'chunk'))throw new Error('chunk')}
- if(!await put(id,b64(JSON.stringify({v:2,ch:parts.length,r:R,n:rows.length,tp})),'المتاح للبروكر'))throw new Error('head');
+ if(!await put(id,b64(JSON.stringify({v:2,ch:parts.length,r:R,n:rows.length,tp,...(()=>{try{const m={q:6,s:4};return{mq:m.q,ms:m.s,my:'2029'}}catch(e){return{}}})()})),'المتاح للبروكر'))throw new Error('head');
  try{sendLog({event:'avail-link',n:rows.length})}catch(e){}
  return location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'')+'v.html?i='+id}
 const st=document.createElement('style');st.textContent=`#vlOv{position:fixed;inset:0;z-index:9500;background:#0009;display:flex;align-items:flex-end;justify-content:center;font-family:inherit;direction:rtl}

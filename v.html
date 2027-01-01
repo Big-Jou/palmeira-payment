@@ -202,7 +202,8 @@ const WHO=await new Promise(res=>{if(/[?&]pv=1/.test(location.search)){res('');r
 const blds=[...new Set(AV.map(u=>u.bld))].sort((a,b)=>+a-+b);
 const minP=AV.length?Math.min(...AV.map(u=>u.cash||u.gross)):0;
 let F={b:'all',t:'all',q:'',s:'bld'};
-const TP=(H&&H.tp)||{};
+const TP=(H&&H.tp)||{};const MQ=(H&&H.mq)||6,MS=(H&&H.ms)||4,MY=(H&&H.my)||'2029';
+const mnt=u=>({q:Math.floor(u.gross*MQ/100),s:Math.floor(u.gross*MS/100)});
 const SN={cash:'كاش',3:'3 سنين',5:'5 سنين',8:'8 سنين',10:'10 سنين'};
 const pct=(a,n)=>n?(Math.round(a/n*1000)/10)+'%':'';
 const addM=(d,m)=>{const x=new Date(d.getFullYear(),d.getMonth()+m,1);x.setDate(Math.min(d.getDate(),new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x};
@@ -246,6 +247,38 @@ function gLines(u,k,S){const n=S.net,L=[];if(k==='cash')return['خصم <b>35%</b
  return L}
 const GUIDE=[['cash','كاش','خصم 35%'],['3','3 سنين','خصم 10% • من غير مقدم'],['5','5 سنين','من غير مقدم • خصمك مقدمك'],['8','8 سنين','مقدم 5%'],['10','10 سنين','مقدم 10%']].map(([k,n,sub])=>{const u=AV.find(x=>k==='cash'||x['s'+k]);if(!u)return '';const S=sched(u,k,0);if(!S)return '';
  return `<details><summary>${n}<span>${sub}</span></summary><ul>${gLines(u,k,S).map(x=>'<li>'+x+'</li>').join('')}</ul><div class="say">${k==='cash'?'💬 «لو جاهز كاش بتاخد خصم 35% – أوفر نظام»':k==='5'||k==='3'?'💬 «تحجز من غير مقدم – وأول قسط هو مقدمك»':'💬 «تحجز بمقدم '+sub.replace('مقدم ','')+' بس والباقي على '+n+'»'}</div></details>`}).join('');
+/* 📄 البيمنت كصورة / PDF – بترسم على Canvas علشان تشتغل على أي موبايل (حتى جوه واتساب) */
+const li=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+async function drawPlan(u,k,S){try{await document.fonts.ready}catch(e){}
+ const W=1240,F='Alexandria, Cairo, Tahoma, sans-serif',rows=S.rows,mm=mnt(u),ex=explain(u,k,S).map(x=>x.replace(/<[^>]+>/g,''));
+ const H=330+ex.length*44+90+(rows.length+4)*44+200;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);x.direction='rtl';x.textBaseline='middle';
+ const [l1,l2]=await Promise.all([li('media/logo_pal_green.png'),li('media/logo_ma_green.png')]);
+ if(l1){const h=70,w=l1.width*h/l1.height;x.drawImage(l1,60,40,w,h)}if(l2){const h=70,w=l2.width*h/l2.height;x.drawImage(l2,W-60-w,40,w,h)}
+ x.fillStyle='#000';x.textAlign='center';x.font='900 44px '+F;x.fillText('خطة السداد – '+SN[k],W/2,165);
+ x.font='600 26px '+F;x.fillStyle='#333';x.fillText('بالميرا ريزيدنس – العلمين الجديدة • '+tname(u)+' • '+u.code,W/2,212);
+ x.fillText(flN(u.fl)+' • '+A(u.ua)+' م²'+(u.ga>0?' + '+(u.k==='ph'?'روف ':'جاردن ')+A(u.ga)+' م²':'')+' • سعر الوحدة '+M(u.gross)+' ج',W/2,252);
+ x.fillStyle='#000';x.fillRect(60,285,W-120,4);
+ let y=330;x.textAlign='right';x.font='800 28px '+F;x.fillText('الإجمالي: '+M(S.net)+' جنيه',W-60,y);y+=50;
+ x.font='600 25px '+F;ex.forEach(t=>{x.fillText('• '+t,W-60,y);y+=44});y+=20;
+ const cols=[[W-60,'#',70],[W-130,'البيان',430],[W-560,'التاريخ',230],[W-790,'المبلغ',230],[W-1020,'النسبة',160]];
+ x.fillStyle='#000';x.fillRect(60,y-22,W-120,48);x.fillStyle='#fff';x.font='800 24px '+F;cols.forEach(([cx,t,w])=>{x.textAlign='center';x.fillText(t,cx-w/2,y+2)});y+=48;
+ const d0=new Date(),line=(vals,bold,bg)=>{if(bg){x.fillStyle=bg;x.fillRect(60,y-22,W-120,44)}x.fillStyle='#000';x.font=(bold?'800':'600')+' 24px '+F;vals.forEach((v,i)=>{const [cx,,w]=cols[i];x.textAlign='center';x.fillText(String(v),cx-w/2,y)});x.strokeStyle='#ccc';x.lineWidth=1;x.beginPath();x.moveTo(60,y+22);x.lineTo(W-60,y+22);x.stroke();y+=44};
+ rows.forEach((r,i)=>line([i+1,r.t,r.m===null?'عند الاستلام':fD(addM(d0,r.m)),M(r.a),pct(r.a,S.net)],r.c==='dp'||r.c==='sp',r.c?'#eeeeee':null));
+ line(['','الإجمالي','',M(rows.reduce((a,r)=>a+r.a,0)),'100%'],true,'#dddddd');
+ line(['+','مقايسات (عدادات) '+MQ+'%',MY,M(mm.q),MQ+'%'],false,null);line(['+','صيانة '+MS+'%',MY,M(mm.s),MS+'%'],false,null);
+ y+=20;x.textAlign='right';x.font='600 21px '+F;x.fillStyle='#333';
+ x.fillText('التواريخ محسوبة لو التعاقد يوم '+fD(d0)+' • المقايسات والصيانة على سعر الوحدة الأساسي وخارج إجمالي النظام',W-60,y);y+=36;
+ x.fillText('الأسعار بتاريخ '+(R.d||'')+' والسعر النهائي وقت التعاقد • للحجز: '+(R.n||'')+(ph?' – '+ph:''),W-60,y);y+=40;
+ x.textAlign='center';x.font='600 16px '+F;x.fillStyle='#888';x.fillText('المعمرون العرب للاستثمار العقاري والتنمية • DESIGNED BY JORA',W/2,y);
+ return c}
+let JSPDF=null;const loadPdf=()=>JSPDF?Promise.resolve(JSPDF):new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='js/vendor/jspdf.umd.min.js';sc.onload=()=>{JSPDF=window.jspdf&&window.jspdf.jsPDF;JSPDF?res(JSPDF):rej()};sc.onerror=rej;document.head.appendChild(sc)});
+async function exportPlan(u,k,S,kind){const c=await drawPlan(u,k,S),nm='بيمنت-'+u.code+'-'+SN[k].replace(/\s/g,'');let blob,name,type;
+ if(kind==='pdf'){const J=await loadPdf();const doc=new J({unit:'pt',format:'a4'});const PH=Math.round(c.width*842/595);for(let y=0,i=0;y<c.height;y+=PH,i++){const sl=document.createElement('canvas');sl.width=c.width;sl.height=PH;const sx=sl.getContext('2d');sx.fillStyle='#fff';sx.fillRect(0,0,sl.width,PH);sx.drawImage(c,0,-y);if(i)doc.addPage();doc.addImage(sl.toDataURL('image/jpeg',.92),'JPEG',0,0,595,842)}blob=doc.output('blob');name=nm+'.pdf';type='application/pdf'}
+ else{blob=await new Promise(r=>c.toBlob(r,'image/png'));name=nm+'.png';type='image/png'}
+ const f=new File([blob],name,{type});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
 function pmOpen(code,k){const u=AV.find(x=>x.code===code);if(!u)return;let W=0;const o=document.createElement('div');o.id='pm';document.body.appendChild(o);document.documentElement.style.overflow='hidden';
  const close=()=>{o.remove();document.documentElement.style.overflow=''};o.addEventListener('click',e=>{if(e.target===o)close()});
  const draw=()=>{const S=sched(u,k,W);if(!S){close();return}const d0=new Date();
@@ -256,16 +289,16 @@ function pmOpen(code,k){const u=AV.find(x=>x.code===code);if(!u)return;let W=0;c
   <div class="ex"><h4>📘 النظام ده ماشي إزاي؟</h4><ul>${explain(u,k,S).map(x=>'<li>'+x+'</li>').join('')}</ul></div>
   <div class="say">💬 ${sayTxt(u,k,S)}</div>
   ${k==='3'||k==='5'?`<div class="dd"><label>🎁 خصمك مقدمك – لو العميل عايز يدفع مقدم، اكتبه وشوف الخصم</label><input id="pmW" inputmode="numeric" placeholder="مثلًا 500,000" value="${W?M(W):''}"><div class="rs">${S.ex?'✅ خصم <b>'+M(S.ex)+'</b> ج – الإجمالي بقى <b>'+M(S.net)+'</b> بدل '+M(S.orig):'اكتب المبلغ والبيمنت هتتحسب تاني لوحدها'}</div></div>`:''}
-  <table><thead><tr><th>#</th><th>البيان</th><th>التاريخ</th><th>المبلغ</th><th>النسبة</th></tr></thead><tbody>${rows}</tbody></table>
-  <div class="mt">📅 التواريخ محسوبة لو التعاقد النهارده (${fD(d0)}) – بتتحرك مع يوم التعاقد.<br>➕ بيتضاف عند الاستلام: مقايسات وصيانة حسب العقد.<br>📌 الأسعار بتاريخ ${E(R.d||'')} – السعر النهائي وقت التعاقد.</div>
-  <div class="bt"><a class="wa" id="pmWa" target="_blank" rel="noopener">💬 ابعت البيمنت لعميلك واتساب</a><button type="button" id="pmCp">📋 انسخ البيمنت</button><button type="button" id="pmPr">🖨️ اطبع / PDF</button></div></div></div>`;
+  <table><thead><tr><th>#</th><th>البيان</th><th>التاريخ</th><th>المبلغ</th><th>النسبة</th></tr></thead><tbody>${rows}<tr class="dp"><td colspan="3" class="l">الإجمالي</td><td>${M(S.rows.reduce((a,r)=>a+r.a,0))}</td><td>100%</td></tr><tr><td>➕</td><td class="l">مقايسات (عدادات) ${MQ}%</td><td>${MY}</td><td>${M(mnt(u).q)}</td><td>${MQ}%</td></tr><tr><td>➕</td><td class="l">صيانة ${MS}%</td><td>${MY}</td><td>${M(mnt(u).s)}</td><td>${MS}%</td></tr></tbody></table>
+  <div class="mt">📅 التواريخ محسوبة لو التعاقد النهارده (${fD(d0)}) – بتتحرك مع يوم التعاقد.<br>➕ المقايسات (${MQ}%) والصيانة (${MS}%) محسوبين على سعر الوحدة الأساسي ${M(u.gross)} ج وبيتدفعوا ${MY} – خارج إجمالي النظام.<br>📌 الأسعار بتاريخ ${E(R.d||'')} – السعر النهائي وقت التعاقد.</div>
+  <div class="bt"><a class="wa" id="pmWa" target="_blank" rel="noopener">💬 ابعت البيمنت لعميلك واتساب</a><button type="button" id="pmCp">📋 انسخ البيمنت</button><button type="button" id="pmPd">📄 PDF</button><button type="button" id="pmIm" style="grid-column:1/-1">🖼️ صورة البيمنت (تبعتها واتساب)</button></div></div></div>`;
   const txt=()=>{const L=['🏠 *بالميرا ريزيدنس – العلمين الجديدة*','الوحدة: '+u.code+' ('+tname(u)+' – '+A(u.ua)+' م²'+(u.ga>0?' + '+A(u.ga)+' م² '+(u.k==='ph'?'روف':'جاردن'):'')+')','النظام: *'+SN[k]+'*','💰 الإجمالي: *'+M(S.net)+' ج*',''];
    S.rows.forEach(r=>{if(/^القسط/.test(r.t))return;L.push('• '+r.t+': '+M(r.a)+' ج')});const I=S.rows.filter(r=>/^القسط/.test(r.t));if(I.length)L.push('• '+I.length+' قسط ربع سنوي ≈ '+M(I[0].a)+' ج');
-   L.push('+ مقايسات وصيانة عند الاستلام','','للحجز والاستفسار: '+(R.n||'')+(ph?' – '+ph:''));return L.join('\n')};
+   const mm=mnt(u);L.push('','➕ خارج إجمالي النظام ('+MY+'):','• مقايسات (عدادات) '+MQ+'%: '+M(mm.q)+' ج','• صيانة '+MS+'%: '+M(mm.s)+' ج','','للحجز والاستفسار: '+(R.n||'')+(ph?' – '+ph:''));return L.join('\n')};
   o.querySelector('#pmWa').href='https://wa.me/?text='+encodeURIComponent(txt());
   o.querySelector('.xx').onclick=close;o.querySelectorAll('.tb button').forEach(b=>b.onclick=()=>{k=b.dataset.x;W=0;draw()});
   o.querySelector('#pmCp').onclick=async e=>{try{await navigator.clipboard.writeText(txt())}catch(x){}e.target.textContent='✓ اتنسخت';setTimeout(()=>e.target.textContent='📋 انسخ البيمنت',1500)};
-  o.querySelector('#pmPr').onclick=()=>print();
+  const btn=(id,kind)=>{const b=o.querySelector(id);b.onclick=async()=>{const t=b.textContent;b.textContent='⏳ بجهّز…';try{await exportPlan(u,k,S,kind)}catch(e){alert('معرفتش أجهّز الملف – جرّب تاني')}b.textContent=t}};btn('#pmPd','pdf');btn('#pmIm','img');
   const wi=o.querySelector('#pmW');if(wi)wi.onchange=()=>{W=Math.max(0,+String(wi.value).replace(/[^\d]/g,'')||0);draw()}};
  draw()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-u][data-k]');if(t&&!t.closest('#pm'))pmOpen(t.dataset.u,t.dataset.k)});
